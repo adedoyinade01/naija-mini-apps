@@ -1,16 +1,16 @@
 # 🇳🇬 Naija Mini Apps
 
-![tests](https://github.com/YOUR-USERNAME/naija-mini-apps/actions/workflows/tests.yml/badge.svg)
+![tests](https://github.com/adedoyinade01/naija-mini-apps/actions/workflows/tests.yml/badge.svg)
 
 Five Lagos-flavoured projects, each one showing a different skill: a scoring engine, a financial simulation, a live full-stack API, and a data/ML pipeline.
 
-**Live:** https://YOUR-USERNAME.github.io/naija-mini-apps/
+**Live:** https://adedoyinade01.github.io/naija-mini-apps/
 
 | Project | What it is | Skills |
 | --- | --- | --- |
+| ⛈️ [Sapa Forecast](sapa/) | When will Detty December finish your money? Pick your crew (paying for two, independent babe, settings babe, the squad), your shows and the ticket for each from 39 real December 2026 Lagos shows with their published tiers (VIP for Asake, Regular for FOLA), then clubs, owambes, drip, stay and transport. A day-by-day cash-flow simulation to January payday gives your "sapa landfall" date, debit alerts and a wallet chart, with a live forecast that updates on every tap. A planner finds the cuts that push landfall back, and the share link turns into a group-chat leaderboard. | Cash-flow simulation and a greedy optimiser on a cited data model, SVG charts, Canvas share cards, Web Share API, state in the URL, **Supabase** (Postgres, row-level security, SQL function), Node tests |
 | 📈 [MOTION](motion/) | Who's moving in Naija music, measured daily. Tracks Nigeria's underground (UG) wave (Mavo, Zaylevelten, scottyolorin, Egertton…) vs mainstream acts every day: Spotify monthly listeners, daily streams, climbing songs, a who-features-whom network, UG → mainstream crossovers and "names to watch". Artist list is one editable JSON file. | **Python** data collection (Spotify Web API, HTML parsing), scheduled **GitHub Actions** pipeline that commits data daily, time-series analysis, force-directed network graph in Canvas |
 | 🚗 [Why I'm Late](late/) | Excuse engine. Ranks 20+ excuses against your route (island ↔ mainland, tolls, expressways), transport, rush hour, rain, how late you are, and how often you've used each one this week. Manager suspicion meter, share-card image. | Rule-based scoring model, seeded RNG, state persistence, Canvas |
-| 💸 [Detty December Planner](detty/) | Day-by-day cash-flow simulation from Dec 1 to Jan 31 with payday, daily spend and every event. Finds your broke date, January runway, and the cheapest events to cancel so you never go below zero. Interactive chart, category donut, import/export, share card. | Simulation, optimisation (greedy/single-swap search), custom Canvas charts with no chart library |
 | 🍛 [Jollof Wars](jollof-wars/) | Live global vote, Nigeria vs Ghana. One vote per device (changeable), per-IP limits, live results over Server-Sent Events, 24h timeline, country breakdown. | **Python** (Starlette/ASGI + Uvicorn), SQLite, REST API design, validation, token-bucket rate limiting, salted IP hashing, SSE, CORS, deploy config |
 | 🎧 [Afrobeats Lab](afrobeats-lab/) | What makes an Afrobeats hit? Pandas analysis of Spotify audio features, Afrobeat vs other genres, and two scikit-learn models (logistic regression vs random forest, 5-fold CV ROC AUC). The model runs live in the browser: design a track with sliders, get a hit probability and the closest real songs. | **Python**, Pandas, NumPy, scikit-learn, model evaluation, exporting a model to JavaScript |
 
@@ -32,7 +32,8 @@ Note: since Feb 2026 Spotify's API no longer returns follower/popularity data to
 
 ```
 late/             excuse engine (engine.js = pure logic, app.js = UI)
-detty/            planner (model.js = simulation, charts.js = canvas, app.js = UI)
+sapa/             Sapa Forecast (js/model.js = forecast engine + save-me planner, js/card.js = canvas cards, js/data.js = shows, prices, crews + sources, supabase/ = stats schema)
+detty/            older Detty December planner (unlisted, replaced by sapa/)
 jollof-wars/      frontend + backend/ (Python API, tests)
 afrobeats-lab/    dashboard + pipeline/ (Python analysis, tests)
 motion/       dashboard + collector/ (Python, tests) + artists.json + data/
