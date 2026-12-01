@@ -26,7 +26,7 @@ def test_report_contents():
     w = out["week"]
     assert w["title"] == "Motion Report · 23 Nov – 27 Nov" and w["days"] == 4 and "Covers 4 days" in w["note"]
     assert [m["name"] for m in w["topMovers"]] == ["Mavo", "Egertton"]
-    assert w["songs"][0] == {"title": "Tumo Weto", "artist": "Mavo", "group": "UG", "gained": 800_000, "daily": 200_000}
+    assert w["songs"][0] == {"title": "Tumo Weto", "artist": "Mavo", "group": "UG", "gained": 800_000, "daily": 200_000, "feature": False}
     assert w["drops"][0]["name"] == "Big Professor"
     assert {"name": "Mavo", "from": "Breaking through", "to": "Crossed over"} in w["meterMoves"]
     assert w["thread"][0].startswith("MOTION REPORT") and all(len(t) <= 280 for t in w["thread"])
@@ -37,3 +37,14 @@ def test_no_report_with_one_day():
     h = {"2026-11-23": hist()["2026-11-23"]}
     out = build(h, {}, ARTISTS, today="2026-11-23")
     assert out["week"] is None
+
+
+def test_songs_split_and_feature_credit():
+    h = hist()
+    for d in h:
+        h[d]["o"]["tracks"] = {"od": ["One Dance", 4_000_000_000 + int(d[-2:]) * 1_000_000, 1_400_000, True]}
+    out = build(h, CATALOG, ARTISTS, today="2026-11-27")
+    w = out["week"]
+    assert [x["group"] for x in w["songs"]] == ["UG", "mainstream"]
+    t = next(t for t in w["thread"] if t.startswith("songs of the week"))
+    assert '"One Dance" (ODUMODUBLVCK feature)' in t and "UG:" in t and "mainstream:" in t

@@ -2,6 +2,7 @@ name: motion daily
 on:
   schedule:
     - cron: "17 7 * * *"   # every day, 08:17 Lagos time
+    - cron: "43 11 * * *"  # backup, 12:43 Lagos time: only runs if the morning one didn't land
   workflow_dispatch: {}     # "Run workflow" button in the Actions tab
 permissions:
   contents: write
@@ -18,7 +19,7 @@ jobs:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
           ENABLE_WEB_SCRAPE: ${{ vars.ENABLE_WEB_SCRAPE || '1' }}
-        run: python collect.py
+        run: python collect.py ${{ github.event_name == 'schedule' && '--if-missing' || '' }}
       - name: Commit data
         run: |
           git config user.name "ug-tracker-bot"

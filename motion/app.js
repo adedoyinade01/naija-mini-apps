@@ -106,6 +106,21 @@
     history.replaceState(null, "", location.pathname);  // hide the key from the address bar
   }
   const siteLink = () => location.origin + location.pathname;
+  const REPO = "https://github.com/adedoyinade01/naija-mini-apps";
+  function adminBar() {
+    if (!isAdmin || document.getElementById("adminBar")) return;
+    const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    const stale = D.updated < today && now.getHours() >= 10;   // the daily run lands around 08:17 Lagos time
+    const bar = document.createElement("section");
+    bar.id = "adminBar"; bar.className = "card";
+    bar.style.cssText = `margin:16px 0;border-color:${stale ? "#7a3b2a" : "#24432f"}`;
+    bar.innerHTML = `<b>🔑 Admin</b> <small class="hint">only you see this</small>
+      <p style="margin:8px 0">${stale ? `⚠️ Numbers are from ${fdate(D.updated)}: today's run hasn't landed yet. Tap <b>Run tracker</b>.` : `✅ Numbers are up to date (${fdate(D.updated)}).`}</p>
+      <div class="row"><a class="btn${stale ? "" : " ghost"}" target="_blank" rel="noopener" href="${REPO}/actions/workflows/motion.yml">Run tracker</a>
+      <a class="btn ghost" target="_blank" rel="noopener" href="${REPO}/edit/main/motion/artists.json">Edit artist list</a></div>`;
+    const first = document.querySelector("main") ? document.querySelector("main").firstElementChild : document.body.firstElementChild;
+    first.parentNode.insertBefore(bar, first);
+  }
 
   // ---------- Motion Report ----------
   let reports = [];
@@ -116,7 +131,7 @@
       <h3>${esc(w.title)} <small>${esc(label)}</small></h3>
       ${w.note ? `<p class="hint" style="margin:2px 0 0">${esc(w.note)}</p>` : ""}
       ${sec("🏆 Top movers", w.topMovers.map((m, i) => `<li><div><b>${i + 1}. ${esc(m.name)}</b><small>${fmt(m.from)} → ${fmt(m.to)} listeners${m.driver ? ` · ${m.driver.kind === "song" ? "driven by" : "likely off"} "${esc(m.driver.title)}"` : ""}</small></div><div class="r"><span class="up">+${m.change}%</span><small>+${fmt(m.gained)}</small></div></li>`))}
-      ${sec("🎵 Songs of the week", w.songs.map((x) => `<li><div><b>${esc(x.title)}</b><small>${esc(x.artist)}</small></div><div class="r"><span class="up">+${fmt(x.gained)}</span><small>plays this week</small></div></li>`))}
+      ${sec("🎵 Songs of the week", w.songs.map((x) => `<li><div><b>${esc(x.title)}</b><small>${esc(x.artist)}${x.feature ? " (feature)" : ""} · <span class="pill ${esc(x.group)}">${esc(x.group)}</span></small></div><div class="r"><span class="up">+${fmt(x.gained)}</span><small>plays this week</small></div></li>`))}
       ${sec("🆕 New drops", w.drops.map((x) => `<li><div><b>${esc(x.name)}</b><small>${esc(x.artist)} · ${esc(x.type || "release")} · ${fdate(x.date)}</small></div><div class="r">${x.plays ? `${fmt(x.plays)}<small>plays so far</small>` : `<small>streams not public yet</small>`}</div></li>`))}
       ${sec("🔀 Meter moves", w.meterMoves.map((x) => `<li><div><b>${esc(x.name)}</b><small>${esc(x.from)} → ${esc(x.to)}</small></div><div class="r">⬆️</div></li>`))}
       ${sec("👀 Names to watch", w.watch.map((x) => `<li><div><b>${esc(x.name)}</b><small>with ${esc(x.with.slice(0, 3).join(", "))}${x.with.length > 3 ? ` + ${x.with.length - 3} more` : ""}</small></div><div class="r">${x.tracks} songs</div></li>`))}
@@ -340,7 +355,7 @@
       const ms = d.artists.filter((a) => a.group === "mainstream" && a.listeners).sort((a, b) => a.listeners - b.listeners);
       [...ug.slice(0, 2), ...ms.slice(0, 1)].forEach((a) => picked.add(a.id));
       $("dash").classList.remove("hidden");
-      renderStory(); renderSpotlight(); renderCards(); renderDebates(); renderCompare(); renderShare(); renderLists(); checkAdmin().then(loadReports);
+      renderStory(); renderSpotlight(); renderCards(); renderDebates(); renderCompare(); renderShare(); renderLists(); checkAdmin().then(() => { adminBar(); loadReports(); });
     })
     .catch(() => $("setup").classList.remove("hidden"));
 })();

@@ -169,6 +169,7 @@ def main():
     p.add_argument("--catalog", action="store_true", help="refresh releases/collabs now")
     p.add_argument("--no-web", action="store_true", help="skip open.spotify.com")
     p.add_argument("--build-only", action="store_true")
+    p.add_argument("--if-missing", action="store_true", help="do nothing if today's numbers are already in (backup run)")
     p.add_argument("--report", action="store_true", help="archive this week's Motion Report now (normally Fridays)")
     args = p.parse_args()
     load_env()
@@ -178,6 +179,12 @@ def main():
     if not cfg:
         sys.exit("artists.json not found")
     history, catalog, meta = load_json(HISTORY, {}), load_json(CATALOG, {}), load_json(META, {})
+
+    if args.if_missing and today in history:
+        have = sum(1 for v in history[today].values() if v.get("listeners") is not None)
+        if have >= 0.8 * len([a for a in cfg["artists"] if a.get("spotify_id")]):
+            log(f"Today's numbers are already in ({have} artists): nothing to do")
+            return
 
     if not args.build_only:
         cid, secret = os.getenv("SPOTIFY_CLIENT_ID"), os.getenv("SPOTIFY_CLIENT_SECRET")

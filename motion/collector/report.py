@@ -40,17 +40,27 @@ def weekly_report(history: dict, out: dict, end: str | None = None) -> dict | No
     top = [m for m in movers if m["change"] > 0][:5]
     biggest_gain = max(movers, key=lambda m: m["gained"], default=None)
 
-    # ---------- songs of the week ----------
-    songs = []
+    # ---------- songs of the week (UG and mainstream ranked separately) ----------
+    seen, songs_all = set(), []
     for aid, r in rows.items():
         t0, t1 = h0.get(aid, {}).get("tracks", {}), h1.get(aid, {}).get("tracks", {})
         for tid, rec in t1.items():
-            if tid in t0:
+            if tid in t0 and tid not in seen:
                 gained = rec[1] - t0[tid][1]
                 if gained > 0:
-                    songs.append({"title": rec[0], "artist": r["name"], "group": r["group"], "gained": gained, "daily": rec[2]})
-    songs.sort(key=lambda s: -s["gained"])
-    songs = songs[:5]
+                    seen.add(tid)
+                    feature = bool(rec[3]) if len(rec) > 3 else False
+                    songs_all.append({"title": rec[0], "artist": r["name"], "group": r["group"], "gained": gained,
+                                      "daily": rec[2], "feature": feature})
+    songs_all.sort(key=lambda s: -s["gained"])
+    def pick(group_is_ug, n):  # one song per artist, so one act can't take every spot
+        picked, used = [], set()
+        for x in songs_all:
+            if (x["group"] == "UG") == group_is_ug and x["artist"] not in used:
+                picked.append(x); used.add(x["artist"])
+        return picked[:n]
+    ug_songs, ms_songs = pick(True, 3), pick(False, 2)
+    songs = ug_songs + ms_songs
 
     # ---------- new drops this week ----------
     drops = []
@@ -84,9 +94,15 @@ def weekly_report(history: dict, out: dict, end: str | None = None) -> dict | No
     if top:
         lines = [f"{i}. {m['name']} +{m['change']}% (+{fmt(m['gained'])})" for i, m in enumerate(top, 1)]
         thread.append("top movers this week:\n\n" + "\n".join(lines))
+    def credit(x):
+        return f"\"{x['title']}\" ({x['artist']} feature)" if x["feature"] else f"\"{x['title']}\" by {x['artist']}"
     if songs:
-        lines = [f"• \"{s['title']}\" by {s['artist']}: +{fmt(s['gained'])} plays" for s in songs[:4]]
-        thread.append("songs of the week:\n\n" + "\n".join(lines))
+        parts = []
+        if ug_songs:
+            parts.append("UG:\n" + "\n".join(f"• {credit(x)}: +{fmt(x['gained'])} plays" for x in ug_songs))
+        if ms_songs:
+            parts.append("mainstream:\n" + "\n".join(f"• {credit(x)}: +{fmt(x['gained'])} plays" for x in ms_songs))
+        thread.append("songs of the week 🎵\n\n" + "\n\n".join(parts))
     if drops:
         lines = [f"• {d['artist']}: \"{d['name']}\" ({d.get('type') or 'release'})" + (f", {fmt(d['plays'])} plays already" if d.get("plays") else "") for d in drops[:4]]
         thread.append("new drops:\n\n" + "\n".join(lines))
