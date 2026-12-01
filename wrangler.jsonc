@@ -1,0 +1,11 @@
+{
+  // Cloudflare mirror of this repo: a second link for networks that can't open github.io.
+  // Cloudflare redeploys it on every push to main: https://naija-mini-apps.adedoyinadeyoyin.workers.dev/
+  // "name" must match the Worker's name in the Cloudflare dashboard.
+  "name": "naija-mini-apps",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    // Serve the repo as a plain static site. .assetsignore lists what stays off it.
+    "directory": "."
+  }
+}

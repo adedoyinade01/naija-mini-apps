@@ -1,0 +1,18 @@
+# Files that stay off the Cloudflare mirror (same format as .gitignore)
+.git
+.github
+.gitignore
+.wrangler
+.DS_Store
+node_modules
+__pycache__
+.pytest_cache
+wrangler.jsonc
+render.yaml
+/tests/
+motion/collector/
+afrobeats-lab/pipeline/
+jollof-wars/backend/
+*.py
+*.zip
+Claude outputs/

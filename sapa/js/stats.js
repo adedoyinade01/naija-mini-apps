@@ -32,7 +32,7 @@
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(device || '')) { device = uuid(); store('sapa_device', device); }
 
   var host = (root.location && root.location.hostname) || '';
-  var site = /github\.io$/.test(host) ? 'github' : /pages\.dev$/.test(host) ? 'pages' : /netlify\.app$/.test(host) ? 'netlify'
+  var site = /github\.io$/.test(host) ? 'github' : /\.(pages|workers)\.dev$/.test(host) ? 'pages' : /netlify\.app$/.test(host) ? 'netlify'
     : /vercel\.app$/.test(host) ? 'vercel' : /^(localhost|127\.0\.0\.1|\[::1\])$/.test(host) ? 'local'
     : (cfg.mirrors || []).some(function (m) { return String(m).indexOf(host) !== -1; }) ? 'custom' : 'other';
   var via = (function () {

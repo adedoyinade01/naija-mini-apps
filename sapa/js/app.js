@@ -14,7 +14,7 @@
   var SITE = (function () {
     var here = location.origin + location.pathname.replace(/index\.html$/, '');
     var mirrors = CFG.mirrors || [];
-    if (/^https?:$/.test(location.protocol) && (/(\.github\.io|\.netlify\.app|\.pages\.dev|\.vercel\.app)$/.test(location.hostname) || mirrors.indexOf(location.hostname) !== -1)) return here;
+    if (/^https?:$/.test(location.protocol) && (/(\.github\.io|\.netlify\.app|\.pages\.dev|\.workers\.dev|\.vercel\.app)$/.test(location.hostname) || mirrors.indexOf(location.hostname) !== -1)) return here;
     return CFG.siteUrl || here;
   })();
   var DISPLAY = SITE.replace(/^https?:\/\//, '').replace(/\/$/, '');

@@ -69,7 +69,13 @@ node --test tests/sapa.test.js
 
 ## A second address for networks that can't reach GitHub Pages
 
-Some Nigerian mobile networks have trouble reaching certain hosting providers. A free mirror on Netlify or Cloudflare Pages, connected to this repo, updates on every push and gives people a second link to try. Share links automatically use whichever address the person opened. For a custom domain, add it to `mirrors` in `config.js`.
+Some Nigerian mobile networks have trouble reaching certain hosting providers, so the whole repo is also served free on Cloudflare Workers: https://naija-mini-apps.adedoyinadeyoyin.workers.dev/sapa/
+
+- Cloudflare is connected to this GitHub repo and redeploys on every push to `main`.
+- `wrangler.jsonc` at the repo root tells Cloudflare to serve the folder as a plain static site.
+- `.assetsignore` keeps tests, Python code and git files off the mirror.
+
+Share links use whichever address the person opened, and the admin dashboard shows the mirror as "Cloudflare mirror". For a custom domain, add it to `mirrors` in `config.js`.
 
 ## Turning on the backend (about 10 minutes)
 
