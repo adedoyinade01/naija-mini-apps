@@ -30,12 +30,12 @@
     return { traveller: null, currency: 'NGN', arrival: null, crew: null, wallet: null,
       inflowWhen: null, inflowAmount: null, payday: null, horizon: null, plans: null,
       picks: {}, noShows: false, clubs: {},
-      beachPlan: { tarkwa: 0, tarkwaLevel: 1, ilashe: 0, ilasheRole: 'split', ilasheGroup: 10, bclub: 0, bclubVenue: 'nautica', bclubMode: 'entry', bclubSplit: 4 },
+      beachPlan: { tarkwa: 0, tarkwaDates: [], tarkwaLevel: 1, ilashe: 0, ilasheDates: [], ilasheRole: 'split', ilasheGroup: 10, bclub: 0, bclubDates: [], bclubVenue: 'nautica', bclubMode: 'entry', bclubSplit: 4 },
       boatKind: null, boatTrips: null, boatSplit: null, jams: null, jamDrink: null, owambes: null, owambeStyle: null,
       slNights: [], slBeds: 1, slArea: 'lekki', slShare: 1,
       impromptu: null, lateFood: null, boredRuns: null,
       stay: null, transport: null, food: null, fits: null, glam: null, family: null, partnerGift: null, crossover: null, friend: null,
-      name: '', share: true };
+      name: '', handle: '', share: true };
   }
 
   // ---------- helpers ----------
@@ -99,7 +99,7 @@
   // ---------- the planner ----------
   var MENU = [
     ['shows', 'Concerts and party nights', 'Asake, Wizkid, FOLA, Obi’s House, South Social, Roadblock and more.'],
-    ['clubs', 'Clubbing', 'Quilox, Vaniti, Loud, Mako and the rest. Tables, splits and mint.'],
+    ['clubs', 'Clubbing', 'Vaniti, Quilox, Proxy, Vein and the rest, ranked. Tables, drinks, the parade and mint.'],
     ['beach', 'Beach days', 'Tarkwa Bay, an Ilashe beach house, or a beach club like Nautica.'],
     ['boat', 'Boat cruise', 'A boat party ticket, or a private boat with your people.'],
     ['jams', 'Street jams', 'Bring your own bottle, or buy one there.'],
@@ -162,11 +162,11 @@
       complete: function (a) { return a.noShows || Object.keys(a.picks).length > 0; } },
 
     { id: 'clubs', custom: 'clubs', when: function (a) { return planned(a, 'clubs'); }, title: 'Which clubs, and how are you rolling?',
-      quip: function (a) { return a.crew === 'settings' ? 'You don’t pay for tables. You get invited to them. Pick the clubs anyway.' : 'Published minimum spends where clubs share them, our estimates where they don’t.'; },
-      complete: function () { return true; } },
+      quip: function (a) { return a.crew === 'settings' ? 'You don’t pay for tables. You get invited to them. Pick the clubs anyway.' : 'Ranked from most to least expensive. Pick a club, then tap the nights you’re going. Tables start from ₦500k, and our estimates are marked.'; },
+      complete: function (a) { return Object.keys(a.clubs).every(function (id) { return (a.clubs[id].dates || []).length > 0; }); } },
 
     { id: 'beach', custom: 'beach', when: function (a) { return planned(a, 'beach'); }, title: 'Beach days',
-      quip: 'Tarkwa is cheap and loud. Ilashe is a whole production. Beach clubs sit in between.', complete: function () { return true; } },
+      quip: 'Tarkwa is cheap and loud. Ilashe is a whole production. Beach clubs sit in between. Tap the days you’re going.', complete: function () { return true; } },
 
     { id: 'boat', when: function (a) { return planned(a, 'boat'); }, title: 'Boat cruise',
       quip: 'Lagos traffic could never. Boat parties run on December weekends.',
@@ -393,10 +393,11 @@
         '<div class="hero-cta"><button class="btn btn-primary" data-action="start" type="button">' + (state.group.length ? 'Add my forecast' : 'Plan my December') + '</button>' +
         '<p class="fine">About three minutes. You get a forecast, a Detty or Dirty verdict, a save-me plan and a card for your status.</p></div>' +
         '<div class="demo">' + demoStrip() + '<p class="demo-caption">What “yes to everything” looks like on a ₦1m wallet.</p></div>' +
-      '</section>' +
+      '</section>' + (S.enabled ? '<section class="feed feed-home" id="feed-home" hidden></section>' : '') +
       (items ? '<aside class="ticker" aria-label="Ticket prices this December"><div class="ticker-inner"><span class="ticker-label">Price watch</span>' +
         '<div class="ticker-track"><ul class="ticker-list">' + items + '</ul><ul class="ticker-list" aria-hidden="true">' + items + '</ul></div></div></aside>' : '') +
       footer(), 'flush');
+    loadTicker('feed-home', 4);
   }
 
   // ---------- the show list ----------
@@ -468,74 +469,164 @@
   // ---------- clubs ----------
   function clubDefaults(a, c) {
     var crew = D.crews[a.crew] || D.crews.solo;
-    return { n: 1, spot: 0, pay: crew.invited ? 'settings' : 'me', split: crew.squad || 4, mint: 0, bundles: 1 };
+    return { dates: [], n: 0, table: 0, pay: crew.invited ? 'settings' : 'split', split: crew.squad || 4, drinks: 0, parade: false, mint: 0, bundles: 1 };
   }
-  function clubNightCost(a, c, x) {
-    var P = D.prices, spot = c.spots[x.spot || 0];
-    var mintCost = (x.mint === 200 || x.mint === 500) ? (x.bundles || 0) * P.mint[x.mint] * (1 + P.mintPremium) : 0;
-    var crew = D.crews[a.crew] || D.crews.solo, cm = (crew.mult || {}).clubs || 1, sh = crew.shares || 1;
-    if (x.pay === 'settings') return mintCost;
-    if (spot[2] !== 'table') return spot[1] * cm + mintCost;
-    var total = spot[1] * (1 + P.tableExtras);
-    return (x.pay === 'baller' ? total : total / (x.split || 4) * Math.min(sh, x.split || 4)) + mintCost;
+  function clubNightCost(a, c, x) { return M.clubNight(a, c, x).you; }
+  function clubCostLine(a, c, x) {
+    var nt = M.clubNight(a, c, x), n = (x.dates || []).length;
+    var name = M.CLUB_TITLES[nt.title], title = nt.title === 'settings' ? 'on <b>Settings</b>' : (/^[AEIOU]/.test(name) ? 'an' : 'a') + ' <b>' + name + '</b>';
+    var how = nt.pay === 'split' ? ': a ' + money(nt.tableTotal) + ' table split ' + nt.people + ' ways' : nt.pay === 'settings' ? (nt.mint ? ', all of it mint' : ': you’re on someone’s table') : '';
+    var nights = n === 1 ? '1 night' : n + ' nights';
+    if (!n) return 'About <b>' + money(nt.you) + '</b> a night for you' + how + '. Tap the nights you’re going.';
+    return nights + ', about <b>' + money(nt.you * n) + '</b> for you' + (n > 1 ? ' (' + money(nt.you) + ' a night' + how + ')' : how) + '. You’re ' + title + (n > 1 ? ' every night.' : ' that night.');
   }
   function clubsUI(a) {
-    return '<div class="shows">' + D.clubs.map(function (c) {
+    var P = D.prices, html = '<div class="shows clubs">', tier = 0;
+    D.clubs.forEach(function (c) {
+      if (c.tier !== tier) {
+        tier = c.tier;
+        html += '<h3 class="tier-h">Tier ' + tier + ': ' + esc(P.clubTiers[tier].toLowerCase()) + '</h3>';
+      }
       var x = a.clubs[c.id], on = !!x;
-      var meta = c.area + (c.est ? '. Prices are our estimate.' : '');
-      var html = '<div class="show' + (on ? ' is-on' : '') + '"><button type="button" class="show-head" data-action="club" data-id="' + c.id + '" aria-pressed="' + on + '">' +
-        '<span class="show-row"><span class="show-name">' + esc(c.name) + '</span><span class="show-price">from ' + money(Math.min.apply(null, c.spots.map(function (s) { return s[1]; }))) + '</span></span>' +
+      var meta = c.area + '. ' + c.perk + (c.est ? ' Prices are our estimate.' : '');
+      html += '<div class="show club' + (on ? ' is-on' : '') + '"><button type="button" class="show-head" data-action="club" data-id="' + c.id + '" aria-pressed="' + on + '">' +
+        '<span class="show-row"><span class="club-rank">#' + M.CLUB_RANK[c.id] + '</span><span class="show-name">' + esc(c.name) + '</span><span class="show-price">tables from ' + money(c.tables[0][1]) + '</span></span>' +
         '<span class="show-meta">' + esc(meta) + '</span></button>';
       if (on) {
-        var spot = c.spots[x.spot || 0], table = spot[2] === 'table', base = 'clubs.' + c.id;
-        html += '<div class="show-opts">' + stepper(base + '.n', x.n, 1, 12, 'Nights', x.n === 1 ? 'night' : 'nights') +
-          '<p class="mini">Where you’ll be</p><div class="chips" role="group" aria-label="Spot at ' + esc(c.name) + '">' + c.spots.map(function (s, i) {
-            return '<button type="button" class="chip" data-action="cspot" data-id="' + c.id + '" data-i="' + i + '" aria-pressed="' + ((x.spot || 0) === i) + '">' + esc(s[0]) + ' <b>' + money(s[1]) + (s[2] === 'table' ? ' min' : '') + '</b>' + (s[3] ? ' <i>est.</i>' : '') + '</button>';
+        var base = 'clubs.' + c.id, ti = Math.min(c.tables.length - 1, x.table || 0), floor = c.tables[ti][1], paying = x.pay !== 'settings';
+        var drinks = M.clubDrinks(c, x), presets = [floor].concat(P.drinksPresets.filter(function (v) { return v > floor; }));
+        html += '<div class="show-opts"><p class="mini" id="nights-' + c.id + '">Which nights?</p>' + dayPicker(base + '.dates', x.dates || [], ['fri', 'sat', 'xmas', 'nye'], 'Nights at ' + c.name, a, 'night') +
+          '<p class="mini">Your table</p><div class="chips" role="group" aria-label="Table at ' + esc(c.name) + '">' + c.tables.map(function (t, i) {
+            return '<button type="button" class="chip" data-action="ctable" data-id="' + c.id + '" data-i="' + i + '" aria-pressed="' + (ti === i) + '">' + esc(t[0]) + ' <b>' + money(t[1]) + ' min</b>' + (t[2] ? ' <i>est.</i>' : '') + '</button>';
           }).join('') + '</div>' +
-          '<p class="mini">' + (table ? 'Who’s paying for the table?' : 'Who’s paying?') + '</p>' +
-          chipSet(base + '.pay', x.pay, table ? [['split', 'We’re splitting it'], ['baller', 'Main baller, it’s on me'], ['settings', 'I’m invited']] : [['me', 'I pay my way'], ['settings', 'Someone’s buying']], 'Who pays') +
-          (table && x.pay === 'split' ? stepper(base + '.split', x.split || 4, 2, 20, 'Splitting with', 'people') : '') +
-          '<p class="mini">Odogwu corner: collecting mint?</p>' +
+          '<p class="mini">Who’s paying for the table?</p>' +
+          chipSet(base + '.pay', paying ? x.pay : 'settings', [['split', 'We’re splitting it'], ['alone', 'Main baller, it’s on me'], ['settings', 'I’m invited (settings)']], 'Who pays') +
+          (x.pay === 'split' ? stepper(base + '.split', x.split || 4, 2, 20, 'Splitting with', 'people') : '');
+        if (paying) {
+          html += '<p class="mini">How much will the table spend on drinks?</p><div class="chips" role="group" aria-label="Drinks at ' + esc(c.name) + '">' + presets.map(function (v, i) {
+              return '<button type="button" class="chip" data-action="set" data-path="' + base + '.drinks" data-drinks="' + v + '" data-v="' + v + '" aria-pressed="' + (drinks === v) + '">' + money(v) + (i === 0 ? ' <i>minimum</i>' : '') + '</button>';
+            }).join('') + '</div>' +
+            '<label class="drinks-other"><span>Or type it</span><input class="money-input drinks-input" inputmode="numeric" autocomplete="off" data-field="drinks" data-id="' + c.id + '" placeholder="' + esc(fmtInt(floor)) + '" value="' + esc(presets.indexOf(drinks) === -1 ? fmtInt(drinks) : '') + '" aria-label="Drinks budget at ' + esc(c.name) + ' in naira"></label>' +
+            '<p class="q-note" data-note="' + c.id + '"' + ((+x.drinks || 0) > 0 && x.drinks < floor ? '' : ' hidden') + '>The minimum spend here is ' + money(floor) + ', so we count ' + money(floor) + '.</p>' +
+            '<button type="button" class="opt parade-opt" data-action="set" data-path="' + base + '.parade" data-v="' + (!x.parade) + '" aria-pressed="' + !!x.parade + '"><span class="opt-label">Do the parade <b>+' + money(M.paradeCost(c)) + '</b></span>' +
+              '<span class="opt-sub">Sparklers, your name on the LED board, bottle girls in costume, the DJ stops the song. Estimate.</span></button>';
+        }
+        html += '<p class="mini">Odogwu corner: collecting mint?</p>' +
           chipSet(base + '.mint', x.mint || 0, [[0, 'No mint'], [200, '₦200 bundles'], [500, '₦500 bundles']], 'Mint') +
-          (x.mint ? stepper(base + '.bundles', x.bundles || 1, 1, 20, 'Bundles a night', '') + '<p class="q-note">A ₦' + (x.mint === 200 ? '200' : '500') + ' bundle is ₦' + (x.mint === 200 ? '200k' : '500k') + ' of notes. Vendors charge about 65% on top.</p>' : '') +
-          '<p class="club-cost">About <b>' + money(clubNightCost(a, c, x)) + '</b> a night for you' + (table && x.pay === 'split' ? ', ' + money(spot[1] * (1 + D.prices.tableExtras) / (x.split || 4)) + ' each for the table' : '') + '.</p></div>';
+          (x.mint ? stepper(base + '.bundles', x.bundles || 1, 1, 20, 'Bundles a night', '') + '<p class="q-note">A ₦' + (x.mint === 200 ? '200' : '500') + ' bundle is ₦' + (x.mint === 200 ? '200k' : '500k') + ' of notes. Vendors charge about ' + Math.round(P.mintPremium * 100) + '% on top. Any mint makes you Odogwu.</p>' : '') +
+          '<p class="club-cost" data-cost="' + c.id + '">' + clubCostLine(a, c, x) + '</p></div>';
       }
-      return html + '</div>';
-    }).join('') + '</div>';
+      html += '</div>';
+    });
+    return html + '</div>';
   }
   function clubsTally(a) {
-    var n = 0, sum = 0;
-    Object.keys(a.clubs).forEach(function (id) { var c = M.CLUBS[id], x = a.clubs[id]; if (!c) return; n += x.n; sum += clubNightCost(a, c, x) * x.n; });
-    return n ? n + (n === 1 ? ' club night, about ' : ' club nights, about ') + money(sum) : 'No clubs picked. Saving money, or saving face?';
+    var n = 0, sum = 0, best = null;
+    var missing = Object.keys(a.clubs).filter(function (id) { return M.CLUBS[id] && !(a.clubs[id].dates || []).length; });
+    if (missing.length) return 'Tap the nights for ' + M.CLUBS[missing[0]].name + (missing.length > 1 ? ' and ' + (missing.length - 1) + ' more' : '') + '.';
+    Object.keys(a.clubs).forEach(function (id) {
+      var c = M.CLUBS[id], x = a.clubs[id]; if (!c) return;
+      var k = (x.dates || []).length, nt = M.clubNight(a, c, x); n += k; sum += nt.you * k;
+      if (!best || M.TITLE_ORDER.indexOf(nt.title) > M.TITLE_ORDER.indexOf(best)) best = nt.title;
+    });
+    return n ? n + (n === 1 ? ' club night, about ' : ' club nights, about ') + money(sum) + '. Title: ' + M.CLUB_TITLES[best] + '.' : 'No clubs picked. Saving money, or saving face?';
   }
 
   // ---------- beach ----------
+  // ---------- picking days on a calendar (clubs and beach) ----------
+  function dow(d) { return new Date(d + 'T12:00:00Z').getUTCDay(); }
+  var DAY_SETS = {
+    fri: ['Fridays', function (d) { return dow(d) === 5; }],
+    sat: ['Saturdays', function (d) { return dow(d) === 6; }],
+    sun: ['Sundays', function (d) { return dow(d) === 0; }],
+    xmas: ['Christmas, 24–26 Dec', function (d) { return d >= '2026-12-24' && d <= '2026-12-26'; }],
+    nye: ['New Year’s Eve', function (d) { return d === '2026-12-31'; }],
+    boxing: ['Boxing Day', function (d) { return d === '2026-12-26'; }],
+    newyear: ['New Year’s Day', function (d) { return d === '2027-01-01'; }]
+  };
+  function firstPickable(a) {
+    var from = NOW > D.season.start ? NOW : D.season.start;
+    if ((a.traveller === 'ijgb' || a.traveller === 'visitor') && a.arrival && a.arrival > from) from = a.arrival;
+    return from;
+  }
+  function showDays(a) { // single-date shows you picked, so the calendar can flag a double booking
+    var out = {};
+    if (planned(a, 'shows')) Object.keys(a.picks).forEach(function (id) {
+      var e = M.EVENTS[id]; if (e && e.dates.length === 1) (out[e.dates[0]] = out[e.dates[0]] || []).push(e.short);
+    });
+    return out;
+  }
+  function daySummary(sel, unit) {
+    if (!sel.length) return 'Pick the ' + unit + 's';
+    var shown = sel.slice(0, 2).map(function (d) { return M.fmtDate(d); }).join(', ');
+    return shown + (sel.length > 2 ? ' and ' + (sel.length - 2) + ' more' : '');
+  }
+  function dayPicker(path, list, sets, label, a, unit) {
+    unit = unit || 'day';
+    var from = firstPickable(a), shows = showDays(a), sel = list || [], open = state.openDays === path;
+    var id = 'cal-' + path.replace(/[^a-z0-9]+/gi, '-');
+    var toggle = '<button type="button" class="day-toggle" data-action="daytoggle" data-path="' + path + '" aria-expanded="' + open + '" aria-controls="' + id + '">' +
+      '<span class="day-sum">' + esc(daySummary(sel, unit)) + '</span>' +
+      (sel.length ? '<span class="day-count">' + sel.length + ' ' + unit + (sel.length === 1 ? '' : 's') + '</span>' : '') + '<span class="chev" aria-hidden="true"></span></button>';
+    if (!open) return toggle;
+    var head = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(function (d) { return '<span class="cal-dow" aria-hidden="true">' + d + '</span>'; }).join('');
+    var cells = '', lead = dow(D.season.start), anyShow = false;
+    for (var i = 0; i < lead; i++) cells += '<span></span>';
+    M.dateRange(D.season.start, D.season.dettyEnd).forEach(function (d) {
+      var on = sel.indexOf(d) !== -1, past = d < from, show = shows[d];
+      if (show && !past) anyShow = true;
+      cells += '<button type="button" class="cal-day' + (show ? ' is-busy' : '') + '" data-action="pickday" data-path="' + path + '" data-d="' + d + '" aria-pressed="' + on + '"' + (past ? ' disabled' : '') +
+        ' aria-label="' + esc(M.fmtDate(d)) + (show ? ', you have ' + esc(show.join(' and ')) : '') + '">' + (+d.slice(8)) + (d.slice(5, 7) === '01' ? '<small>Jan</small>' : '') + '</button>';
+    });
+    return toggle + '<div class="day-panel" id="' + id + '">' +
+      '<div class="chips" role="group" aria-label="Quick picks">' + sets.map(function (k) {
+        return '<button type="button" class="chip" data-action="pickset" data-path="' + path + '" data-set="' + k + '">' + esc(DAY_SETS[k][0]) + '</button>';
+      }).join('') + (sel.length ? '<button type="button" class="chip chip-quiet" data-action="pickclear" data-path="' + path + '">Clear</button>' : '') + '</div>' +
+      '<div class="cal" role="group" aria-label="' + esc(label) + '">' + head + cells + '</div>' +
+      (anyShow ? '<p class="q-note"><span class="busy-dot"></span>A show you picked is on that day.</p>' : '') +
+      '<button type="button" class="btn btn-quiet day-done" data-action="daytoggle" data-path="' + path + '">' + (sel.length ? 'Done' : 'Close') + '</button></div>';
+  }
+  // A day list lives next to its count: clubs.x.dates with clubs.x.n, beachPlan.tarkwaDates with beachPlan.tarkwa.
+  function setDays(a, path, days) {
+    days = days.filter(function (d, i) { return days.indexOf(d) === i; }).sort();
+    setPath(a, path, days);
+    var m = /^clubs\.([a-z0-9_]+)\.dates$/.exec(path);
+    if (m && a.clubs[m[1]]) a.clubs[m[1]].n = days.length;
+    var b = /^beachPlan\.([a-z]+)Dates$/.exec(path);
+    if (b) a.beachPlan[b[1]] = days.length;
+  }
+  function daysLine(n, unit) { return n + ' ' + unit + (n === 1 ? '' : 's'); }
+
   function beachUI(a) {
     var bp = a.beachPlan, B = D.prices.beach;
+    var tk = bp.tarkwaDates || [], il = bp.ilasheDates || [], bc = bp.bclubDates || [];
     var group = bp.ilasheGroup || 10;
     var houseDay = (function () { for (var i = 0; i < B.ilasheHouse.length; i++) if (group <= B.ilasheHouse[i][0]) return B.ilasheHouse[i][1]; return 0; })();
     var boat = group <= 10 ? B.ilasheBoat[0][1] : B.ilasheBoat[1][1];
     var ilTotal = houseDay + boat + B.ilashePerHead * group;
+    var lvl = B.tarkwa[Math.min(B.tarkwa.length - 1, bp.tarkwaLevel || 0)];
     var html = '<div class="shows">';
-    html += '<div class="show' + (bp.tarkwa ? ' is-on' : '') + '"><div class="show-opts"><p class="show-name">Tarkwa Bay</p><p class="show-meta">Boat from the jetty, huts on the sand, as much settings as you want.</p>' +
-      stepper('beachPlan.tarkwa', bp.tarkwa || 0, 0, 6, 'Trips', '') +
-      (bp.tarkwa ? chipSet('beachPlan.tarkwaLevel', bp.tarkwaLevel || 0, B.tarkwa.map(function (t, i) { return [i, esc(t[0].split(':')[0]) + ' <b>' + money(t[1]) + '</b>']; }), 'Tarkwa settings') : '') + '</div></div>';
-    html += '<div class="show' + (bp.ilashe ? ' is-on' : '') + '"><div class="show-opts"><p class="show-name">Ilashe beach house</p><p class="show-meta">Boat only. A house for the day, a chef and the whole crew.</p>' +
-      stepper('beachPlan.ilashe', bp.ilashe || 0, 0, 4, 'Trips', '') +
-      (bp.ilashe ? '<p class="mini">Your role</p>' + chipSet('beachPlan.ilasheRole', bp.ilasheRole || 'split', [['baller', 'Main baller, it’s on me'], ['split', 'We’re contributing'], ['settings', 'I’m the settings']], 'Ilashe role') +
+    html += '<div class="show' + (tk.length ? ' is-on' : '') + '"><div class="show-opts"><p class="show-name">Tarkwa Bay</p><p class="show-meta">Boat from the jetty, huts on the sand, as much settings as you want.</p>' +
+      '<p class="mini">Which days?</p>' + dayPicker('beachPlan.tarkwaDates', tk, ['sun', 'boxing', 'newyear'], 'Tarkwa Bay days', a) +
+      (tk.length ? chipSet('beachPlan.tarkwaLevel', bp.tarkwaLevel || 0, B.tarkwa.map(function (t, i) { return [i, esc(t[0].split(':')[0]) + ' <b>' + money(t[1]) + '</b>']; }), 'Tarkwa settings') +
+        '<p class="club-cost">' + daysLine(tk.length, 'trip') + ', about <b>' + money(lvl[1] * tk.length) + '</b> at ' + money(lvl[1]) + ' a trip.</p>' : '') + '</div></div>';
+    html += '<div class="show' + (il.length ? ' is-on' : '') + '"><div class="show-opts"><p class="show-name">Ilashe beach house</p><p class="show-meta">Boat only. A house for the day, a chef and the whole crew.</p>' +
+      '<p class="mini">Which days?</p>' + dayPicker('beachPlan.ilasheDates', il, ['sun', 'boxing', 'newyear'], 'Ilashe days', a) +
+      (il.length ? '<p class="mini">Your role</p>' + chipSet('beachPlan.ilasheRole', bp.ilasheRole || 'split', [['baller', 'Main baller, it’s on me'], ['split', 'We’re contributing'], ['settings', 'I’m the settings']], 'Ilashe role') +
         '<p class="mini">How many people?</p>' + chipSet('beachPlan.ilasheGroup', group, [[6, '6'], [10, '10'], [15, '15'], [20, '20']], 'Group size') +
-        '<p class="club-cost">House, boat and drinks for ' + group + ': about <b>' + money(ilTotal) + '</b>. ' +
-        (bp.ilasheRole === 'baller' ? 'All on you, plus a ' + money(B.ilasheCaution) + ' caution fee you get back the next day.' : bp.ilasheRole === 'settings' ? 'You pay nothing. Bring the energy.' : 'Your share: ' + money(ilTotal / group) + '.') + '</p>' : '') + '</div></div>';
-    html += '<div class="show' + (bp.bclub ? ' is-on' : '') + '"><div class="show-opts"><p class="show-name">Beach club</p><p class="show-meta">Day beds, DJs and a minimum spend. Prices are our estimate.</p>' +
-      stepper('beachPlan.bclub', bp.bclub || 0, 0, 6, 'Visits', '') +
-      (bp.bclub ? chipSet('beachPlan.bclubVenue', bp.bclubVenue || 'nautica', D.prices.beachClubs.map(function (b) { return [b[0], esc(b[1].split(',')[0])]; }), 'Beach club') +
+        '<p class="club-cost">House, boat and drinks for ' + group + ': about <b>' + money(ilTotal) + '</b> a day. ' +
+        (bp.ilasheRole === 'baller' ? 'All on you for ' + daysLine(il.length, 'day') + ', plus a ' + money(B.ilasheCaution) + ' caution fee you get back the next day.'
+          : bp.ilasheRole === 'settings' ? 'You pay nothing. Bring the energy.' : 'Your share: ' + money(ilTotal / group) + ' a day, ' + money(ilTotal / group * il.length) + ' for ' + daysLine(il.length, 'day') + '.') + '</p>' : '') + '</div></div>';
+    html += '<div class="show' + (bc.length ? ' is-on' : '') + '"><div class="show-opts"><p class="show-name">Beach club</p><p class="show-meta">Day beds, DJs and a minimum spend. Prices are our estimate.</p>' +
+      '<p class="mini">Which days?</p>' + dayPicker('beachPlan.bclubDates', bc, ['sun', 'boxing', 'newyear'], 'Beach club days', a) +
+      (bc.length ? chipSet('beachPlan.bclubVenue', bp.bclubVenue || 'nautica', D.prices.beachClubs.map(function (b) { return [b[0], esc(b[1].split(',')[0])]; }), 'Beach club') +
         chipSet('beachPlan.bclubMode', bp.bclubMode || 'entry', [['entry', 'Entry, food and drinks <b>' + money(B.clubEntry) + '</b>'], ['daybed', 'Day bed or cabana <b>' + money(B.clubDaybed) + ' min</b>']], 'How you’re doing it') +
         (bp.bclubMode === 'daybed' ? stepper('beachPlan.bclubSplit', bp.bclubSplit || 4, 1, 12, 'Splitting with', 'people') : '') : '') + '</div></div>';
     return html + '</div>';
   }
   function beachTally(a) {
-    var bp = a.beachPlan, n = (bp.tarkwa || 0) + (bp.ilashe || 0) + (bp.bclub || 0);
-    return n ? n + (n === 1 ? ' beach day' : ' beach days') + ' planned.' : 'No beach days yet. Add a trip.';
+    var bp = a.beachPlan, n = (bp.tarkwaDates || []).length + (bp.ilasheDates || []).length + (bp.bclubDates || []).length;
+    return n ? daysLine(n, 'beach day') + ' planned.' : 'No beach days yet. Tap the days you’re going.';
   }
 
   // ---------- shortlet nights ----------
@@ -592,7 +683,9 @@
     if (s.custom === 'name') {
       body += '<div class="q-group"><label class="visually-hidden" for="name">Your name</label>' +
         '<input class="textfield" id="name" maxlength="20" autocomplete="given-name" placeholder="e.g. Tolu" value="' + esc(a.name) + '">' +
-        (S.enabled ? '<label class="check"><input type="checkbox" id="share" ' + (a.share ? 'checked' : '') + '><span>Add my answers to the anonymous Lagos-wide stats. Your name is never sent.</span></label>' : '') + '</div>';
+        (S.enabled ? '<label class="check"><input type="checkbox" id="share" ' + (a.share ? 'checked' : '') + '><span>Count my plan in the Lagos-wide stats. It’s anonymous: no name, number or location, just a random ID for this phone.</span></label>' +
+          '<label class="handle-field" for="handle"><span class="mini">Want the live ticker to hail you (or shade you)? Add your X handle. Optional.</span>' +
+          '<span class="handle-box"><span aria-hidden="true">@</span><input class="textfield" id="handle" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourhandle" value="' + esc(a.handle || '') + '"></span></label>' : '') + '</div>';
     }
 
     var complete = isComplete(s, a), foot = '', tally = '';
@@ -618,7 +711,15 @@
     );
   }
 
-  function refreshStep() { var y = window.scrollY; renderStep(state.index); window.scrollTo(0, y); }
+  var FOCUS_KEYS = ['data-action', 'data-path', 'data-d', 'data-id', 'data-i', 'data-v', 'data-key', 'data-set', 'data-field', 'data-k'];
+  function refreshStep() {
+    var y = window.scrollY, f = document.activeElement, sel = '';
+    if (f && f !== document.body && app.contains(f) && window.CSS && CSS.escape) {
+      sel = FOCUS_KEYS.map(function (k) { var v = f.getAttribute(k); return v == null ? '' : '[' + k + '="' + CSS.escape(v) + '"]'; }).join('');
+    }
+    renderStep(state.index); window.scrollTo(0, y);
+    if (sel) { var g = app.querySelector(sel); if (g) { try { g.focus({ preventScroll: true }); } catch (e) { /* old browser */ } } }
+  }
 
   // ---------- navigation (the phone's back button works too) ----------
   function go(index) { history.pushState({ sapa: 'q', i: index }, ''); renderStep(index); window.scrollTo(0, 0); }
@@ -648,17 +749,17 @@
 
     switch (act) {
       case 'home': ev.preventDefault(); history.pushState(null, '', location.pathname + location.search + location.hash); renderHome(); return;
-      case 'start': state.a = fresh(); state.live = null; state.original = null; state.plan = null; go(0); return;
+      case 'start': S.event('start'); state.openDays = null; state.a = fresh(); state.live = null; state.original = null; state.plan = null; go(0); return;
       case 'back': history.back(); return;
       case 'next': advance(); return;
       case 'finish': readNameStep(); finish(); return;
-      case 'retake': state.a = fresh(); state.live = null; state.result = null; state.original = null; state.plan = null; go(0); return;
-      case 'share': shareImage(); return;
-      case 'save': saveImage(); return;
-      case 'whatsapp': openLink('https://wa.me/?text=' + encodeURIComponent(shareText(false) + ' ' + groupLink())); return;
-      case 'x': openLink('https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText(true)) + '&url=' + encodeURIComponent(groupLink())); return;
-      case 'copy': copyLink(groupLink()); return;
-      case 'group-wa': openLink('https://wa.me/?text=' + encodeURIComponent(groupText() + ' ' + groupLink())); return;
+      case 'retake': state.openDays = null; state.a = fresh(); state.live = null; state.result = null; state.original = null; state.plan = null; go(0); return;
+      case 'share': S.event('share'); shareImage(); return;
+      case 'save': S.event('share'); saveImage(); return;
+      case 'whatsapp': S.event('share'); openLink('https://wa.me/?text=' + encodeURIComponent(shareText(false) + ' ' + groupLink('wa'))); return;
+      case 'x': S.event('share'); openLink('https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText(true)) + '&url=' + encodeURIComponent(groupLink('x'))); return;
+      case 'copy': S.event('share'); copyLink(groupLink('link')); return;
+      case 'group-wa': S.event('share'); openLink('https://wa.me/?text=' + encodeURIComponent(groupText() + ' ' + groupLink('group'))); return;
       case 'tab': state.tab = el.getAttribute('data-tab'); renderTab(); return;
       case 'target': state.planTarget = el.getAttribute('data-t'); buildPlan(); renderTab(); return;
       case 'step': var i = +el.getAttribute('data-i'); state.planOn[i] = !state.planOn[i]; renderTab(); return;
@@ -671,11 +772,21 @@
       case 'clearamt': if (el.getAttribute('data-field') === 'wallet') a.wallet = null; else a.inflowAmount = null; refreshStep(); return;
       case 'wallet-zero': a.wallet = 0; refreshStep(); return;
       case 'plan': var pk = el.getAttribute('data-k'); a.plans = a.plans || {}; a.plans[pk] = !a.plans[pk]; refreshStep(); return;
-      case 'club': if (a.clubs[id]) delete a.clubs[id]; else a.clubs[id] = clubDefaults(a, M.CLUBS[id]); refreshStep(); return;
-      case 'cspot':
-        var cx = a.clubs[id];
-        if (cx) { cx.spot = +el.getAttribute('data-i'); var csp = M.CLUBS[id].spots[cx.spot]; if (csp[2] === 'table') { if (cx.pay === 'me') cx.pay = 'split'; } else if (cx.pay !== 'settings') cx.pay = 'me'; }
+      case 'club':
+        if (a.clubs[id]) { delete a.clubs[id]; if (state.openDays === 'clubs.' + id + '.dates') state.openDays = null; }
+        else { a.clubs[id] = clubDefaults(a, M.CLUBS[id]); state.openDays = 'clubs.' + id + '.dates'; }
         refreshStep(); return;
+      case 'daytoggle': var dtp = el.getAttribute('data-path'); state.openDays = state.openDays === dtp ? null : dtp; refreshStep(); return;
+      case 'ctable': if (a.clubs[id]) a.clubs[id].table = +el.getAttribute('data-i'); refreshStep(); return;
+      case 'pickday':
+        var pp = el.getAttribute('data-path'), pd = el.getAttribute('data-d'), pl = (getPath(a, pp) || []).slice(), pix = pl.indexOf(pd);
+        if (pix === -1) pl.push(pd); else pl.splice(pix, 1);
+        setDays(a, pp, pl); refreshStep(); return;
+      case 'pickset':
+        var sp2 = el.getAttribute('data-path'), dset = DAY_SETS[el.getAttribute('data-set')], from2 = firstPickable(a), cur2 = (getPath(a, sp2) || []).slice();
+        if (dset) M.dateRange(D.season.start, D.season.dettyEnd).forEach(function (d) { if (d >= from2 && dset[1](d) && cur2.indexOf(d) === -1) cur2.push(d); });
+        setDays(a, sp2, cur2); refreshStep(); return;
+      case 'pickclear': setDays(a, el.getAttribute('data-path'), []); refreshStep(); return;
       case 'num':
         var np = el.getAttribute('data-path'), nv = (+getPath(a, np) || 0) + +el.getAttribute('data-d');
         setPath(a, np, Math.min(+el.getAttribute('data-max'), Math.max(+el.getAttribute('data-min'), nv))); refreshStep(); return;
@@ -720,8 +831,8 @@
       var c = D.crews[v] || D.crews.solo;
       Object.keys(a.picks).forEach(function (id) { a.picks[id].qty = c.plusOne ? 2 : 1; a.picks[id].free = !!c.invited; });
       Object.keys(a.clubs).forEach(function (id) {
-        var x = a.clubs[id], table = M.CLUBS[id].spots[x.spot || 0][2] === 'table';
-        if (c.invited) x.pay = 'settings'; else if (x.pay === 'settings') x.pay = table ? 'split' : 'me';
+        var x = a.clubs[id];
+        if (c.invited) x.pay = 'settings'; else if (x.pay === 'settings') x.pay = 'split';
       });
       if (v !== 'couple' && v !== 'sponsored') a.partnerGift = null;
     }
@@ -734,6 +845,7 @@
   app.addEventListener('input', function (ev) {
     var el = ev.target, field = el.getAttribute && el.getAttribute('data-field');
     if (!field) return;
+    if (field === 'drinks') { typedDrinks(el); return; }
     var raw = el.value, caret = el.selectionStart == null ? raw.length : el.selectionStart;
     var digitsBefore = raw.slice(0, caret).replace(/[^\d]/g, '').length;
     var digits = raw.replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '');
@@ -757,6 +869,20 @@
       if (hint) hint.textContent = amt != null ? 'About ' + money(M.toNaira(amt, state.a.currency)) + ' at street rate.' : 'We convert at street rate.';
     }, 450);
   });
+  // Typing a drinks budget: keep the box as typed, update the cost line, redraw the chips once they leave the box.
+  function typedDrinks(el) {
+    var id = el.getAttribute('data-id'), x = state.a.clubs[id], c = M.CLUBS[id];
+    if (!x || !c) return;
+    var digits = el.value.replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '');
+    x.drinks = digits ? Math.min(1e10, parseInt(digits, 10)) : 0;
+    var f = fmtInt(x.drinks || null); if (el.value !== f) el.value = f;
+    var cost = app.querySelector('.club-cost[data-cost="' + id + '"]'); if (cost) cost.innerHTML = clubCostLine(state.a, c, x);
+    var floor = M.clubTable(c, x)[1], counted = M.clubDrinks(c, x);
+    Array.prototype.forEach.call(app.querySelectorAll('.chip[data-path="clubs.' + id + '.drinks"]'), function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-drinks') === counted)); });
+    var note = app.querySelector('.q-note[data-note="' + id + '"]'); if (note) note.hidden = !(x.drinks > 0 && x.drinks < floor);
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(function () { var live = app.querySelector('.live'); if (live) live.outerHTML = liveBar(state.a); }, 450);
+  }
   app.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Enter') return;
     var field = ev.target.getAttribute && ev.target.getAttribute('data-field');
@@ -767,8 +893,13 @@
   function readNameStep() {
     var n = document.getElementById('name'); if (n) state.a.name = n.value.replace(/\s+/g, ' ').trim().slice(0, 20);
     var sh = document.getElementById('share'); if (sh) state.a.share = sh.checked;
+    var hd = document.getElementById('handle'); if (hd) state.a.handle = cleanHandle(hd.value);
   }
-  function openLink(url) { var w = window.open(url, '_blank', 'noopener'); if (!w) location.href = url; }
+  function cleanHandle(v) { var h = String(v || '').trim().replace(/^@+/, ''); return /^[A-Za-z0-9_]{1,15}$/.test(h) ? h : ''; }
+  function openLink(url) {
+    var w = window.open(url, '_blank');
+    if (w) { try { w.opener = null; } catch (e) { /* cross-origin already */ } } else location.href = url;
+  }
 
   // ---------- changing one part of the plan from the results ----------
   function startEdit(stepId) {
@@ -820,7 +951,7 @@
     var wait = new Promise(function (r) { setTimeout(r, reduce ? 300 : 2600); });
     Promise.all([wait, rebuildCard()]).then(function () {
       clearInterval(iv);
-      if (history.state && history.state.sapa === 'r') { renderResults(); submitStats(); }
+      if (history.state && history.state.sapa === 'r') { renderResults(); S.event('finish'); submitStats(); }
     });
   }
 
@@ -829,6 +960,7 @@
     if (state.cardUrl && state.cardUrl.indexOf('blob:') === 0) URL.revokeObjectURL(state.cardUrl);
     state.cardBlob = null; state.cardUrl = null;
     var token = state.cardToken = (state.cardToken || 0) + 1;
+    withTalk(state.result);
     state.cardReady = ART.fontsReady().then(function () {
       var card = ART.renderCard(state.result, { name: state.a.name, crew: state.a.crew, url: SITE === CFG.siteUrl && CFG.displayUrl ? CFG.displayUrl : DISPLAY, handle: CFG.handle });
       return new Promise(function (resolve) {
@@ -846,6 +978,7 @@
     rebuildCard();
     renderResults(); window.scrollTo(0, 0);
     if (msg) toast(msg);
+    submitStats();
   }
 
   function landfallSub(r) {
@@ -867,7 +1000,7 @@
         '<section class="reveal">' +
           '<div class="r-top"><div><p class="r-who">' + who + '</p><p class="r-sub tight">' + esc(r.severity) + '</p></div><div class="r-icon">' + ART.iconSVG(sky, M.WEATHER[sky].label) + '</div></div>' +
           '<h1 class="display r-persona" tabindex="-1" data-focus>' + esc(r.persona.name) + '</h1>' +
-          '<p class="r-roast">' + esc(r.persona.roast) + '</p>' +
+          talkHTML(withTalk(r).talk, r) +
         '</section>' +
         '<section class="reveal"><p class="r-label">' + (r.sapaDate ? 'Sapa makes landfall' : 'No sapa landfall') + '</p>' +
           '<p class="display r-date">' + esc(r.sapaDate ? M.fmtDate(r.sapaDate) : money(r.left) + ' left') + '</p>' +
@@ -898,14 +1031,28 @@
           '<button class="btn btn-quiet" data-action="copy" type="button">Copy link</button></div>' +
           '<button class="btn btn-quiet btn-block" data-action="save" type="button">Save image</button></div>' +
           '<p class="fine">Your link puts you on a group chat leaderboard. Whoever opens it can add their forecast.</p></section>' +
-        (S.enabled ? '<section class="stats" id="stats" aria-live="polite"><h2 class="r-h">You vs Lagos</h2><p class="fine">Reading the Lagos-wide skies…</p></section>' : '') +
+        (S.enabled ? '<section class="stats" id="stats" aria-live="polite"><h2 class="r-h">You vs Lagos</h2><p class="fine">Reading the Lagos-wide skies…</p></section>' +
+          '<section class="feed" id="feed-results" hidden></section>' : '') +
         methodHTML() +
         '<div class="r-again"><button class="btn btn-quiet btn-block" data-action="retake" type="button">Start a new forecast</button></div>' +
       '</article>' + footer(),
       sky
     );
     renderTab();
-    if (S.enabled) loadStats();
+    if (S.enabled) { loadStats(); loadTicker('feed-results', 5); }
+  }
+
+  // Hail or shade for this plan, and the one fix that moves landfall the most
+  function withTalk(r) {
+    if (r && r.talk === undefined) { try { r.talk = M.talk(state.a, r, M.bestFix(state.a, OPTS, r)); } catch (e) { r.talk = null; } }
+    return r;
+  }
+  function talkHTML(t, r) {
+    if (!t) return '<p class="r-roast">' + esc(r.persona.roast) + '</p>';
+    return '<p class="r-roast r-talk is-' + t.kind + '"><span class="talk-tag">' + (t.kind === 'shade' ? 'Shade' : 'Hail') + '<span class="visually-hidden">: </span></span>' + esc(t.line) + '</p>' +
+      (t.fix ? '<p class="r-fix">' + esc(t.fix) + '</p>' : '') +
+      (t.other ? '<p class="r-talk2"><span class="talk-tag' + (t.otherKind === 'shade' ? ' is-shade">Shade' : '">Hail') + '<span class="visually-hidden">: </span></span>' + esc(t.other) + '</p>' : '') +
+      (t.tip ? '<p class="r-talk2"><span class="talk-tag is-tip">Advice<span class="visually-hidden">: </span></span>' + esc(t.tip) + '</p>' : '');
   }
 
   function verdictHTML(v) {
@@ -930,7 +1077,7 @@
     var threats = r.ranked.filter(function (x) { return x.cat !== 'vibes' && x.cat !== 'januwary'; }).slice(0, 4);
     var maxAmt = threats.length ? threats[0].amount : 1;
     var clashes = r.clashes.map(function (c) {
-      return '<p class="r-clash"><b>' + esc(M.fmtDate(c.date)) + ':</b> ' + esc(c.names.join(' and ')) + ' on the same night. You have one body. We still counted every ticket.</p>';
+      return '<p class="r-clash"><b>' + esc(M.fmtDate(c.date)) + ':</b> ' + esc(c.names.join(' and ')) + ' on the same day. You have one body. We still counted all of it.</p>';
     }).join('');
     var mins = r.minWageMonths >= 2 ? '<p class="r-sub">Your December costs ' + Math.round(r.minWageMonths) + ' months of the ₦70,000 minimum wage.</p>' : '';
     return '<p class="r-narrative">' + esc(r.narrative) + '</p>' + mins + clashes +
@@ -1193,9 +1340,10 @@
       return Array.isArray(arr) ? arr.slice(0, 30).map(M.cleanEntry).filter(Boolean) : [];
     } catch (e) { return []; }
   }
-  function groupLink() {
+  function groupLink(via) {
     var entries = state.result ? groupEntries() : state.group;
     var base = SITE.split('#')[0];
+    if (via) base += (base.indexOf('?') === -1 ? '?' : '&') + 'via=' + via;
     return entries.length ? base + '#g=' + encodeGroup(entries) : base;
   }
   function groupText() {
@@ -1246,9 +1394,9 @@
     var P = D.prices, topics = {};
     D.sources.forEach(function (s) { (topics[s.topic] = topics[s.topic] || []).push(s); });
     return '<details class="method"><summary>How we worked this out</summary>' +
-      '<p>We lay your plans on the real December calendar: shows and party nights on their actual dates, clubs on the big Fridays and Saturdays, owambes on Saturdays, beach days and boat cruises on Sundays and holidays, street jams around Christmas, black tax on Christmas Eve. Each day’s spending comes off your wallet, money coming in goes on, and the first day the balance goes below zero is your landfall. If the money has to last till payday, January switches to plain survival: food and transport until salary lands.</p>' +
+      '<p>We lay your plans on the real December calendar: shows and party nights on their actual dates, clubs and beach days on the dates you pick, owambes on Saturdays, boat cruises on Sundays and holidays, street jams around Christmas, black tax on Christmas Eve. Each day’s spending comes off your wallet, money coming in goes on, and the first day the balance goes below zero is your landfall. If the money has to last till payday, January switches to plain survival: food and transport until salary lands.</p>' +
       '<ul>' +
-        '<li>Tickets use the published tier prices plus ' + Math.round(P.ticketFees * 100) + '% booking fees. Club tables use the published minimum spend plus about ' + Math.round(P.tableExtras * 100) + '% service and tax, split by however many of you there are. Where a club or a party doesn’t publish prices, we say so and use our estimate.</li>' +
+        '<li>Tickets use the published tier prices plus ' + Math.round(P.ticketFees * 100) + '% booking fees. Club tables start at the table’s minimum spend, or your drinks budget if it’s higher, plus about ' + Math.round(P.tableExtras * 100) + '% service and tax, split by however many of you there are. Clubs are ranked by what their tables cost. The parade is a promoter’s estimate of a full night of sparklers, LED boards and bottle girls. Where a club or a party doesn’t publish prices, we say so and use our estimate.</li>' +
         '<li>Mint: a ₦200 bundle is ₦200k of notes and a ₦500 bundle ₦500k, with about ' + Math.round(P.mintPremium * 100) + '% on top to the vendor.</li>' +
         '<li>Shortlets use a normal Lekki Phase 1 night by bedrooms, about ' + Math.round((P.shortlet.december - 1) * 100) + '% more in December and ' + Math.round((P.shortlet.peak - 1) * 100) + '% more from 18 December to 2 January. VI and Ikoyi cost more, Ajah and the mainland less. Caution fees leave your account at check-in and come back ' + P.shortlet.refundAfter + ' days after you check out.</li>' +
         '<li>Food follows where you sleep: at your parents’ the festive pot is free, living alone means a foodstuff shop or Chowdeck at about ₦' + P.food.chowdeckOrder.toLocaleString('en-US') + ' an order with fees.</li>' +
@@ -1264,24 +1412,53 @@
       }).join('') + '</ul></details>';
   }
 
-  // ---------- anonymous stats ----------
+  // ---------- stats, the backend and the live ticker ----------
+  // Sends the finished plan once per version of it (edits send the new version), at most 10 a visit.
   function submitStats() {
     var a = state.a, r = state.result;
-    if (!S.enabled || !a.share || r.retro) return;
-    if (recall('sapa_submitted') === TODAY) return; // one forecast per phone per day keeps the numbers honest
+    if (!S.enabled || !a.share || !r || r.retro) return;
+    withTalk(r);
+    var sig = [Math.round(r.damage), r.sapaDate, r.verdict.id, r.clubTitle, a.handle].join('|');
+    if (state.sentSig === sig || (state.sent || 0) >= 10) return;
+    state.sentSig = sig; state.sent = (state.sent || 0) + 1;
     var bp = planned(a, 'beach') ? a.beachPlan : {};
+    var plan = M.clone(a); delete plan.name; delete plan.handle;
     S.submit({
       traveller: a.traveller, crew: a.crew, currency: a.currency, wallet_ngn: Math.round(r.wallet), money_in_ngn: Math.round(r.moneyIn), damage_ngn: Math.round(r.damage),
       sapa_date: r.sapaDate, days_broke: r.daysBroke, persona: r.personaId, top_threat: r.top,
       horizon: r.horizon === 'flight' ? null : r.horizon, verdict: r.verdict.id, detty_score: r.verdict.score,
       shows: r.counts.shows, events: planned(a, 'shows') ? Object.keys(a.picks).slice(0, 40) : [],
-      club_nights: r.counts.clubs, mint_bundles: r.counts.mintBundles,
+      club_nights: r.counts.clubs, mint_bundles: r.counts.mintBundles, parades: r.counts.parades,
+      club_title: r.clubTitle, club_spend_ngn: Math.round(r.clubSpend || 0),
+      clubs: planned(a, 'clubs') ? Object.keys(a.clubs).filter(function (id) { return a.clubs[id] && a.clubs[id].n > 0; }).slice(0, 20) : [],
       owambes: r.counts.owambe, owambe_style: r.counts.owambe > 0 ? a.owambeStyle : null,
       beach_days: r.counts.beach, ilashe_trips: bp.ilashe || 0, boat_trips: r.counts.boat, jams: r.counts.jams, shortlet_nights: r.counts.shortletNights,
       impromptu: a.impromptu, late_food: a.lateFood, bored_runs: a.boredRuns,
       partner_gift: a.crew === 'couple' || a.crew === 'sponsored' ? a.partnerGift : null,
-      stay: a.stay, transport: a.transport, food: a.food, fits: a.fits, glam: a.glam, family: a.family, crossover: a.crossover, friend: a.friend
-    }).then(function (ok) { if (ok) store('sapa_submitted', TODAY); });
+      stay: a.stay, transport: a.transport, food: a.food, fits: a.fits, glam: a.glam, family: a.family, crossover: a.crossover, friend: a.friend,
+      handle: a.handle || null, talk: r.talk && r.talk.line ? r.talk.line.slice(0, 200) : null, plan: plan
+    });
+  }
+  function ago(iso) {
+    var m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+    return m < 2 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago';
+  }
+  function tickerHTML(t, n) {
+    if (!t || !t.recent || !t.recent.length) return '';
+    var rows = t.recent.slice(0, n).map(function (row) {
+      return '<li><p>' + esc(M.tickerLine(row)) + '</p><span class="feed-ago">' + esc(ago(row.at)) + '</span></li>';
+    });
+    var top = t.top_today && t.top_today.damage_ngn > 0 ? '<p class="feed-top"><span class="talk-tag">Biggest plan today<span class="visually-hidden">: </span></span>' + esc(M.tickerLine(t.top_today)) + '</p>' : '';
+    return '<h2 class="feed-h">Live from Lagos</h2>' + top + '<ul class="feed-list">' + rows.join('') + '</ul>' +
+      '<p class="fine">' + Number(t.total || 0).toLocaleString('en-US') + ' plans so far. Handles show only when people add them.</p>';
+  }
+  function loadTicker(boxId, n) {
+    if (!S.enabled) return;
+    S.fetchTicker().then(function (t) {
+      var box = document.getElementById(boxId), html = tickerHTML(t, n);
+      if (!box || !html) return;
+      box.innerHTML = html; box.hidden = false;
+    });
   }
   function loadStats() {
     var box = document.getElementById('stats');
@@ -1308,5 +1485,6 @@
 
   // ---------- boot ----------
   history.replaceState(null, '');
+  S.event('open'); S.startPings();
   renderHome();
 })();

@@ -175,9 +175,10 @@
     y += (pLines.length - 1) * pSize * 0.9 + 70;
 
     // roast
+    var said = res.talk && res.talk.line ? res.talk.line : res.persona.roast;
     font(ctx, 400, 40, FB); ctx.fillStyle = sky.soft;
-    wrap(ctx, res.persona.roast, CW).slice(0, 3).forEach(function (l, i) { ctx.fillText(l, P, y + i * 54); });
-    y += wrap(ctx, res.persona.roast, CW).slice(0, 3).length * 54 + 70;
+    wrap(ctx, said, CW).slice(0, 3).forEach(function (l, i) { ctx.fillText(l, P, y + i * 54); });
+    y += wrap(ctx, said, CW).slice(0, 3).length * 54 + 70;
     y = Math.max(y, 820);
 
     // landfall: the loud part

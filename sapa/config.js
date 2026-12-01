@@ -1,7 +1,8 @@
 // Sapa Forecast settings.
-// Live stats are optional: paste your Supabase project URL and publishable/anon key
-// (Project Settings > API) after running supabase/schema.sql. Leave them blank and
-// the app works exactly the same, just without the Lagos-wide numbers.
+// The backend is optional: paste your Supabase Project URL and publishable key (starts with sb_publishable_)
+// after running supabase/schema.sql. That switches on saved plans, the live ticker, "You vs Lagos" and the
+// admin dashboard at /sapa/admin/. Leave them blank and the app works the same, just offline.
+// Never put the secret or service_role key here: this file is public.
 window.SAPA_CONFIG = {
   supabaseUrl: '',
   supabaseKey: '',

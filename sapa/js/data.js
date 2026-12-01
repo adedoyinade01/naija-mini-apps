@@ -133,6 +133,13 @@
       // Mint: crisp notes for spraying. A ₦200 bundle is ₦200k of ₦200 notes, a ₦500 bundle ₦500k. Vendors charge 60-70% on top.
       mint: { 200: 200000, 500: 500000 },
       mintPremium: 0.65,
+      // Drinks for the night: quick picks. A table can never go below its minimum spend.
+      drinksPresets: [500000, 1000000, 2500000, 5000000, 10000000],
+      // The parade: sparklers, your name on the LED board, the DJ stops the song. Promoters put a full night of it at ₦3m to ₦5m.
+      parade: { 1: 5000000, 2: 3000000, 3: 1500000 },
+      // Titles for the night, by what you personally spend (your share of the table plus mint). Any mint makes you Odogwu.
+      titles: { bigBaller: 2000000, odogwu: 5000000 },
+      clubTiers: { 1: 'Big money', 2: 'Premium', 3: 'Turn-up' },
 
       beach: {
         tarkwa: [['Basic: boat, entry and a hut', 50000], ['Small settings: food and drinks', 100000], ['Full settings: canopy, grill, bottles', 150000]],
@@ -191,20 +198,43 @@
 
     // Clubs. A spot is [name, price, 'pp' (per person) or 'table' (minimum spend), 1 if that price is our estimate].
     // est: the club doesn't publish prices, so every number is our estimate from similar clubs.
+    // Ranked from most to least expensive. Order is the rank: move a club up or down to re-rank it.
+    // tables: [name, minimum spend, estimate flag]. est: true means every price for that club is our estimate.
     clubs: [
-      { id: 'quilox', name: 'Club Quilox', area: 'Victoria Island', spots: [['Dance floor, own drinks', 100000, 'pp'], ['Regular table', 150000, 'table'], ['VIP table', 500000, 'table']] },
-      { id: 'vaniti', name: 'Vaniti Lagos', area: 'Victoria Island', spots: [['Dance floor, own drinks', 120000, 'pp', 1], ['Table', 1000000, 'table']] },
-      { id: 'library', name: 'The Library Lagos', area: 'Victoria Island', spots: [['Dance floor, own drinks', 100000, 'pp', 1], ['Table', 500000, 'table']] },
-      { id: 'loud', name: 'Loud Lagos', area: 'Victoria Island, opened January 2026', est: true, spots: [['Dance floor, own drinks', 100000, 'pp'], ['Table', 600000, 'table']] },
-      { id: 'zorya', name: 'Zorya 3.0', area: 'Victoria Island, fully revamped', est: true, spots: [['Dance floor, own drinks', 100000, 'pp'], ['Table', 500000, 'table']] },
-      { id: 'boho', name: 'Boho Lagos', area: 'Victoria Island', est: true, spots: [['Dance floor, own drinks', 100000, 'pp'], ['Table', 600000, 'table']] },
-      { id: 'zaza', name: 'Zaza Lagos', area: 'Victoria Island, dinner show, 25 and over', spots: [['Dinner show and drinks', 100000, 'pp'], ['Table', 800000, 'table', 1]] },
-      { id: 'dna', name: 'Club DNA', area: 'Victoria Island', spots: [['Regular night', 100000, 'pp'], ['Table', 400000, 'table', 1]] },
-      { id: 'hotbox', name: 'Hotbox Lagos', area: 'Victoria Island', spots: [['Party ticket and drinks', 40000, 'pp', 1], ['Table', 300000, 'table', 1]] },
-      { id: 'bayrock', name: 'Bayrock Lifestyle', area: 'Lekki Phase 1', est: true, spots: [['Dance floor, own drinks', 80000, 'pp'], ['Table', 400000, 'table']] },
-      { id: 'mako', name: 'Mako Lagos', area: 'Members-only club, you need a member', est: true, spots: [['Guest of a member, own drinks', 150000, 'pp'], ['Table', 1000000, 'table']] },
-      { id: 'voyage', name: 'Voyage Lagos', area: 'Ikeja GRA', est: true, spots: [['Dance floor, own drinks', 50000, 'pp'], ['Table', 300000, 'table']] },
-      { id: 'xtacy', name: 'Xtacy Lagos', area: 'Oregun, Ikeja, free entry', spots: [['Free entry, own drinks', 40000, 'pp', 1], ['Silver table, 5 seats', 750000, 'table']] }
+      { id: 'vaniti', tier: 1, name: 'Vaniti Lagos', area: 'Victoria Island', perk: 'Themed nights, live performances and a VVIP section where the big money sits.',
+        tables: [['Table', 1000000], ['VIP', 2000000, 1], ['VVIP', 3500000, 1]] },
+      { id: 'quilox', tier: 1, name: 'Club Quilox', area: 'Victoria Island', perk: 'VIP sections on several floors, soundproof rooms and a self-DJ option.',
+        tables: [['Table', 500000], ['VIP', 1000000], ['VVIP', 3000000, 1]] },
+      { id: 'proxy', tier: 1, name: 'Proxy Lagos', area: 'Victoria Island, open again after the court case', est: true, perk: 'VIP lounges and premium bottle service.',
+        tables: [['Table', 700000], ['VIP', 1500000], ['VVIP', 3000000]] },
+      { id: 'vein', tier: 1, name: 'Vein Lagos', area: 'Victoria Island, opened December 2025', est: true, perk: 'A theme every night: Bloodrush Wednesdays, Pressure Point Fridays, Owambe Saturdays, with dancers.',
+        tables: [['Table', 700000], ['VIP', 1500000], ['VVIP', 3000000]] },
+      { id: 'mako', tier: 1, name: 'Mako Lagos', area: 'Members only, you need a member', est: true, perk: 'Members-only room. You get in as a member’s guest.',
+        tables: [['Guest table', 1000000], ['Member’s table', 2500000]] },
+      { id: 'library', tier: 2, name: 'The Library Lagos', area: 'Victoria Island', perk: 'Dinner, a theatre-style show, then the after-party.',
+        tables: [['Table', 500000], ['VIP', 1500000, 1]] },
+      { id: 'zaza', tier: 2, name: 'Zaza Lagos', area: 'Victoria Island, 25 and over', perk: 'Dinner show with performers, then the party.',
+        tables: [['Table', 800000, 1], ['VIP', 1500000, 1]] },
+      { id: 'silverfox', tier: 2, name: 'Silver Fox Lagos', area: 'Gentlemen’s club', est: true, perk: 'Stage shows, and big-name performers on special nights.',
+        tables: [['Table', 500000], ['VIP', 1200000]] },
+      { id: 'loud', tier: 2, name: 'Loud Lagos', area: 'Victoria Island, opened January 2026', est: true, perk: 'One of the newest big rooms on the Island.',
+        tables: [['Table', 600000], ['VIP', 1200000]] },
+      { id: 'boho', tier: 2, name: 'Boho Lagos', area: 'Victoria Island', est: true, perk: 'Bohemian-chic room with an artsy, easy party vibe.',
+        tables: [['Table', 600000], ['VIP', 1200000]] },
+      { id: 'dna', tier: 2, name: 'Club DNA', area: 'Victoria Island', perk: 'Where Afrobeats stars hang out. Your table can end up two tables from your playlist.',
+        tables: [['Table', 500000, 1], ['VIP', 1000000, 1]] },
+      { id: 'xtacy', tier: 2, name: 'Xtacy Lagos', area: 'Oregun, Ikeja, free entry', perk: 'The mainland’s big table spot. Free entry, tables by the seat.',
+        tables: [['Silver table, 5 seats', 750000], ['Gold table', 1500000, 1]] },
+      { id: 'zorya', tier: 3, name: 'Zorya 3.0', area: 'Victoria Island, fully revamped', est: true, perk: 'Fully revamped for its third run.',
+        tables: [['Table', 500000], ['VIP', 1000000]] },
+      { id: 'hotbox', tier: 3, name: 'Hotbox Lagos', area: 'Victoria Island', perk: 'Party nights with a big, young crowd.',
+        tables: [['Table', 500000, 1], ['VIP', 1000000, 1]] },
+      { id: 'redroom', tier: 3, name: 'Red Room Empire', area: 'Open every night till 7am', est: true, perk: 'Red lights, a packed floor and no closing time worth mentioning.',
+        tables: [['Table', 500000], ['VIP', 1000000]] },
+      { id: 'bayrock', tier: 3, name: 'Bayrock Lifestyle', area: 'Lekki Phase 1', est: true, perk: 'Lekki’s own. No need to cross to the Island.',
+        tables: [['Table', 500000], ['VIP', 1000000]] },
+      { id: 'voyage', tier: 3, name: 'Voyage Lagos', area: 'Ikeja GRA', est: true, perk: 'Mainland nights without the bridge.',
+        tables: [['Table', 500000], ['VIP', 1000000]] }
     ],
 
     calendar: {
@@ -279,7 +309,13 @@
       { topic: 'Party nights', title: 'TheChibyVerse: South Social every Friday, ₦10k to ₦25k', url: 'https://www.thechibyverse.com/detty-december-lagos/' },
       { topic: 'Party nights', title: 'The Guardian: Roadblock returns on 19 December 2026', url: 'https://guardian.ng/?p=2880432' },
       { topic: 'Party nights', title: 'Roadblock: free tickets and ₦25,000 VIP at the last edition', url: 'https://roadblockng.com/ticket/roadblock/' },
-      { topic: 'Clubs and tables', title: 'Pulse: a regular club night at Quilox, DNA or Zaza is about ₦100k', url: 'https://www.pulse.ng/story/lagos-nightlife-rooftops-boats-2025101413482866227' },
+      { topic: 'Clubs and tables', title: 'BusinessDay: a premium table at Quilox starts above ₦1 million', url: 'https://businessday.ng/opinion/article/the-n900-billion-nightlife-economy-and-the-quilox-example/' },
+      { topic: 'Clubs and tables', title: 'New Lines: the Dorime parade, ₦3m to ₦5m in one night', url: 'https://newlinesmag.com/reportage/coffins-champagne-and-status-in-lagos-nightclubs/' },
+      { topic: 'Clubs and tables', title: 'The Sun: VEIN Lagos opens in Victoria Island', url: 'https://thesun.ng/vein-lagos-officially-opens-redefining-ultra-premium-nightlife-in-nigeria/' },
+      { topic: 'Clubs and tables', title: 'Nairametrics: court refuses to keep Proxy sealed', url: 'https://nairametrics.com/2026/01/14/ndlea-loses-bid-to-stop-proxy-night-club-unsealing-by-court/' },
+      { topic: 'Clubs and tables', title: 'ThisDay: Silver Fox Lagos, gentlemen’s club', url: 'https://www.thisdaylive.com/2026/01/06/shenseea-sets-silver-fox-lagos-ablaze-in-a-night-of-unmatched-energy' },
+      { topic: 'Clubs and tables', title: 'Music In Africa: Quilox VIP floors and self-DJ option', url: 'https://musicinafrica.net/directory/quilox' },
+      { topic: 'Local knowledge', title: 'Club tables start from about ₦500k (Lagos locals). Club ranks and the four new clubs’ prices are our estimates' },
       { topic: 'Clubs and tables', title: 'Xtacy Lagos table packages', url: 'https://www.xtacylagos.com/events/live-with-naira-marley' },
       { topic: 'Clubs and tables', title: 'ThisDay: Loud Lagos opens in Victoria Island', url: 'https://www.thisdaylive.com/2025/12/23/loud-lagos-enters-victoria-island-nightlife-scene/' },
       { topic: 'Beach', title: 'Nigeria Property Centre: Ilashe beach houses from ₦1.8m a day', url: 'https://nigeriapropertycentre.com/for-rent/short-let/houses/lagos/ilashe/showtype' },

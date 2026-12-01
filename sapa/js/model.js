@@ -70,46 +70,49 @@
     'odogwu', 'ilashe_landlord', 'chowdeck_warrior', 'street_jam_general', 'boat_captain', 'late_night_diner', 'just_one_drink'];
 
   var PERSONAS = {
-    januwary_landlord: { name: 'Januwary Landlord', roast: 'While everyone is crying in January, you’ll be the one approving loan requests.' },
-    indoor_champion: { name: 'Indoor Champion', roast: 'AC on 16, jollof on the stove, Netflix on loop. Your wallet sends its regards.' },
-    champagne_plans: { name: 'Champagne Plans, Zobo Budget', roast: 'The plans are elite. The account balance did not get the memo.' },
-    budget_baller: { name: 'Budget Baller', roast: 'Detty December on a danfo budget. Respect the hustle, fear the maths.' },
-    ijgb_menace: { name: 'IJGB Menace', roast: 'You landed with an accent and you’re leaving with an overdraft.' },
-    soft_life: { name: 'Soft Life Strategist', roast: 'Enjoying December and still paying rent in January? Teach us.' },
-    festival_rat: { name: 'Festival Rat', roast: 'Your ticket app knows you better than your mum does.' },
-    golden_circle: { name: 'Golden Circle Gang', roast: 'You don’t watch concerts. Concerts watch you.' },
-    table_ambassador: { name: 'Table Ambassador', roast: 'Sparklers, your name on the LED screen, zero thoughts about January.' },
-    club_commissioner: { name: 'Club Commissioner', roast: 'The bouncers know your name. So does your bank, for different reasons.' },
-    owambe_commissioner: { name: 'Owambe Commissioner', roast: 'You’ll attend more weddings this month than the couple’s parents.' },
-    lekki_landlord: { name: 'Lekki Landlord (Temporary)', roast: 'Paying hotel prices to sleep four hours a night.' },
-    bolt_vip: { name: 'Bolt’s Favourite Customer', roast: 'Surge pricing has your photo on the office wall.' },
-    traffic_resident: { name: 'Third Mainland Resident', roast: 'You’ll spend more of December in traffic than at the actual parties.' },
-    small_chops_minister: { name: 'Small Chops Minister', roast: 'Every brunch spot on the island has your order memorised.' },
-    family_atm: { name: 'Family ATM', roast: 'Your “what did you bring for me” list is longer than your playlist.' },
-    cabana_correspondent: { name: 'Cabana Correspondent', roast: 'Your December is 80% sand, 20% suya.' },
-    sponsor_season: { name: 'Sponsor of the Season', roast: 'Two tickets, two plates, one salary. Love is beautiful. Love is also expensive.' },
-    settings_babe: { name: 'Certified Settings Babe', roast: 'You don’t buy tickets, you receive invitations. Your only real expense is looking like you belong there.' },
-    independent_era: { name: 'Independent Babe Era', roast: 'Your money, your plans, your Bolt. Nobody can talk.' },
-    sponsored_content: { name: 'Sponsored Content', roast: 'Your partner covers the outings. You cover looking like you deserve them.' },
-    squad_treasurer: { name: 'Squad Treasurer', roast: 'You split everything four ways and somehow still paid the most.' },
-    drip_minister: { name: 'Drip Minister', roast: 'You’ll spend more on outfits than on the actual events. Worth it, honestly.' },
-    odogwu: { name: 'Certified Odogwu', roast: 'You don’t spend money at the club, you rain it. The mint vendor has your number saved.' },
-    ilashe_landlord: { name: 'Ilashe Landlord', roast: 'Beach house, boat, chef. You’re hosting half of Lagos and paying for all of it.' },
-    chowdeck_warrior: { name: 'Chowdeck Warrior', roast: 'The riders know your gate code. Your kitchen is just for decoration.' },
-    street_jam_general: { name: 'Street Jam General', roast: 'Bring your own bottle, leave with three new friends. The streets are your club.' },
-    boat_captain: { name: 'Boat Cruise Captain', roast: 'Third Mainland traffic could never. You’re doing December on water.' },
-    late_night_diner: { name: 'Jay’s Diner Board Member', roast: 'Every night ends at 3am with shawarma. Your stomach works the night shift.' },
-    just_one_drink: { name: '“Just One Drink” Ambassador', roast: 'You never plan to go out. You just keep ending up outside.' }
+    januwary_landlord: { name: 'Januwary Landlord', roast: 'When everybody dey cry for January, na you go dey approve loan requests.' },
+    indoor_champion: { name: 'Indoor Champion', roast: 'AC on 16, jollof for fire, Netflix on repeat. Your account dey thank you.' },
+    champagne_plans: { name: 'Champagne Plans, Zobo Budget', roast: 'Your plans na champagne, your account na zobo. Una never meet.' },
+    budget_baller: { name: 'Budget Baller', roast: 'Detty December with danfo budget. We respect the hustle, but maths no dey lie.' },
+    ijgb_menace: { name: 'IJGB Menace', roast: 'You land with accent, you go return with overdraft.' },
+    soft_life: { name: 'Soft Life Strategist', roast: 'You go enjoy December and still pay rent for January? Abeg run class.' },
+    festival_rat: { name: 'Festival Rat', roast: 'Your ticket app sabi you pass your mama.' },
+    golden_circle: { name: 'Golden Circle Gang', roast: 'You no dey watch concert. Na concert dey watch you.' },
+    table_ambassador: { name: 'Table Ambassador', roast: 'Sparklers, your name for LED screen, zero thought about January.' },
+    club_commissioner: { name: 'Club Commissioner', roast: 'Bouncers know your name. Your bank sef know am, but for different reason.' },
+    owambe_commissioner: { name: 'Owambe Commissioner', roast: 'You go attend more wedding this month pass the couple papa and mama.' },
+    lekki_landlord: { name: 'Lekki Landlord (Temporary)', roast: 'You dey pay hotel money to sleep four hours. Landlord, temporary.' },
+    bolt_vip: { name: 'Bolt’s Favourite Customer', roast: 'Surge pricing don hang your picture for their office wall.' },
+    traffic_resident: { name: 'Third Mainland Resident', roast: 'You go spend more of December for traffic pass inside the party.' },
+    small_chops_minister: { name: 'Small Chops Minister', roast: 'Every brunch spot for Island don cram your order.' },
+    family_atm: { name: 'Family ATM', roast: 'Your “wetin you bring for me” list long pass your playlist.' },
+    cabana_correspondent: { name: 'Cabana Correspondent', roast: 'Your December na 80% sand, 20% suya.' },
+    sponsor_season: { name: 'Sponsor of the Season', roast: 'Two tickets, two plates, one salary. Love sweet, but love no dey pay rent.' },
+    settings_babe: { name: 'Certified Settings Babe', roast: 'You no dey buy ticket, na invitation you dey receive. Your only expense na to look like say you belong.' },
+    independent_era: { name: 'Independent Babe Era', roast: 'Your money, your plans, your Bolt. Nobody fit talk.' },
+    sponsored_content: { name: 'Sponsored Content', roast: 'Your partner dey cover the outing. You dey cover looking like you deserve am.' },
+    squad_treasurer: { name: 'Squad Treasurer', roast: 'Una split everything four ways, yet na you still pay pass.' },
+    drip_minister: { name: 'Drip Minister', roast: 'You go spend more for outfit pass the event itself. Honestly, e worth am.' },
+    odogwu: { name: 'Certified Odogwu', roast: 'You no dey spend money for club, you dey rain am. Mint vendor don save your number.' },
+    ilashe_landlord: { name: 'Ilashe Landlord', roast: 'Beach house, boat, chef. You dey host half of Lagos and na you dey pay.' },
+    chowdeck_warrior: { name: 'Chowdeck Warrior', roast: 'Riders know your gate code. Your kitchen na just decoration.' },
+    street_jam_general: { name: 'Street Jam General', roast: 'Bring your own bottle, comot with three new friends. Street na your club.' },
+    boat_captain: { name: 'Boat Cruise Captain', roast: 'Third Mainland traffic no fit you. You dey do December on top water.' },
+    late_night_diner: { name: 'Jay’s Diner Board Member', roast: 'Every night end for 3am with shawarma. Your belle dey work night shift.' },
+    just_one_drink: { name: '“Just One Drink” Ambassador', roast: 'You no dey plan to go out. You just dey end up outside.' }
   };
 
   var VERDICTS = {
-    detty: { name: 'Certified Detty', line: 'Plenty of fun and the account survived. Who is your accountant?' },
-    detty_dirty: { name: 'Detty now, Dirty later', line: 'December is detty. January is going to be very dirty.' },
-    dry: { name: 'Dry December', line: 'The money survived. The vibes did not.' },
-    dirty: { name: 'Dirty December', line: 'Broke, and you didn’t even enjoy it. Abeg rethink.' }
+    detty: { name: 'Certified Detty', line: 'Plenty enjoyment and the account still dey breathe. Who be your accountant?' },
+    detty_dirty: { name: 'Detty now, Dirty later', line: 'December go detty. January go dirty well well.' },
+    dry: { name: 'Dry December', line: 'Money survive, but vibes die. Na so you wan take do December?' },
+    dirty: { name: 'Dirty December', line: 'You don broke and you no even enjoy am. Abeg rethink.' }
   };
 
   var CLUBS = {}; D.clubs.forEach(function (c) { CLUBS[c.id] = c; });
+  var CLUB_RANK = {}; D.clubs.forEach(function (c, i) { CLUB_RANK[c.id] = i + 1; });
+  var CLUB_TITLES = { settings: 'Settings', baller: 'Baller', big_baller: 'Big Baller', odogwu: 'Odogwu' };
+  var TITLE_ORDER = ['settings', 'baller', 'big_baller', 'odogwu'];
   var BEACH_CLUBS = {}; D.prices.beachClubs.forEach(function (b) { BEACH_CLUBS[b[0]] = b[1]; });
   var AREA_NAME = { lekki: 'Lekki Phase 1', vi: 'VI or Ikoyi', ajah: 'Ajah side', mainland: 'the mainland' };
 
@@ -118,6 +121,48 @@
   function shares(a) { return crewOf(a).shares || 1; }          // a couple pays two shares of anything split
   function travelling(a) { return a.traveller === 'ijgb' || a.traveller === 'visitor'; }
   function plansOn(a, k) { return !a.plans || !!a.plans[k]; }     // no menu at all (old answers, tests) means everything counts
+
+  // ---------- days people picked on a calendar ----------
+  var ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+  function pickedDays(list) { // the days someone tapped, cleaned: real dates in the season, sorted, no repeats
+    if (!Array.isArray(list)) return null;
+    var seen = {};
+    return list.filter(function (d) {
+      if (typeof d !== 'string' || !ISO_DAY.test(d) || d < D.season.start || d > D.season.dettyEnd || seen[d]) return false;
+      seen[d] = true; return true;
+    }).sort();
+  }
+  function clubNightsCount(x) { var p = pickedDays(x.dates); return p ? p.length : clampInt(x.n, 0, 20, 0); }
+  function beachCount(bp, k) { var p = pickedDays(bp[k + 'Dates']); return p ? p.length : clampInt(bp[k], 0, 8, 0); }
+  // Planner cuts on picked days drop the earliest one: that's the money that leaves first.
+  function dropFirstClubNight(x) { var p = pickedDays(x.dates); if (p) { x.dates = p.slice(1); x.n = x.dates.length; } else x.n -= 1; }
+  function dropFirstBeachDay(bp, k) { var p = pickedDays(bp[k + 'Dates']); if (p) { bp[k + 'Dates'] = p.slice(1); bp[k] = p.length - 1; return p[0]; } bp[k] -= 1; return null; }
+
+  // ---------- one night at a club ----------
+  function clubTable(c, x) { return c.tables[clampInt(x.table, 0, c.tables.length - 1, 0)]; }
+  function clubPay(x) { return x.pay === 'settings' ? 'settings' : x.pay === 'alone' ? 'alone' : 'split'; }
+  function clubDrinks(c, x) { return Math.max(clubTable(c, x)[1], Math.round(+x.drinks || 0)); } // what the table spends; never below the minimum
+  function paradeCost(c) { return D.prices.parade[c.tier] || D.prices.parade[2]; }
+  function mintCost(x) {
+    var b = clampInt(x.bundles, 0, 50, 0);
+    return (x.mint === 200 || x.mint === 500) && b > 0 ? b * D.prices.mint[x.mint] * (1 + D.prices.mintPremium) : 0;
+  }
+  function titleFor(you, pay, mint) {
+    var T = D.prices.titles;
+    if (mint > 0 || you >= T.odogwu) return 'odogwu';
+    if (pay === 'settings') return 'settings';
+    return you >= T.bigBaller ? 'big_baller' : 'baller';
+  }
+  // The whole table for the night, this person's share, and the title it earns them.
+  function clubNight(a, c, x) {
+    var pay = clubPay(x), people = pay === 'split' ? clampInt(x.split, 2, 20, 4) : 1;
+    var drinks = clubDrinks(c, x);
+    var tableTotal = drinks * (1 + D.prices.tableExtras) + (x.parade ? paradeCost(c) : 0);
+    var mine = pay === 'settings' ? 0 : pay === 'alone' ? tableTotal : tableTotal / people * Math.min(shares(a), people);
+    var mint = mintCost(x), you = mine + mint;
+    return { table: clubTable(c, x), pay: pay, people: people, drinks: drinks, tableTotal: tableTotal, each: tableTotal / people,
+      mine: mine, mint: mint, you: you, title: titleFor(you, pay, mint) };
+  }
   function lastDay(a) {
     if (a.traveller === 'ijgb') return D.season.dettyEnd;          // flying back after the season
     if (a.horizon === 'december') return '2026-12-31';
@@ -173,7 +218,7 @@
     var isIJGB = a.traveller === 'ijgb';
     var svc = isIJGB ? P.ijgbTax : (a.traveller === 'fake' ? P.audacityTax : 0);
     var friend = P.friend[a.friend] || 0;
-    var counts = { shows: 0, clubs: 0, owambe: 0, beach: 0, boat: 0, jams: 0, impromptu: 0, late: 0, shortletNights: 0, mintBundles: 0 };
+    var counts = { shows: 0, clubs: 0, owambe: 0, beach: 0, boat: 0, jams: 0, impromptu: 0, late: 0, shortletNights: 0, mintBundles: 0, parades: 0 };
     var outing = {}, big = {}, eventNight = {}, busy = {}, splits = [];
     var mark = function (d, isBig, isNight) { outing[d] = true; busy[d] = true; if (isBig) big[d] = true; if (isNight) eventNight[d] = true; };
     // The next free day from a priority list, falling back to any season day. Plans are laid on the whole season
@@ -207,41 +252,34 @@
       if (!p.free) add(d, 'shows', label, tier[1] * qty * (1 + P.ticketFees));
       counts.shows++; mark(d, true, true);
     });
-    var clashes = Object.keys(taken).filter(function (d) { return taken[d].length > 1; }).sort()
-      .map(function (d) { return { date: d, names: taken[d] }; });
-
-    // Clubs: which club, which spot, who pays, and the mint
+    // Clubs: which club, which table, who pays, the drinks, the parade and the mint
     var skipNye = a.crossover === 'party';
     var clubPool = taker(CAL.club.filter(function (d) { return !(skipNye && d === CAL.nye); }));
     var clubPlan = plansOn(a, 'clubs') ? (a.clubs || {}) : {};
+    var clubTitle = null, drinksTotal = 0;
     Object.keys(clubPlan).forEach(function (id) {
       var c = CLUBS[id], x = clubPlan[id];
       if (!c || !x) return;
-      var clubNights = clampInt(x.n, 0, 20, 0);
-      var spot = c.spots[clampInt(x.spot, 0, c.spots.length - 1, 0)];
-      var table = spot[2] === 'table';
-      var pay = x.pay === 'settings' ? 'settings' : table ? (x.pay === 'baller' ? 'baller' : 'split') : 'me';
-      var people = clampInt(x.split, 2, 20, 4);
+      var picked = pickedDays(x.dates), clubNights = picked ? picked.length : clampInt(x.n, 0, 20, 0);
+      var night = clubNight(a, c, x), tname = night.table[0], parade = x.parade && night.pay !== 'settings' ? ' and the parade' : '';
+      var bundles = clampInt(x.bundles, 0, 50, 0);
       for (var k = 0; k < clubNights; k++) {
-        var d = clubPool();
+        var d = picked ? picked[k] : clubPool();
         if (!d) break;
-        if (!items[d]) continue;
-        if (pay === 'settings') add(d, 'clubs', c.name + ': you’re someone’s guest', 0);
-        else if (!table) add(d, 'clubs', c.name + ': ' + spot[0], spot[1] * mult(a, 'clubs') * (1 + svc) * (1 + friend));
+        if (!items[d]) continue; // a picked night outside the forecast: before you land, or January on "December only"
+        if (picked) (taken[d] = taken[d] || []).push(c.name);
+        if (night.pay === 'settings') add(d, 'clubs', c.name + ': you’re on someone’s table', 0);
+        else if (night.pay === 'alone') add(d, 'clubs', c.name + ': ' + tname + parade + ', on you', night.mine * (1 + svc) * (1 + friend));
         else {
-          var total = spot[1] * (1 + P.tableExtras);
-          if (pay === 'baller') add(d, 'clubs', c.name + ': ' + spot[0] + ', on you', total * (1 + svc) * (1 + friend));
-          else {
-            var mine = Math.min(shares(a), people);
-            add(d, 'clubs', c.name + ': ' + spot[0] + ', your share', total / people * mine * (1 + svc) * (1 + friend));
-            splits.push({ kind: 'club', label: c.name + ', ' + spot[0].toLowerCase(), dates: [d], each: total / people, people: people, total: total });
-          }
+          add(d, 'clubs', c.name + ': ' + tname + parade + ', your share', night.mine * (1 + svc) * (1 + friend));
+          splits.push({ kind: 'club', label: c.name + ', ' + tname.toLowerCase() + parade, dates: [d], each: night.each, people: night.people, total: night.tableTotal });
         }
-        var bundles = clampInt(x.bundles, 0, 50, 0);
-        if ((x.mint === 200 || x.mint === 500) && bundles > 0) {
-          add(d, 'mint', 'Mint: ' + bundles + ' × ₦' + (P.mint[x.mint] / 1000) + 'k bundle' + (bundles > 1 ? 's' : ''), bundles * P.mint[x.mint] * (1 + P.mintPremium));
+        if (night.mint > 0) {
+          add(d, 'mint', 'Mint: ' + bundles + ' × ₦' + (D.prices.mint[x.mint] / 1000) + 'k bundle' + (bundles > 1 ? 's' : ''), night.mint);
           counts.mintBundles += bundles;
         }
+        if (night.pay !== 'settings') { drinksTotal += night.mine; if (x.parade) counts.parades++; }
+        if (!clubTitle || TITLE_ORDER.indexOf(night.title) > TITLE_ORDER.indexOf(clubTitle)) clubTitle = night.title;
         counts.clubs++; mark(d, true, true);
       }
     });
@@ -260,8 +298,15 @@
     var bp = plansOn(a, 'beach') ? (a.beachPlan || {}) : {};
     var beachPool = taker(CAL.beach);
     var BP = P.beach;
-    for (var il = 0; il < clampInt(bp.ilashe, 0, 6, 0); il++) {
-      var idt = beachPool(); if (!idt) break; if (!items[idt]) continue;
+    // Picked days are used as they are; older plans without dates still get Sundays and holidays.
+    var beachDay = function (k, i, name) {
+      var p = pickedDays(bp[k + 'Dates']);
+      if (!p) return beachPool();
+      if (p[i] && items[p[i]]) (taken[p[i]] = taken[p[i]] || []).push(name);
+      return p[i];
+    };
+    for (var il = 0; il < beachCount(bp, 'ilashe'); il++) {
+      var idt = beachDay('ilashe', il, 'Ilashe'); if (!idt) break; if (!items[idt]) continue;
       var group = clampInt(bp.ilasheGroup, 2, 30, 10);
       var ilTotal = bySize(BP.ilasheHouse, group) + bySize(BP.ilasheBoat, group) + BP.ilashePerHead * group;
       var role = bp.ilasheRole || 'split';
@@ -275,9 +320,9 @@
       }
       counts.beach++; mark(idt, true, false);
     }
-    for (var bc = 0; bc < clampInt(bp.bclub, 0, 6, 0); bc++) {
-      var bdt = beachPool(); if (!bdt) break; if (!items[bdt]) continue;
+    for (var bc = 0; bc < beachCount(bp, 'bclub'); bc++) {
       var venue = BEACH_CLUBS[bp.bclubVenue] || BEACH_CLUBS.nautica;
+      var bdt = beachDay('bclub', bc, venue.split(',')[0]); if (!bdt) break; if (!items[bdt]) continue;
       if (bp.bclubMode === 'daybed') {
         var bTotal = BP.clubDaybed * (1 + P.tableExtras), bPeople = clampInt(bp.bclubSplit, 1, 12, 4);
         add(bdt, 'beach', venue.split(',')[0] + ': day bed' + (bPeople > 1 ? ', your share' : ''), bTotal / bPeople * Math.min(shares(a), bPeople) * (1 + svc));
@@ -285,8 +330,8 @@
       } else add(bdt, 'beach', venue.split(',')[0] + ': entry, food and drinks', BP.clubEntry * mult(a, 'beach') * (1 + svc));
       counts.beach++; mark(bdt, true, false);
     }
-    for (var tk = 0; tk < clampInt(bp.tarkwa, 0, 8, 0); tk++) {
-      var tdt = beachPool(); if (!tdt) break; if (!items[tdt]) continue;
+    for (var tk = 0; tk < beachCount(bp, 'tarkwa'); tk++) {
+      var tdt = beachDay('tarkwa', tk, 'Tarkwa Bay'); if (!tdt) break; if (!items[tdt]) continue;
       var lvl = BP.tarkwa[clampInt(bp.tarkwaLevel, 0, BP.tarkwa.length - 1, 0)];
       add(tdt, 'beach', 'Tarkwa Bay: ' + lvl[0].split(':')[0].toLowerCase(), lvl[1] * mult(a, 'beach') * (1 + svc));
       counts.beach++; mark(tdt, true, false);
@@ -491,6 +536,9 @@
       .map(function (k) { return { cat: k, label: D.categories[k], amount: totals[k] }; });
     var top = ranked.filter(function (r) { return r.cat !== 'vibes' && r.cat !== 'januwary'; })[0] || { cat: 'food', amount: 0 };
 
+    var clashes = Object.keys(taken).filter(function (d) { return taken[d].length > 1; }).sort()
+      .map(function (d) { return { date: d, names: taken[d] }; });
+
     var res = {
       start: start, end: end, retro: retro, payday: (!isIJGB && a.horizon !== 'december' && a.payday && a.payday !== 'none') ? a.payday : null,
       horizon: isIJGB ? 'flight' : a.horizon === 'december' ? 'december' : 'payday',
@@ -500,7 +548,8 @@
       endWeather: timeline.length ? timeline[timeline.length - 1].weather : 'flush',
       timeline: timeline, totals: totals, ranked: ranked, top: top.cat,
       counts: counts, outings: outDays.length, clashes: clashes, peak: peak, lastFlush: lastFlush,
-      minWageMonths: damage / D.minimumWage, splits: splits, depositsHeld: held
+      minWageMonths: damage / D.minimumWage, splits: splits, depositsHeld: held,
+      clubTitle: clubTitle, clubSpend: drinksTotal
     };
     res.personaId = pickPersona(a, res);
     res.persona = personaFor(res.personaId, a);
@@ -527,7 +576,7 @@
     var c = r.counts;
     var outings = c.shows + c.clubs + c.owambe + c.beach + c.boat + c.jams;
 
-    if (t.mint > 0 && core > 0 && t.mint / core >= 0.2) return 'odogwu';
+    if ((t.mint > 0 && core > 0 && t.mint / core >= 0.2) || r.clubTitle === 'odogwu') return 'odogwu';
     if (a.crew === 'settings') return 'settings_babe';
     if (a.crew === 'couple') return 'sponsor_season';
     if (a.crew === 'sponsored') return 'sponsored_content';
@@ -535,7 +584,7 @@
     if (a.crew === 'squad') return 'squad_treasurer';
     if (r.ratio > 3) return 'champagne_plans';
 
-    if (outings <= 2 && c.impromptu < 4 && topCat !== 'family') return 'indoor_champion';
+    if (outings <= 2 && c.impromptu < 4 && topCat !== 'family' && (!r.clubTitle || r.clubTitle === 'settings')) return 'indoor_champion';
     if (r.moneyIn < 250000 && r.ratio > 1) return 'budget_baller';
     if (r.ratio < 0.6) return 'januwary_landlord';
     if (a.traveller === 'ijgb' && r.ratio > 1 && ['shows', 'clubs', 'stay'].indexOf(topCat) !== -1) return 'ijgb_menace';
@@ -546,7 +595,7 @@
         return pricey ? 'golden_circle' : 'festival_rat';
       }
       case 'clubs': {
-        var tables = Object.keys(a.clubs || {}).some(function (id) { var cl = CLUBS[id], x = a.clubs[id]; return cl && x && x.n > 0 && cl.spots[x.spot || 0] && cl.spots[x.spot || 0][2] === 'table'; });
+        var tables = Object.keys(a.clubs || {}).some(function (id) { var x = a.clubs[id]; return CLUBS[id] && x && clubNightsCount(x) > 0 && x.pay !== 'settings'; });
         return tables ? 'table_ambassador' : 'club_commissioner';
       }
       case 'mint': return 'odogwu';
@@ -669,14 +718,23 @@
 
     if (plansOn(a, 'clubs')) Object.keys(a.clubs || {}).forEach(function (id) {
       var c = CLUBS[id], x = a.clubs[id], ox = (o.clubs && o.clubs[id]) || x;
-      if (!c || !x || !(x.n > 0)) return;
-      var sp = x.spot || 0, spot = c.spots[sp];
-      if (x.pay === 'settings') return;
-      if (sp > 0) add('cspot:' + id, c.name + ': ' + c.spots[sp - 1][0].toLowerCase() + ' instead of ' + (c.spots[ox.spot || 0] || spot)[0].toLowerCase(), 1.3,
-        function (y) { var z = y.clubs[id]; z.spot = (z.spot || 0) - 1; if (c.spots[z.spot][2] !== 'table') z.pay = 'me'; return y; });
-      if (spot[2] === 'table' && x.pay === 'baller') add('cpay:' + id, c.name + ': split the table four ways instead of paying alone', 1.4, function (y) { y.clubs[id].pay = 'split'; y.clubs[id].split = 4; return y; });
-      if (spot[2] === 'table' && x.pay !== 'baller' && (x.split || 4) < 10) add('cshare:' + id, c.name + ': split the table ' + ((x.split || 4) + 1) + ' ways instead of ' + (ox.split || 4), 0.9, function (y) { y.clubs[id].split = (y.clubs[id].split || 4) + 1; return y; });
-      if (x.n > 1) add('cnights:' + id, c.name + ': ' + plural(x.n - 1, 'night') + ' instead of ' + ox.n, 1.6, function (y) { y.clubs[id].n -= 1; return y; });
+      if (!c || !x || !(clubNightsCount(x) > 0)) return;
+      var paying = x.pay !== 'settings', ti = clampInt(x.table, 0, c.tables.length - 1, 0), oti = clampInt(ox.table, 0, c.tables.length - 1, 0);
+      if (paying && x.parade) add('cparade:' + id, 'No parade at ' + c.name + '. Your name can rest from the LED board.', 0.7, function (y) { y.clubs[id].parade = false; return y; });
+      if (paying && ti > 0) add('ctable:' + id, c.name + ': ' + c.tables[ti - 1][0] + ' instead of ' + c.tables[oti][0], 1.2,
+        function (y) { var z = y.clubs[id]; z.table = clampInt(z.table, 0, c.tables.length - 1, 0) - 1; return y; });
+      var floor = clubTable(c, x)[1], dr = clubDrinks(c, x);
+      if (paying && dr > floor) {
+        var lower = D.prices.drinksPresets.filter(function (v) { return v >= floor && v < dr; }).pop() || floor;
+        add('cdrinks:' + id, c.name + ': ' + fmtNaira(lower) + ' on drinks instead of ' + fmtNaira(clubDrinks(c, ox)), 1,
+          function (y) { var z = y.clubs[id], f = clubTable(c, z)[1], cur = clubDrinks(c, z);
+            z.drinks = D.prices.drinksPresets.filter(function (v) { return v >= f && v < cur; }).pop() || f; return y; });
+      }
+      if (x.pay === 'alone') add('cpay:' + id, c.name + ': split the table four ways instead of paying alone', 1.4, function (y) { y.clubs[id].pay = 'split'; y.clubs[id].split = 4; return y; });
+      if (x.pay === 'split' && (x.split || 4) < 10) add('cshare:' + id, c.name + ': split the table ' + ((x.split || 4) + 1) + ' ways instead of ' + (ox.split || 4), 0.9, function (y) { y.clubs[id].split = (y.clubs[id].split || 4) + 1; return y; });
+      var cn = clubNightsCount(x);
+      if (cn > 1) add('cnights:' + id, c.name + ': ' + plural(cn - 1, 'night') + ' instead of ' + clubNightsCount(ox), 1.6, function (y) { dropFirstClubNight(y.clubs[id]); return y; });
+      else if (paying) add('cdrop:' + id, 'Skip ' + c.name, 2, function (y) { delete y.clubs[id]; return y; });
       if (x.mint === 500 && x.bundles > 0) add('mintnote:' + id, 'Mint at ' + c.name + ': ₦200k bundles instead of ₦500k', 0.6, function (y) { y.clubs[id].mint = 200; return y; });
       else if (x.mint && x.bundles > 1) add('mintqty:' + id, 'Mint at ' + c.name + ': ' + plural(x.bundles - 1, 'bundle') + ' a night instead of ' + ox.bundles, 0.7, function (y) { y.clubs[id].bundles -= 1; return y; });
       else if (x.mint && x.bundles === 1) add('mintoff:' + id, 'No mint at ' + c.name + '. The DJ will survive.', 0.9, function (y) { y.clubs[id].mint = 0; y.clubs[id].bundles = 0; return y; });
@@ -688,13 +746,18 @@
 
     var bp = a.beachPlan || {}, obp = o.beachPlan || {};
     if (plansOn(a, 'beach')) {
-      if (bp.ilashe > 0 && bp.ilasheRole === 'baller') add('ilrole', 'Ilashe: split it ' + (bp.ilasheGroup || 10) + ' ways instead of paying for everyone', 1.5, function (x) { x.beachPlan.ilasheRole = 'split'; return x; });
-      if (bp.ilashe > 0) add('il2tk', 'Tarkwa Bay with full settings instead of an Ilashe beach house', 1.6, function (x) {
-        x.beachPlan.ilashe -= 1; x.beachPlan.tarkwa = (x.beachPlan.tarkwa || 0) + 1; x.beachPlan.tarkwaLevel = Math.max(x.beachPlan.tarkwaLevel || 0, 2); return x; });
-      if (bp.bclub > 0 && bp.bclubMode === 'daybed') add('bcmode', 'Beach club: entry and drinks instead of a day bed', 1.2, function (x) { x.beachPlan.bclubMode = 'entry'; return x; });
-      if (bp.bclub > 1) add('bcnum', 'Beach club ' + plural(bp.bclub - 1, 'time') + ' instead of ' + obp.bclub, 1.4, function (x) { x.beachPlan.bclub -= 1; return x; });
-      if (bp.tarkwa > 0 && (bp.tarkwaLevel || 0) > 0) add('tklvl', 'Tarkwa Bay: ' + D.prices.beach.tarkwa[bp.tarkwaLevel - 1][0].split(':')[0].toLowerCase() + ' instead of ' + D.prices.beach.tarkwa[obp.tarkwaLevel || 0][0].split(':')[0].toLowerCase(), 1, function (x) { x.beachPlan.tarkwaLevel -= 1; return x; });
-      if (bp.tarkwa > 1) add('tknum', plural(bp.tarkwa - 1, 'Tarkwa trip') + ' instead of ' + obp.tarkwa, 1.3, function (x) { x.beachPlan.tarkwa -= 1; return x; });
+      var nIl = beachCount(bp, 'ilashe'), nBc = beachCount(bp, 'bclub'), nTk = beachCount(bp, 'tarkwa');
+      if (nIl > 0 && bp.ilasheRole === 'baller') add('ilrole', 'Ilashe: split it ' + (bp.ilasheGroup || 10) + ' ways instead of paying for everyone', 1.5, function (x) { x.beachPlan.ilasheRole = 'split'; return x; });
+      if (nIl > 0) add('il2tk', 'Tarkwa Bay with full settings instead of an Ilashe beach house', 1.6, function (x) {
+        var y = x.beachPlan, day = dropFirstBeachDay(y, 'ilashe');
+        if (day && pickedDays(y.tarkwaDates)) { y.tarkwaDates = pickedDays(y.tarkwaDates.concat([day])); y.tarkwa = y.tarkwaDates.length; }
+        else if (day) { y.tarkwaDates = [day]; y.tarkwa = 1; }
+        else y.tarkwa = (y.tarkwa || 0) + 1;
+        y.tarkwaLevel = Math.max(y.tarkwaLevel || 0, 2); return x; });
+      if (nBc > 0 && bp.bclubMode === 'daybed') add('bcmode', 'Beach club: entry and drinks instead of a day bed', 1.2, function (x) { x.beachPlan.bclubMode = 'entry'; return x; });
+      if (nBc > 1) add('bcnum', 'Beach club ' + plural(nBc - 1, 'time') + ' instead of ' + beachCount(obp, 'bclub'), 1.4, function (x) { dropFirstBeachDay(x.beachPlan, 'bclub'); return x; });
+      if (nTk > 0 && (bp.tarkwaLevel || 0) > 0) add('tklvl', 'Tarkwa Bay: ' + D.prices.beach.tarkwa[bp.tarkwaLevel - 1][0].split(':')[0].toLowerCase() + ' instead of ' + D.prices.beach.tarkwa[obp.tarkwaLevel || 0][0].split(':')[0].toLowerCase(), 1, function (x) { x.beachPlan.tarkwaLevel -= 1; return x; });
+      if (nTk > 1) add('tknum', plural(nTk - 1, 'Tarkwa trip') + ' instead of ' + beachCount(obp, 'tarkwa'), 1.3, function (x) { dropFirstBeachDay(x.beachPlan, 'tarkwa'); return x; });
     }
 
     var boatDown = { private: 'allin', allin: 'ticket' };
@@ -831,13 +894,142 @@
   }
   function entryDate(e) { return e[1] < 0 ? null : addDays(D.season.start, e[1]); }
 
+
+  // ---------- Lagos talk: hail or shade, mostly in pidgin ----------
+  var ADVICE = [
+    'Whatever you do this period sha, no lose your phone for concert or settings. You go cry tire.',
+    'Waka jeje make police no carry you this period o. Bail money no dey your budget.',
+    'No borrow money pay for gate. January no dey forgive anybody.',
+    'If Bolt surge pass 2x, trek small. Your legs no dey charge surge.',
+    'Hold your phone like say na your last money. E fit be am.',
+    'Make you no enter one chance o. Na Bolt or stay house.',
+    'If dem talk “make everybody drop something for table”, look your phone like say network bad.',
+    'Chop before you comot. Small chops for party no be food.',
+    'Leave your ATM card for house. December get as e dey do am.',
+    'Charge your phone full before you comot. If e die for 3am, nobody go borrow you Bolt money.',
+    'Snap your pictures early. By 1am your outfit go don tire, your money too.',
+    'No drink pass your account balance. Water for bar na free.',
+    'If your guy talk “I go send am tomorrow”, collect am today.',
+    'No go Ilashe if na only one way boat money you get. You no fit swim reach Lagos.'
+  ];
+  // Roast the plan, never the person. Blunt sometimes, light sometimes. Same plan, same line.
+  function seedOf(r) { return Math.round(r.damage / 1000) + Math.round(r.wallet / 1000) * 7 + r.counts.shows * 31 + r.counts.clubs * 17 + r.counts.owambe * 13; }
+  function fillIn(t, v) { return t.replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? String(v[k]) : m; }); }
+
+  function bestFix(a, opts, base) {
+    base = base || forecast(a, opts);
+    if (!base.sapaDate) return null;
+    var best = null;
+    moves(a, a).forEach(function (m) {
+      var after = forecast(m.apply(clone(a)), opts);
+      var gain = after.sapaDate ? daysBetween(base.sapaDate, after.sapaDate) : 99;
+      if (gain >= 1 && (!best || gain > best.gain || (gain === best.gain && m.cost < best.cost))) best = { label: m.label, date: after.sapaDate, gain: gain, cost: m.cost };
+    });
+    return best;
+  }
+
+  function talk(a, r, fix) {
+    var c = r.counts, seed = seedOf(r), crewId = (a.crew || 'solo');
+    var clubs = plansOn(a, 'clubs') ? (a.clubs || {}) : {};
+    var bigSplit = 0, mintNote = 0;
+    Object.keys(clubs).forEach(function (id) {
+      var x = clubs[id]; if (!CLUBS[id] || !x || !(clubNightsCount(x) > 0)) return;
+      if (x.pay === 'split') bigSplit = Math.max(bigSplit, x.split || 4);
+      if ((x.mint === 200 || x.mint === 500) && x.bundles > 0) mintNote = Math.max(mintNote, x.mint);
+    });
+    var outings = c.shows + c.clubs + c.owambe + c.beach + c.boat + c.jams;
+    var v = { wallet: fmtNaira(r.wallet), damage: fmtNaira(r.damage), date: r.sapaDate ? fmtDate(r.sapaDate) : '', days: r.daysBroke,
+      shows: c.shows, bundles: c.mintBundles, note: mintNote, people: bigSplit, outings: outings, nights: c.shortletNights,
+      spend: fmtNaira(r.clubSpend || 0), left: r.sapaDate ? Math.max(0, daysBetween(r.sapaDate, '2026-12-31')) : 0 };
+    var early = !!r.sapaDate && r.sapaDate < '2026-12-10', preXmas = !!r.sapaDate && r.sapaDate < '2026-12-25';
+    var out = [];
+    function say(kind, score, lines) { out.push({ kind: kind, score: score, line: fillIn(lines[seed % lines.length], v) }); }
+
+    // hail
+    if (r.clubTitle === 'odogwu') say('hail', 90, ['Odogwu! DJ go hail you tire. Bottle girls go dey find your table like free Wi-Fi.',
+      'You no dey spend money, you dey distribute am. Odogwu with full chest.']
+      .concat((r.clubSpend || 0) >= 2000000 ? ['{spend} for club alone? Chairman, na you be the economy this December.'] : [])
+      .concat(c.mintBundles > 0 ? ['Mint for hand, sparklers for table. Odogwu, the DJ don already learn your name.'] : []));
+    if (c.mintBundles >= 2) say('hail', 88, ['{bundles} bundles of mint? Omo, Central Bank go soon call you for meeting.']);
+    if (r.clubTitle === 'big_baller') say('hail', 80, ['Big Baller! Bottle girls don cram your table number.', 'Na your type dey make DJ stop song. We see you, chairman.',
+      'Big Baller with {spend} for table. Bouncers go open gate before you reach.']);
+    if (r.clubTitle === 'baller' && !preXmas) say('hail', 60, ['Baller with sense. You go enjoy, you go still see January.', 'Table don set, vibes don set. Baller, carry go!']);
+    if (crewId === 'settings' || r.clubTitle === 'settings') say('hail', 70, ['Zero naira, full attendance. You sabi this December game pass all of us.',
+      'You no pay for anything, but your pictures go pass everybody own. Legend.', 'Settings no be beans. You go chop, drink, dance, and your account no go hear anything.']);
+    if (!r.sapaDate && outings >= 6) say('hail', 85, ['{outings} outings and sapa no fit find your house. Abeg run class for us.',
+      'You enjoy December and still get change. Who be your financial advisor? Share contact.']);
+    if (!r.sapaDate) say('hail', 62, ['Sapa no go see your address this season. Enjoy am well.', 'Money go still dey for January? Main character energy.']);
+    if (r.wallet >= 10000000) say('hail', 75, ['Your account get liver. Lagos don ready for you.']);
+    if (a.traveller === 'ijgb' && !r.sapaDate) say('hail', 72, ['IJGB wey get sense! You no go return with overdraft this time.']);
+    if (r.verdict && r.verdict.id === 'detty') say('hail', 55, ['Certified detty, and the account still dey breathe. Who be your accountant?']);
+
+    // shade
+    if (r.wallet <= 0 && r.moneyIn <= 0) say('shade', 95, ['₦0 for wallet, full plan for December. Faith na wonderful thing.', 'Zero naira and you still dey plan December. Na God go do am.']);
+    if (early) say('shade', 92, ['Sapa go land {date}. December never even warm, you don fall hand.', '{date}?? Omo, na first week you wan finish the money? Christmas never reach o.']);
+    else if (preXmas) say('shade', 85, ['Sapa go land {date}, and December still get {left} days. Who go feed you?',
+      'By {date} you go dey type “abeg who get extra plate” for group chat.', 'From {date} na garri and group chat begging. Who send you?']);
+    if (mintNote && preXmas) say('shade', 90, ['You dey spray ₦{note} bundles but sapa go land {date}. Na your money dey spray you.']);
+    if (r.ratio > 3) say('shade', 86, ['Your plan cost {damage} and you get {wallet}. Maths no dey do vibes.', 'Your plans na champagne, your account na zobo. Una never meet.']);
+    if (c.shows >= 5 && r.wallet < 300000) say('shade', 88, ['{shows} shows with {wallet}? Na prayer you wan take pay gate fee?', 'Your show list long pass your account balance. Who send you?']);
+    if (a.traveller === 'ijgb' && r.sapaDate) say('shade', 80, ['You land with accent, you go return with overdraft. Welcome home.']);
+    if (r.verdict && r.verdict.id === 'dirty') say('shade', 78, ['You don broke and you no even enjoy am. Abeg rethink this December.']);
+    if (r.sapaDate && !preXmas && r.daysBroke >= 10) say('shade', 70, ['You go reach Christmas, but January go collect your shoe. {days} days broke, brace.',
+      '{days} days broke for January. Na garri and prayers be the plan?']);
+    if (a.transport === 'danfo' && (r.clubSpend || 0) >= 500000) say('shade', 75, ['{spend} for club, but you wan enter danfo go there? Odogwu with Oshodi spirit.']);
+    if (a.horizon === 'december' && a.traveller !== 'ijgb') say('shade', 62, ['You talk say you no mind broke for January. January dey hear you o.']);
+    if (bigSplit >= 8) say('shade', 60, ['{people} of una dey split one table? Na table or na cooperative society?']);
+    if (a.friend === 'pay') say('shade', 58, ['Your guy “forget” wallet again and you pay? Na you be ATM wey get legs.']);
+    if (crewId === 'couple') say('shade', 56, ['Sponsor of the season! Your babe go enjoy, your account go cry for corner.', 'Two of everything, one salary. Love sweet, but e no dey pay rent.']);
+    if (a.stay === 'shortlet' && c.shortletNights >= 7) say('shade', 55, ['{nights} nights for shortlet. Landlord (temporary), your rent don pass your salary.']);
+    if (a.food === 'chowdeck') say('shade', 54, ['Chowdeck riders don sabi your gate code. Kitchen na decoration for your house.']);
+    if (a.impromptu >= 5) say('shade', 52, ['“Just one drink” every two days. Your one drink don turn subscription.']);
+    if (a.fits === 'every') say('shade', 52, ['New outfit for every outing? Na runway you dey go or na party?']);
+    if (crewId === 'squad') say('shade', 50, ['Squad treasurer, by January everybody go dey say “I go send am tomorrow”.']);
+    if (a.lateFood === 'always') say('shade', 50, ['Every night 3am shawarma. Your belle dey work night shift.']);
+    if (r.verdict && r.verdict.id === 'dry') say('shade', 48, ['Money survive, but vibes die. Na so you wan take do December?']);
+    if (outings <= 1 && !r.sapaDate) say('shade', 45, ['Your December na AC, jollof and Netflix. Even sapa no know your address.']);
+
+    var broke = preXmas || r.daysBroke > 7;
+    out.forEach(function (o) { if (o.kind === 'shade' && broke) o.score += 15; });
+    // Free advice for anyone sapa is coming for: jokes, but true.
+    var needy = (!!r.sapaDate && (preXmas || r.daysBroke >= 7)) || (r.wallet + r.moneyIn) < 150000;
+    var tip = needy ? ADVICE[(seed * 7 + c.clubs * 3 + c.beach) % ADVICE.length] : null;
+    out.sort(function (x, y) { return y.score - x.score; });
+    var main = out[0] || { kind: 'hail', score: 0, line: r.persona ? r.persona.roast : '' };
+    var other = out.filter(function (o) { return o.kind !== main.kind; })[0] || null;
+    var fixLine = null;
+    if (fix && r.sapaDate) fixLine = 'Quick fix: ' + fix.label.replace(/\.$/, '') + (fix.date ? '. Sapa go shift go ' + fmtDate(fix.date) + '.' : ', and sapa no go find you at all.');
+    return { kind: main.kind, line: main.line, other: other ? other.line : null, otherKind: other ? other.kind : null, fix: fixLine, tip: tip };
+  }
+
+  // One line for the live ticker, built from a saved plan (no names unless they added a handle).
+  function tickerLine(row) {
+    var who = row.handle ? '@' + row.handle : null, damage = fmtNaira(+row.damage_ngn || 0), wallet = fmtNaira(+row.wallet_ngn || 0);
+    var date = row.sapa_date ? fmtDate(row.sapa_date) : null, title = row.club_title;
+    if (title === 'odogwu') return (who || 'Odogwu alert! Somebody') + ' just plan ' + damage + ' for December. DJ, ready your mic.';
+    if (title === 'big_baller') return 'Big Baller alert: ' + (who || 'somebody') + ' plan ' + damage + '. Bottle girls, stand by.';
+    if (row.sapa_date && row.sapa_date < '2026-12-10') return (who ? who + ', your' : 'Somebody') + ' sapa go land ' + fmtDate(row.sapa_date) + '. Pray for am.';
+    if ((+row.shows || 0) >= 5 && (+row.wallet_ngn || 0) < 300000) return (who || 'Person') + ' plan ' + row.shows + ' shows with ' + wallet + '. Who sponsor am?';
+    if (row.crew === 'settings') return (who || 'A settings babe') + ' just enter: ₦0 for table, full attendance.';
+    if (!date) return (who || 'Somebody') + ' plan ' + damage + ' and sapa no fit find am. Legend.';
+    return (who || 'Somebody') + ' just plan ' + damage + '. Sapa go land ' + fmtDate(row.sapa_date) + '.';
+  }
+  function xPost(row, url, head) {
+    var text = (head ? head + ' ' : '') + tickerLine(row);
+    var tail = '\n\nWhen will Detty December finish your money? ' + (url || '');
+    return (text + tail).length > 280 ? text.slice(0, 280 - tail.length - 1) + '…' + tail : text + tail;
+  }
+
   var API = {
     forecast: forecast, weatherFor: weatherFor, WEATHER: WEATHER, PERSONAS: PERSONAS, PERSONA_IDS: PERSONA_IDS,
     personaFor: personaFor, skyFor: skyFor, stripDays: stripDays, saveMe: saveMe, applyPlan: applyPlan, moves: moves, reached: reached,
     groupEntry: groupEntry, cleanEntry: cleanEntry, rankGroup: rankGroup, entryDate: entryDate, EVENTS: EVENTS, clone: clone,
     fmtDate: fmtDate, fmtShort: fmtShort, fmtDayMonth: fmtDayMonth, fmtNaira: fmtNaira, fmtNairaFull: fmtNairaFull, fmtMoney: fmtMoney,
     toNaira: toNaira, addDays: addDays, daysBetween: daysBetween, dateRange: dateRange, todayLagos: todayLagos, lastDay: lastDay,
-    CLUBS: CLUBS, BEACH_CLUBS: BEACH_CLUBS, AREA_NAME: AREA_NAME, VERDICTS: VERDICTS, shortletRate: shortletRate, plansOn: plansOn
+    CLUBS: CLUBS, BEACH_CLUBS: BEACH_CLUBS, AREA_NAME: AREA_NAME, VERDICTS: VERDICTS, shortletRate: shortletRate, plansOn: plansOn,
+    talk: talk, bestFix: bestFix, tickerLine: tickerLine, xPost: xPost,
+    pickedDays: pickedDays, clubNightsCount: clubNightsCount, beachCount: beachCount,
+    CLUB_RANK: CLUB_RANK, CLUB_TITLES: CLUB_TITLES, TITLE_ORDER: TITLE_ORDER, clubNight: clubNight, clubTable: clubTable, clubDrinks: clubDrinks, paradeCost: paradeCost
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.SapaModel = API;

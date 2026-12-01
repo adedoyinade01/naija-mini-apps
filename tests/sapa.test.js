@@ -6,7 +6,7 @@ const TODAY = { today: "2026-12-01" };
 const base = () => ({
   traveller: "local", crew: "solo", currency: "NGN", wallet: 700000, payday: "2027-01-29", horizon: "payday", inflowWhen: "none", inflowAmount: 0,
   picks: { wizkid: { tier: 0, qty: 1 }, asake: { tier: 0, qty: 1 } },
-  clubs: { quilox: { n: 2, spot: 0, pay: "me" } },
+  clubs: { quilox: { n: 2, table: 0, pay: "split", split: 4 } },
   owambes: 2, owambeStyle: "asoebi", beachPlan: { tarkwa: 2, tarkwaLevel: 1 },
   fits: "big", glam: "fresh", stay: "home", transport: "bolt", food: "cook_order",
   family: "parents", crossover: "party", friend: "split", impromptu: 1, lateFood: "sometimes", boredRuns: 0,
@@ -56,7 +56,7 @@ test("a bigger wallet never brings sapa earlier, and more plans never cost less"
   const big = M.forecast({ ...base(), wallet: 2500000 }, TODAY);
   assert.ok(!big.sapaDate || (small.sapaDate && big.sapaDate >= small.sapaDate));
   const lite = M.forecast({ ...base(), clubs: {} }, TODAY);
-  const heavy = M.forecast({ ...base(), clubs: { quilox: { n: 4, spot: 2, pay: "baller" } } }, TODAY);
+  const heavy = M.forecast({ ...base(), clubs: { quilox: { n: 4, table: 2, pay: "alone" } } }, TODAY);
   assert.ok(heavy.damage > lite.damage);
 });
 
@@ -92,18 +92,45 @@ test("money coming in can pull you out of sapa", () => {
   assert.strictEqual(paid.moneyIn, 1800000);
 });
 
-test("clubs: dance floor, split table, main baller, invited, and the mint", () => {
+test("clubs: table minimums, drinks budget, splits, invited, the parade and the mint", () => {
   const one = (x, crew) => M.forecast({ ...base(), crew: crew || "solo", clubs: { quilox: { n: 1, ...x } } }, TODAY);
-  const table = 500000 * 1.1;
-  assert.strictEqual(cat(one({ spot: 0, pay: "me" }), "clubs"), 100000 * 1.05);
-  assert.strictEqual(cat(one({ spot: 2, pay: "baller" }), "clubs"), Math.round(table * 1.05));
-  assert.strictEqual(cat(one({ spot: 2, pay: "split", split: 5 }), "clubs"), Math.round((table / 5) * 1.05));
-  assert.strictEqual(cat(one({ spot: 2, pay: "split", split: 5 }, "couple"), "clubs"), Math.round(((table / 5) * 2) * 1.05));
-  assert.strictEqual(cat(one({ spot: 2, pay: "settings" }), "clubs"), 0);
-  assert.strictEqual(cat(one({ spot: 0, pay: "me", mint: 200, bundles: 2 }), "mint"), Math.round(2 * 200000 * 1.65));
-  const split = one({ spot: 2, pay: "split", split: 5 }).splits.find((s) => s.kind === "club");
+  const fee = 1.05; // the friend-forgot-his-wallet answer in base()
+  assert.strictEqual(cat(one({ table: 0, pay: "alone" }), "clubs"), Math.round(500000 * 1.1 * fee));
+  assert.strictEqual(cat(one({ table: 0, pay: "alone", drinks: 100000 }), "clubs"), Math.round(500000 * 1.1 * fee), "never below the minimum");
+  assert.strictEqual(cat(one({ table: 0, pay: "alone", drinks: 2500000 }), "clubs"), Math.round(2500000 * 1.1 * fee));
+  assert.strictEqual(cat(one({ table: 1, pay: "split", split: 5 }), "clubs"), Math.round((1000000 * 1.1 / 5) * fee));
+  assert.strictEqual(cat(one({ table: 1, pay: "split", split: 5 }, "couple"), "clubs"), Math.round((1000000 * 1.1 / 5) * 2 * fee));
+  assert.strictEqual(cat(one({ table: 2, pay: "settings" }), "clubs"), 0);
+  assert.strictEqual(cat(one({ table: 0, pay: "alone", parade: true }), "clubs"), Math.round((500000 * 1.1 + 5000000) * fee));
+  assert.strictEqual(cat(one({ table: 0, pay: "split", mint: 200, bundles: 2 }), "mint"), Math.round(2 * 200000 * 1.65));
+  const split = one({ table: 1, pay: "split", split: 5 }).splits.find((s) => s.kind === "club");
   assert.strictEqual(split.people, 5);
-  assert.strictEqual(Math.round(split.each), Math.round(table / 5));
+  assert.strictEqual(Math.round(split.each), Math.round(1000000 * 1.1 / 5));
+});
+
+test("club titles: Baller, Big Baller, Odogwu and Settings, by what you personally spend", () => {
+  const title = (x) => M.forecast({ ...base(), wallet: 90000000, clubs: { quilox: { n: 1, ...x } } }, TODAY).clubTitle;
+  assert.strictEqual(title({ table: 0, pay: "alone" }), "baller");
+  assert.strictEqual(title({ table: 0, pay: "alone", drinks: 2500000 }), "big_baller");
+  assert.strictEqual(title({ table: 0, pay: "alone", drinks: 5000000 }), "odogwu");
+  assert.strictEqual(title({ table: 0, pay: "split", split: 5, drinks: 5000000 }), "baller");
+  assert.strictEqual(title({ table: 0, pay: "settings" }), "settings");
+  assert.strictEqual(title({ table: 0, pay: "settings", mint: 200, bundles: 1 }), "odogwu", "any mint makes you Odogwu");
+  assert.strictEqual(M.forecast({ ...base(), clubs: {} }, TODAY).clubTitle, null);
+});
+
+test("clubs are ranked, start from ₦500k tables, and the new clubs are in", () => {
+  const D = require("../sapa/js/data.js");
+  const ranks = D.clubs.map((c) => M.CLUB_RANK[c.id]);
+  assert.deepStrictEqual(ranks, D.clubs.map((_, i) => i + 1));
+  D.clubs.forEach((c, i) => {
+    assert.ok(c.tables.length >= 2 && c.tables.every((t) => t[1] >= 500000), c.id + " tables from ₦500k");
+    assert.ok(c.tables.every((t, k) => k === 0 || t[1] > c.tables[k - 1][1]), c.id + " table levels go up");
+    assert.ok(i === 0 || c.tier >= D.clubs[i - 1].tier, c.id + " tiers in rank order");
+    assert.ok(c.perk && c.perk.length > 10, c.id + " has its own premium experience");
+    assert.ok(!c.spots, "no dance-floor spots any more");
+  });
+  ["vein", "proxy", "redroom", "silverfox"].forEach((id) => assert.ok(M.CLUBS[id], id));
 });
 
 test("shortlets: priced by the night, caution goes out and comes back, damage ignores the deposit", () => {
@@ -174,7 +201,7 @@ test("Detty or Dirty", () => {
 });
 
 test("save me reaches Christmas with a short plan, applying it reproduces it, and it knows the new cuts", () => {
-  const a = { ...base(), wallet: 1200000, crew: "couple", food: "chowdeck", picks: { asake: { tier: 2, qty: 2 } } };
+  const a = { ...base(), wallet: 1400000, crew: "couple", food: "chowdeck", picks: { asake: { tier: 2, qty: 2 } } };
   const plan = M.saveMe(a, "christmas", TODAY);
   assert.ok(!plan.already);
   assert.ok(plan.reached);
@@ -184,8 +211,8 @@ test("save me reaches Christmas with a short plan, applying it reproduces it, an
   assert.strictEqual(again.result.damage, plan.after.damage);
   const none = M.applyPlan(a, plan.steps, plan.steps.map(() => false), TODAY);
   assert.strictEqual(none.result.damage, plan.base.damage);
-  const keys = M.moves({ ...base(), clubs: { quilox: { n: 2, spot: 2, pay: "baller", mint: 500, bundles: 2 } }, slNights: ["2026-12-24", "2026-12-25"], slBeds: 2, slArea: "vi", beachPlan: { ilashe: 1, ilasheRole: "baller" } }).map((m) => m.key.split(":")[0]);
-  ["cspot", "cpay", "cnights", "mintnote", "slnights", "slshare", "slbeds", "slarea", "ilrole", "il2tk", "imp", "late"].forEach((k) => assert.ok(keys.includes(k), k));
+  const keys = M.moves({ ...base(), clubs: { quilox: { n: 2, table: 2, pay: "alone", drinks: 5000000, parade: true, mint: 500, bundles: 2 } }, slNights: ["2026-12-24", "2026-12-25"], slBeds: 2, slArea: "vi", beachPlan: { ilashe: 1, ilasheRole: "baller" } }).map((m) => m.key.split(":")[0]);
+  ["cparade", "ctable", "cdrinks", "cpay", "cnights", "mintnote", "slnights", "slshare", "slbeds", "slarea", "ilrole", "il2tk", "imp", "late"].forEach((k) => assert.ok(keys.includes(k), k));
 });
 
 test("save me says so when you're already safe", () => {
@@ -194,7 +221,7 @@ test("save me says so when you're already safe", () => {
 });
 
 test("group chat entries survive a round trip, new personas included, and junk is cleaned", () => {
-  const r = M.forecast({ ...base(), clubs: { quilox: { n: 3, spot: 0, pay: "me", mint: 500, bundles: 3 } } }, TODAY);
+  const r = M.forecast({ ...base(), clubs: { quilox: { n: 3, table: 0, pay: "split", mint: 500, bundles: 3 } } }, TODAY);
   assert.strictEqual(r.personaId, "odogwu");
   const e = M.cleanEntry(JSON.parse(JSON.stringify(M.groupEntry("Tolu", r))));
   assert.strictEqual(e[0], "Tolu");
@@ -211,4 +238,77 @@ test("naira formatting", () => {
   assert.strictEqual(M.fmtNaira(20000000), "₦20m");
   assert.strictEqual(M.fmtNaira(620400), "₦620k");
   assert.strictEqual(M.fmtNaira(-240000), "−₦240k");
+});
+
+test("hail and shade: pidgin lines that fit the plan, with a fix when sapa lands early", () => {
+  const odogwu = { ...base(), wallet: 90000000, clubs: { vaniti: { n: 2, table: 2, pay: "alone", drinks: 10000000, mint: 500, bundles: 2 } } };
+  const r1 = M.forecast(odogwu, TODAY), t1 = M.talk(odogwu, r1, null);
+  assert.strictEqual(t1.kind, "hail");
+  assert.match(t1.line, /Odogwu|bundles|Chairman|economy/);
+  const broke = { ...base(), wallet: 300000, picks: {}, clubs: { quilox: { n: 1, table: 0, pay: "alone" } } };
+  const r2 = M.forecast(broke, TODAY), fix = M.bestFix(broke, TODAY, r2), t2 = M.talk(broke, r2, fix);
+  assert.strictEqual(t2.kind, "shade");
+  assert.ok(r2.sapaDate < "2026-12-25");
+  assert.ok(fix && fix.label && (!fix.date || fix.date > r2.sapaDate), "the fix pushes landfall later");
+  assert.match(t2.fix, /^Quick fix: /);
+  assert.ok(t2.tip && /\b(dey|no|go|na|sha|o)\b/.test(t2.tip), "people sapa is coming for get free advice");
+  assert.strictEqual(t1.tip, null, "the odogwu needs no advice");
+  assert.deepStrictEqual(M.talk(broke, r2, fix), t2, "same plan, same line");
+  const pidgin = /\b(dey|na|go|una|wey|abeg|omo|sabi|don|o)\b/i;
+  assert.match(t1.line, pidgin); assert.match(t2.line, pidgin);
+});
+
+test("hail and shade never leave a blank, a {placeholder}, undefined or NaN, across many plans", () => {
+  let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const one = (xs) => xs[Math.floor(rnd() * xs.length)];
+  const D = require("../sapa/js/data.js");
+  const kinds = { hail: 0, shade: 0 };
+  for (let i = 0; i < 150; i++) {
+    const clubs = {};
+    D.clubs.forEach((c) => { if (rnd() < 0.15) clubs[c.id] = { n: one([1, 3]), table: Math.floor(rnd() * c.tables.length), pay: one(["alone", "split", "settings"]), split: one([2, 9]), drinks: one([0, 2500000, 6000000]), parade: rnd() < 0.2, mint: one([0, 500]), bundles: 1 }; });
+    const a = { ...base(), crew: one(Object.keys(D.crews)), traveller: one(["local", "ijgb"]), currency: "NGN", wallet: one([0, 80000, 600000, 4000000, 30000000]),
+      horizon: one(["payday", "december"]), transport: one(["bolt", "danfo"]), friend: one(["pay", "split"]), clubs, impromptu: one([0, 5]), fits: one(["repeat", "every"]) };
+    const r = M.forecast(a, TODAY), t = M.talk(a, r, null);
+    kinds[t.kind]++;
+    [t.line, t.other, t.tip].filter(Boolean).forEach((l) => assert.ok(l.length > 15 && !/\{|undefined|NaN/.test(l), l));
+    assert.ok(!/\{|undefined|NaN/.test(M.tickerLine({ damage_ngn: r.damage, wallet_ngn: r.wallet, sapa_date: r.sapaDate, club_title: r.clubTitle, shows: r.counts.shows, crew: a.crew })));
+  }
+  assert.ok(kinds.hail > 10 && kinds.shade > 10, JSON.stringify(kinds));
+});
+
+test("ticker lines and X posts: handles only when given, under 280 characters", () => {
+  assert.match(M.tickerLine({ damage_ngn: 8200000, club_title: "odogwu" }), /^Odogwu alert! Somebody just plan ₦8.2m/);
+  assert.match(M.tickerLine({ damage_ngn: 8200000, club_title: "odogwu", handle: "tolu_x" }), /^@tolu_x just plan/);
+  assert.match(M.tickerLine({ damage_ngn: 150000, wallet_ngn: 120000, sapa_date: "2026-12-06", shows: 9 }), /Sun 6 Dec\. Pray for am\./);
+  assert.match(M.tickerLine({ damage_ngn: 150000, wallet_ngn: 120000, sapa_date: "2026-12-20", shows: 9 }), /9 shows with ₦120k\. Who sponsor am\?/);
+  const post = M.xPost({ damage_ngn: 9e9, club_title: "odogwu", handle: "a".repeat(15) }, "https://adedoyinade01.github.io/naija-mini-apps/sapa/", "Odogwu of the day:");
+  assert.ok(post.length <= 280);
+  assert.match(post, /naija-mini-apps\/sapa\/$/);
+});
+
+test("picked days: club nights and beach days land on the dates people tap", () => {
+  const a = { ...base(), picks: { wizkid: { tier: 0, qty: 1 } }, clubs: { quilox: { dates: ["2026-12-18", "2026-12-31", "2026-12-04"], table: 0, pay: "alone" } },
+    beachPlan: { tarkwaDates: ["2026-12-26"], tarkwaLevel: 1, ilasheDates: ["2027-01-01"], ilasheRole: "split", ilasheGroup: 10, bclubDates: [] } };
+  const r = M.forecast(a, TODAY);
+  assert.deepStrictEqual(daysWith(r, "clubs"), ["2026-12-04", "2026-12-18", "2026-12-31"]);
+  assert.strictEqual(r.counts.clubs, 3);
+  assert.deepStrictEqual(daysWith(r, "beach"), ["2026-12-26", "2027-01-01"]);
+  assert.ok(r.clashes.some((c) => c.date === "2026-12-18" && c.names.includes("Wizkid") && c.names.includes("Club Quilox")), "Wizkid and Quilox on the same night is flagged");
+  const dec = M.forecast({ ...a, horizon: "december" }, TODAY);
+  assert.deepStrictEqual(daysWith(dec, "beach"), ["2026-12-26"], "December only leaves the 1 Jan beach day out");
+  const junk = M.forecast({ ...a, clubs: { quilox: { dates: ["2026-12-18", "2026-12-18", "nope", "2027-03-01", 5], table: 0, pay: "alone" } } }, TODAY);
+  assert.deepStrictEqual(daysWith(junk, "clubs"), ["2026-12-18"], "repeats and junk are ignored");
+  const none = M.forecast({ ...a, clubs: { quilox: { dates: [], table: 0, pay: "alone" } } }, TODAY);
+  assert.strictEqual(none.counts.clubs, 0, "a club with no nights picked costs nothing");
+  const m = M.moves(a).find((x) => x.key === "cnights:quilox");
+  assert.strictEqual(m.label, "Club Quilox: 2 nights instead of 3");
+  assert.deepStrictEqual(m.apply(JSON.parse(JSON.stringify(a))).clubs.quilox.dates, ["2026-12-18", "2026-12-31"], "the earliest night goes first");
+  const two = { ...a, beachPlan: { ...a.beachPlan, tarkwaDates: ["2026-12-26", "2026-12-20"] } };
+  const tk = M.moves(two).find((x) => x.key === "tknum");
+  assert.deepStrictEqual(tk.apply(JSON.parse(JSON.stringify(two))).beachPlan.tarkwaDates, ["2026-12-26"]);
+  const il = M.moves(a).find((x) => x.key === "il2tk").apply(JSON.parse(JSON.stringify(a))).beachPlan;
+  assert.deepStrictEqual([il.ilasheDates, il.tarkwaDates], [[], ["2026-12-26", "2027-01-01"]], "Tarkwa instead of Ilashe keeps the day");
+  const plan = M.saveMe({ ...a, wallet: 400000 }, "christmas", TODAY);
+  const again = M.applyPlan({ ...a, wallet: 400000 }, plan.steps, null, TODAY);
+  assert.strictEqual(again.result.damage, plan.after.damage, "a plan with picked days replays exactly");
 });
