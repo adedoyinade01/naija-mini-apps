@@ -178,7 +178,7 @@
     font(ctx, 400, 40, FB); ctx.fillStyle = sky.soft;
     wrap(ctx, res.persona.roast, CW).slice(0, 3).forEach(function (l, i) { ctx.fillText(l, P, y + i * 54); });
     y += wrap(ctx, res.persona.roast, CW).slice(0, 3).length * 54 + 70;
-    y = Math.max(y, 860);
+    y = Math.max(y, 820);
 
     // landfall: the loud part
     ctx.fillStyle = sky.ink; font(ctx, 600, 42, FB);
@@ -192,9 +192,9 @@
     if (res.sapaDate) {
       var before = M.daysBetween(res.sapaDate, '2026-12-25');
       sub = Math.round(res.prob * 100) + '% chance. ' + (before > 1 ? before + ' days before Christmas.' : before === 1 ? 'Christmas Eve. Ouch.' : before === 0 ? 'On Christmas Day itself.' : 'After Christmas, at least.');
-    } else sub = (res.hasJanuary ? 'Still standing on ' + M.fmtDate(res.end) : 'Flying out with money left') + '. Respect.';
+    } else sub = (res.horizon === 'flight' ? 'Flying out with money left' : 'Still standing on ' + M.fmtDate(res.end)) + '. Respect.';
     ctx.fillStyle = sky.soft; font(ctx, 500, 38, FB); ctx.fillText(sub, P, y);
-    y += 100;
+    y += 92;
 
     // numbers row
     var threat = (res.ranked.filter(function (r) { return r.cat !== 'vibes' && r.cat !== 'januwary'; })[0] || { label: '-' }).label;
@@ -211,25 +211,35 @@
       var vs = fit(ctx, col[1], 800, FD, 82, 44, colW - 20);
       font(ctx, 800, vs, FD); ctx.fillText(col[1], x, y + 82);
     });
-    y += 140;
+    y += 130;
 
     // forecast strip
     var days = M.stripDays(res, 7);
-    var stripH = 250, colS = CW / days.length;
+    var stripH = 236, colS = CW / days.length;
     ctx.fillStyle = sky.panel; rrect(ctx, P, y, CW, stripH, 32); ctx.fill();
     days.forEach(function (d, i) {
       var cx = P + colS * i + colS / 2;
       ctx.textAlign = 'center';
       ctx.fillStyle = d.date === res.sapaDate ? sky.accent : sky.soft;
-      font(ctx, 600, 27, FB); ctx.fillText(M.fmtShort(d.date), cx, y + 54);
-      drawIcon(ctx, d.weather, cx - 38, y + 72, 76);
+      font(ctx, 600, 27, FB); ctx.fillText(d.date.slice(5, 7) === '01' ? M.fmtDayMonth(d.date) : M.fmtShort(d.date), cx, y + 54);
+      drawIcon(ctx, d.weather, cx - 38, y + 68, 76);
       ctx.fillStyle = d.left < 0 ? sky.accent : sky.ink;
-      font(ctx, 800, d.left < 0 ? 36 : 44, FD); ctx.fillText(stripValue(d), cx, y + 214);
+      font(ctx, 800, d.left < 0 ? 36 : 44, FD); ctx.fillText(stripValue(d), cx, y + 202);
     });
     ctx.textAlign = 'left';
+    y += stripH;
+
+    // Detty or Dirty
+    if (res.verdict) {
+      var vy = y + 64, vScore = res.verdict.score + '% DETTY';
+      ctx.fillStyle = sky.accent; font(ctx, 900, 50, FD); ctx.fillText(vScore, P, vy);
+      var vw = ctx.measureText(vScore).width;
+      ctx.fillStyle = sky.ink; font(ctx, 600, 36, FB);
+      ctx.fillText(ellipsize(ctx, res.verdict.name, CW - vw - 30), P + vw + 24, vy - 2);
+    }
 
     // footer call to action
-    var fy = H - 150;
+    var fy = H - 122;
     ctx.fillStyle = sky.ink; font(ctx, 900, 58, FD); ctx.fillText('HOW FAR, YOUR OWN?', P, fy);
     ctx.fillStyle = sky.soft; font(ctx, 600, 31, FB);
     ctx.fillText(ellipsize(ctx, opts.url || '', CW), P, fy + 52);

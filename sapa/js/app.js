@@ -10,20 +10,31 @@
   var params = new URLSearchParams(location.search);
   var TODAY = /^\d{4}-\d{2}-\d{2}$/.test(params.get('today') || '') ? params.get('today') : M.todayLagos();
   var NOW = TODAY > D.season.dettyEnd ? D.season.start : TODAY; // after the season it becomes a look back
-  var SITE = CFG.siteUrl || (location.origin + location.pathname);
+  // Share links follow whichever public address the person opened, so a mirror keeps working on networks that block the other.
+  var SITE = (function () {
+    var here = location.origin + location.pathname.replace(/index\.html$/, '');
+    var mirrors = CFG.mirrors || [];
+    if (/^https?:$/.test(location.protocol) && (/(\.github\.io|\.netlify\.app|\.pages\.dev|\.vercel\.app)$/.test(location.hostname) || mirrors.indexOf(location.hostname) !== -1)) return here;
+    return CFG.siteUrl || here;
+  })();
+  var DISPLAY = SITE.replace(/^https?:\/\//, '').replace(/\/$/, '');
   var OPTS = { today: NOW };
 
   var state = {
     a: fresh(), index: 0, result: null, card: null, cardBlob: null, cardUrl: null,
     live: null, group: readGroup(), tab: 'forecast', filter: 'all',
-    plan: null, planTarget: null, planOn: [], original: null, alertsAll: false
+    plan: null, planTarget: null, planOn: [], original: null, alertsAll: false, edit: null
   };
 
   function fresh() {
-    return { traveller: null, currency: 'NGN', arrival: null, crew: null, wallet: null, walletPick: null,
-      inflowWhen: null, inflowAmount: null, inflowPick: null, payday: null, picks: {}, noShows: false,
-      clubNights: null, clubStyle: null, owambes: null, owambeStyle: null, fits: null, glam: null,
-      stay: null, transport: null, food: null, beach: null, family: null, partnerGift: null, crossover: null, friend: null,
+    return { traveller: null, currency: 'NGN', arrival: null, crew: null, wallet: null,
+      inflowWhen: null, inflowAmount: null, payday: null, horizon: null, plans: null,
+      picks: {}, noShows: false, clubs: {},
+      beachPlan: { tarkwa: 0, tarkwaLevel: 1, ilashe: 0, ilasheRole: 'split', ilasheGroup: 10, bclub: 0, bclubVenue: 'nautica', bclubMode: 'entry', bclubSplit: 4 },
+      boatKind: null, boatTrips: null, boatSplit: null, jams: null, jamDrink: null, owambes: null, owambeStyle: null,
+      slNights: [], slBeds: 1, slArea: 'lekki', slShare: 1,
+      impromptu: null, lateFood: null, boredRuns: null,
+      stay: null, transport: null, food: null, fits: null, glam: null, family: null, partnerGift: null, crossover: null, friend: null,
       name: '', share: true };
   }
 
@@ -51,20 +62,50 @@
     ['2026-12-05', '2026-12-12', '2026-12-17', '2026-12-20', '2026-12-23'].forEach(function (d) { if (d > NOW) out.push({ v: d, label: M.fmtDate(d) }); });
     return out;
   }
-  function moneyOptions(cur, kind) {
-    if (cur === 'NGN') {
-      if (kind === 'in') return [100000, 250000, 500000, 1000000, 2000000].map(function (v) { return { v: v, label: money(v) }; });
-      return [
-        { v: 100000, label: 'Under ₦150k' }, { v: 275000, label: '₦150k to ₦400k' }, { v: 700000, label: '₦400k to ₦1m' },
-        { v: 1700000, label: '₦1m to ₦2.5m' }, { v: 4000000, label: '₦2.5m to ₦6m' }, { v: 8000000, label: '₦6m and above', sub: 'Oga, well done.' }];
-    }
-    var s = D.currencySymbol[cur];
-    if (kind === 'in') return [200, 500, 1000, 2000].map(function (v) { return { v: v, label: s + v.toLocaleString('en-US') }; });
-    return [[200, 'Under ' + s + '300'], [550, s + '300 to ' + s + '800'], [1400, s + '800 to ' + s + '2,000'], [3500, s + '2,000 to ' + s + '5,000'], [7000, s + '5,000 and above']]
-      .map(function (b) { return { v: b[0], label: b[1], sub: 'Around ' + money(M.toNaira(b[0], cur)) + ' at street rate' }; });
+  function quickAdds(cur, kind) {
+    if (cur && cur !== 'NGN') return kind === 'in' ? [50, 100, 250, 500] : [50, 100, 500, 1000];
+    return kind === 'in' ? [50000, 100000, 250000, 500000] : [10000, 50000, 100000, 500000, 1000000];
+  }
+  function curSym(a) { return D.currencySymbol[a.currency || 'NGN'] || '₦'; }
+  function fmtInt(n) { return n == null || n === '' ? '' : Math.round(n).toLocaleString('en-US'); }
+  function short(n, a) { return a.currency && a.currency !== 'NGN' ? curSym(a) + fmtInt(n) : money(n); }
+  function planned(a, k) { return !!(a.plans && a.plans[k]); }
+  function getPath(o, path) { return path.split('.').reduce(function (x, k) { return x == null ? x : x[k]; }, o); }
+  function setPath(o, path, v) { var ks = path.split('.'), last = ks.pop(); ks.reduce(function (x, k) { return x[k] = x[k] || {}; }, o)[last] = v; }
+  function homeKind(a) { return a.stay === 'family' ? 'family' : (!travelling(a) || a.stay === 'home') ? 'home' : 'away'; }
+
+  // a money box: exact amount, commas as you type, quick-add chips
+  function moneyBox(field, a) {
+    var v = field === 'wallet' ? a.wallet : a.inflowAmount;
+    var naira = a.currency && a.currency !== 'NGN' ? '<p class="money-hint" data-for="' + field + '">' + (v != null ? 'About ' + money(M.toNaira(v, a.currency)) + ' at street rate.' : 'We convert at street rate.') + '</p>' : '';
+    return '<div class="money"><span class="money-cur" aria-hidden="true">' + esc(curSym(a)) + '</span>' +
+      '<input class="money-input" inputmode="numeric" autocomplete="off" data-field="' + field + '" placeholder="0" value="' + esc(fmtInt(v)) + '" aria-label="Amount in ' + esc(a.currency || 'NGN') + '"></div>' + naira +
+      '<div class="chips quick" role="group" aria-label="Add to the amount">' + quickAdds(a.currency, field === 'wallet' ? 'wallet' : 'in').map(function (q) {
+        return '<button type="button" class="chip" data-action="addamt" data-field="' + field + '" data-v="' + q + '">+' + esc(short(q, a)) + '</button>';
+      }).join('') + (v ? '<button type="button" class="chip chip-quiet" data-action="clearamt" data-field="' + field + '">Clear</button>' : '') + '</div>';
+  }
+  function stepper(path, value, min, max, label, unit) {
+    return '<div class="stepper" role="group" aria-label="' + esc(label) + '"><span class="stepper-label">' + esc(label) + '</span>' +
+      '<button type="button" class="step-btn" data-action="num" data-path="' + path + '" data-d="-1" data-min="' + min + '" data-max="' + max + '" aria-label="Less"' + (value <= min ? ' disabled' : '') + '>−</button>' +
+      '<span class="stepper-val">' + esc(value + (unit ? ' ' + unit : '')) + '</span>' +
+      '<button type="button" class="step-btn" data-action="num" data-path="' + path + '" data-d="1" data-min="' + min + '" data-max="' + max + '" aria-label="More"' + (value >= max ? ' disabled' : '') + '>+</button></div>';
+  }
+  function chipSet(path, current, opts, label) {
+    return '<div class="chips" role="group" aria-label="' + esc(label) + '">' + opts.map(function (o) {
+      return '<button type="button" class="chip" data-action="set" data-path="' + path + '" data-v="' + esc(JSON.stringify(o[0])) + '" aria-pressed="' + (current === o[0]) + '">' + o[1] + '</button>';
+    }).join('') + '</div>';
   }
 
   // ---------- the planner ----------
+  var MENU = [
+    ['shows', 'Concerts and party nights', 'Asake, Wizkid, FOLA, Obi’s House, South Social, Roadblock and more.'],
+    ['clubs', 'Clubbing', 'Quilox, Vaniti, Loud, Mako and the rest. Tables, splits and mint.'],
+    ['beach', 'Beach days', 'Tarkwa Bay, an Ilashe beach house, or a beach club like Nautica.'],
+    ['boat', 'Boat cruise', 'A boat party ticket, or a private boat with your people.'],
+    ['jams', 'Street jams', 'Bring your own bottle, or buy one there.'],
+    ['owambe', 'Owambes and weddings', 'Aso-ebi, gele, the works.'],
+    ['shortlet', 'A shortlet for some nights', 'Pick the exact nights, the bedrooms and who you’re splitting with.']
+  ];
   var STEPS = [
     { id: 'who', auto: true, title: 'Who you be this December?', quip: 'Be honest. The forecast can tell.',
       groups: function () { return [{ key: 'traveller', options: [
@@ -91,53 +132,127 @@
         { v: 'sponsored', label: 'My partner is sponsoring', sub: 'They cover the outings. I handle the glam.' },
         { v: 'independent', label: 'Independent babe', sub: 'My money, my plans. A FOLA concert is the whole agenda.' },
         { v: 'settings', label: 'Settings babe', sub: 'I honour every invitation. Free food, free drinks, a setting for the gram.' },
-        { v: 'squad', label: 'The squad', sub: 'We split tables, shortlets and Bolt four ways.' }] }]; } },
+        { v: 'squad', label: 'The squad', sub: 'We split tables, shortlets and Bolt between us.' }] }]; } },
 
-    { id: 'wallet', auto: true, amount: 'wallet', title: 'How much is in the December wallet right now?',
-      quip: function (a) { return a.traveller === 'ijgb' ? 'Everything you’re bringing to spend, after your flight.' : 'Money you have now, after rent and bills. Salary still coming goes on the next screen.'; },
-      groups: function (a) { return [{ key: 'walletPick', options: moneyOptions(a.currency, 'wallet') }]; } },
+    { id: 'wallet', custom: 'money', title: 'How much is in the December wallet right now?',
+      quip: function (a) { return a.traveller === 'ijgb' ? 'Everything you’re bringing to spend, after your flight. Type it exactly.' : 'Money you have now, after rent and bills. Type it exactly. Salary still coming goes on the next screen.'; },
+      complete: function (a) { return a.wallet != null && a.wallet >= 0; } },
 
-    { id: 'incoming', when: function (a) { return a.traveller !== 'ijgb'; }, title: 'Any money still coming?',
-      quip: 'December salary, a bonus, “help” from abroad. And when does January salary land?',
+    { id: 'incoming', when: function (a) { return a.traveller !== 'ijgb'; }, title: 'Any money still coming, and does it have to last?',
+      quip: 'December salary, a bonus, “help” from abroad. Then the big question about January.',
       groups: function (a) {
         var whenOpts = [{ v: 'none', label: 'Nothing else is coming' }].concat(
           [['2026-12-18', 'Before the big weekend'], ['2026-12-24', 'Christmas Eve'], ['2026-12-31', 'End of the month']]
             .filter(function (x) { return x[0] >= NOW; }).map(function (x) { return { v: x[0], label: x[1], sub: M.fmtDate(x[0]) }; }));
-        var g = [{ key: 'inflowWhen', legend: 'Money still coming in December', options: whenOpts }];
-        if (a.inflowWhen && a.inflowWhen !== 'none') g.push({ key: 'inflowPick', legend: 'How much?', compact: true, options: moneyOptions(a.currency, 'in'), amount: 'inflowAmount' });
-        g.push({ key: 'payday', legend: 'January salary', options: [
+        var g = [{ key: 'inflowWhen', legend: 'Money still coming in December', options: whenOpts, money: a.inflowWhen && a.inflowWhen !== 'none' ? 'inflowAmount' : null }];
+        g.push({ key: 'payday', legend: 'January salary', compact: true, options: [
           { v: '2027-01-22', label: 'Fri 22 Jan' }, { v: '2027-01-25', label: 'Mon 25 Jan' },
-          { v: '2027-01-29', label: 'Fri 29 Jan', sub: 'Last working day.' },
-          { v: 'none', label: 'No salary', sub: 'Student, hustler or between jobs.' }] });
+          { v: '2027-01-29', label: 'Fri 29 Jan' }, { v: 'none', label: 'No salary' }] });
+        g.push({ key: 'horizon', legend: 'Does this money need to last till ' + (a.payday && a.payday !== 'none' ? 'January salary?' : 'the end of January?'), options: [
+          { v: 'payday', label: 'Yes, it has to carry me to ' + (a.payday && a.payday !== 'none' ? 'payday' : 'the end of January'), sub: 'We count January food and transport too.' },
+          { v: 'december', label: 'No. December only, January can meet me there', sub: 'Spend it all in December. We stop counting on 31 December.' }] });
         return g;
       },
-      complete: function (a) { return !!a.inflowWhen && !!a.payday && (a.inflowWhen === 'none' || a.inflowAmount > 0); } },
+      complete: function (a) { return !!a.inflowWhen && !!a.payday && !!a.horizon && (a.inflowWhen === 'none' || a.inflowAmount > 0); } },
 
-    { id: 'shows', custom: 'shows', title: 'Build your show list',
-      quip: 'Real December 2026 shows, real ticket tiers. Pick a show, then pick your ticket.',
+    { id: 'menu', custom: 'menu', title: 'What’s on your December?', quip: 'Tick everything you’re doing. We only ask about what you tick.', complete: function () { return true; } },
+
+    { id: 'shows', custom: 'shows', when: function (a) { return planned(a, 'shows'); }, title: 'Build your show list',
+      quip: 'Real December 2026 shows and party nights, real ticket tiers. Pick a show, then pick your ticket.',
       complete: function (a) { return a.noShows || Object.keys(a.picks).length > 0; } },
 
-    { id: 'nights', auto: true, title: 'Club situation?',
-      quip: function (a) { return a.crew === 'settings' ? 'You don’t pay for tables. You get invited to them.' : a.crew === 'sponsored' ? 'Your partner handles the tables. We just need to know how often.' : 'Tables at the big clubs start around ₦150k. Bottles go up to about ₦1m.'; },
+    { id: 'clubs', custom: 'clubs', when: function (a) { return planned(a, 'clubs'); }, title: 'Which clubs, and how are you rolling?',
+      quip: function (a) { return a.crew === 'settings' ? 'You don’t pay for tables. You get invited to them. Pick the clubs anyway.' : 'Published minimum spends where clubs share them, our estimates where they don’t.'; },
+      complete: function () { return true; } },
+
+    { id: 'beach', custom: 'beach', when: function (a) { return planned(a, 'beach'); }, title: 'Beach days',
+      quip: 'Tarkwa is cheap and loud. Ilashe is a whole production. Beach clubs sit in between.', complete: function () { return true; } },
+
+    { id: 'boat', when: function (a) { return planned(a, 'boat'); }, title: 'Boat cruise',
+      quip: 'Lagos traffic could never. Boat parties run on December weekends.',
       groups: function (a) {
-        var g = [{ key: 'clubNights', options: [
-          { v: 0, label: 'I don’t club' }, { v: 4, label: 'Only the big nights', sub: 'About four.' },
-          { v: 8, label: 'Every weekend', sub: 'About eight nights.' }, { v: 15, label: 'Every night. I’m a vampire.', sub: 'Fifteen nights, minimum.' }] }];
-        if (a.clubNights > 0 && a.crew !== 'settings' && a.crew !== 'sponsored') g.push({ key: 'clubStyle', legend: 'And when you get there?', options: [
-          { v: 'dance', label: 'I dance and buy my own drinks', sub: 'About ₦50k a night.' },
-          { v: 'split', label: 'We split a table', sub: a.crew === 'squad' ? 'Split four ways.' : 'About ₦150k a night, your share.' },
-          { v: 'bottle', label: 'Bottle, sparklers, my name on the screen', sub: a.crew === 'squad' ? 'Split four ways. Still loud.' : 'About ₦600k a night.' }] });
+        var g = [{ key: 'boatKind', options: [
+          { v: 'ticket', label: 'Boat party ticket', sub: 'About ₦60k a person.' },
+          { v: 'allin', label: 'All-inclusive sunset cruise', sub: 'Drinks and food on board. About ₦100k a person.' },
+          { v: 'private', label: 'Private boat with my people', sub: 'About ₦1m for three hours with drinks, split between you.' },
+          { v: 'invited', label: 'I’m invited', sub: 'Someone else is chartering. You bring the vibes.' }] }];
+        g.push({ key: 'boatTrips', legend: 'How many cruises?', compact: true, options: [{ v: 1, label: 'One' }, { v: 2, label: 'Two' }, { v: 3, label: 'Three' }] });
+        if (a.boatKind === 'private') g.push({ key: 'boatSplit', legend: 'Splitting with how many people, you included?', compact: true, options: [{ v: 1, label: 'Just me' }, { v: 4, label: '4' }, { v: 6, label: '6' }, { v: 10, label: '10' }, { v: 15, label: '15' }] });
         return g;
       } },
 
-    { id: 'owambe', auto: true, title: 'Owambes and weddings?', quip: 'The aso-ebi WhatsApp groups are already active.',
+    { id: 'jams', when: function (a) { return planned(a, 'jams'); }, title: 'Street jams', quip: 'The streets are the club. The bottle is the ticket.',
+      groups: function () { return [
+        { key: 'jams', legend: 'How many street jams?', compact: true, options: [{ v: 1, label: 'One' }, { v: 2, label: 'Two' }, { v: 4, label: 'Four' }, { v: 6, label: 'Every one I hear about' }] },
+        { key: 'jamDrink', legend: 'How are you drinking?', options: [
+          { v: 'byob', label: 'Bring my own bottle', sub: 'About ₦40k a bottle from the shop, plus ice and mixers.' },
+          { v: 'buy', label: 'Buy a bottle when I get there', sub: 'Same bottle, about 75% more.' },
+          { v: 'settings', label: 'On someone’s settings', sub: 'You bring small chops money and good energy.' }] }]; } },
+
+    { id: 'owambe', when: function (a) { return planned(a, 'owambe'); }, auto: true, title: 'Owambes and weddings?', quip: 'The aso-ebi WhatsApp groups are already active.',
       groups: function (a) {
-        var g = [{ key: 'owambes', options: [{ v: 0, label: 'None this December' }, { v: 2, label: 'One or two' }, { v: 4, label: 'Three to five' }, { v: 7, label: 'Every Saturday is booked' }] }];
+        var g = [{ key: 'owambes', options: [{ v: 1, label: 'Just one' }, { v: 2, label: 'One or two' }, { v: 4, label: 'Three to five' }, { v: 7, label: 'Every Saturday is booked' }] }];
         if (a.owambes > 0) g.push({ key: 'owambeStyle', legend: 'What are you wearing?', options: [
           { v: 'mine', label: 'Something I already own', sub: 'Plus a gift. About ₦20k each.' },
           { v: 'asoebi', label: 'Buying the aso-ebi', sub: 'Fabric, tailor, gift. About ₦170k each.' },
           { v: 'glam', label: 'Aso-ebi, gele, makeup, the works', sub: 'About ₦350k each.' }] });
         return g;
+      } },
+
+    { id: 'shortlet', custom: 'shortlet', when: function (a) { return planned(a, 'shortlet') && !travelling(a); }, title: 'Your shortlet nights',
+      quip: 'Tap the exact nights. 18 December to 2 January is peak, and prices know it.',
+      complete: function (a) { return a.slNights.length > 0; } },
+
+    { id: 'unplanned', title: 'The nights nobody plans', quip: 'Nobody budgets for these. Everybody pays for them.',
+      groups: function () { return [
+        { key: 'impromptu', legend: 'How often do your guys drag you out last minute?', options: [
+          { v: 0, label: 'Never. I’m disciplined.' }, { v: 1, label: 'About once a week' },
+          { v: 2.5, label: 'Two or three times a week' }, { v: 5, label: 'Most nights. I can’t say no.' }] },
+        { key: 'lateFood', legend: 'After a night out, do you end up at Jay’s Diner or Norma?', options: [
+          { v: 'always', label: 'Every single time', sub: 'About ₦18k a run.' }, { v: 'sometimes', label: 'Sometimes' }, { v: 'never', label: 'Never. Straight home.' }] },
+        { key: 'boredRuns', legend: 'Bored at home at 2am, how often do you go out for food?', compact: true, options: [
+          { v: 0, label: 'Never' }, { v: 1, label: 'Once a week' }, { v: 2, label: 'Twice a week' }, { v: 4, label: 'Most nights' }] }]; } },
+
+    { id: 'base', title: 'Where are you sleeping, and how are you moving?', quip: 'December prices on everything. Pick your poison.',
+      groups: function (a) {
+        var t = travelling(a);
+        var g = [{ key: 'stay', legend: 'Sleeping', options: t ? [
+          { v: 'family', label: 'Family house', sub: 'Free. Mummy will still find work for you.' },
+          { v: 'home', label: 'My own place in Lagos' },
+          { v: 'shortlet', label: 'Shortlet for the whole trip', sub: 'Pick the bedrooms, the area and who you’re splitting with.' },
+          { v: 'hotel', label: 'Hotel', sub: 'About ₦230k a night.' }] : [
+          { v: 'family', label: 'With my parents', sub: 'The festive pot is on. So are the errands.' },
+          { v: 'home', label: 'My own place', sub: 'I feed myself.' }] }];
+        if (t && a.stay === 'shortlet') {
+          g.push({ key: 'slBeds', legend: 'Bedrooms', compact: true, options: [{ v: 1, label: '1 bed' }, { v: 2, label: '2 beds' }, { v: 3, label: '3 beds' }, { v: 4, label: '4 beds' }] });
+          g.push({ key: 'slArea', legend: 'Area', compact: true, options: [{ v: 'lekki', label: 'Lekki Phase 1' }, { v: 'vi', label: 'VI or Ikoyi' }, { v: 'ajah', label: 'Ajah side' }, { v: 'mainland', label: 'Mainland' }] });
+          g.push({ key: 'slShare', legend: 'Splitting with how many people, you included?', compact: true, options: [{ v: 1, label: 'Just me' }, { v: 2, label: '2' }, { v: 3, label: '3' }, { v: 4, label: '4' }, { v: 6, label: '6' }] });
+        }
+        g.push({ key: 'transport', legend: 'Getting around', options: [
+          { v: 'bolt', label: 'Bolt everywhere', sub: 'About ₦18k a night out with December surge. Uber left in September.' },
+          { v: 'car', label: 'My own car', sub: 'Petrol is about ₦1,400 a litre.' },
+          { v: 'danfo', label: 'Danfo, BRT and keke', sub: 'Built different.' },
+          { v: 'driver', label: 'I have a driver', sub: 'Okay, Chairman.' }] });
+        return g;
+      } },
+
+    { id: 'food', title: 'Food', quip: function (a) { var h = homeKind(a); return h === 'family' ? 'Festive season at home means the pot is always on. Unless you’re a Chowdeck warrior.' : h === 'home' ? 'Living alone in December: foodstuff in the kitchen, or Chowdeck on speed dial?' : 'Shortlet and hotel life. Somebody has to feed you.'; },
+      groups: function (a) {
+        var h = homeKind(a);
+        var opts = h === 'family' ? [
+          { v: 'pot', label: 'Mama’s pot. It’s festive season.', sub: 'Free. Jollof is guaranteed.' },
+          { v: 'pot_out', label: 'Mama’s pot, plus suya and shawarma outside', sub: 'About ₦5k a day.' },
+          { v: 'chowdeck', label: 'Chowdeck warrior, even at home', sub: 'About ₦15k a day.' }]
+          : h === 'home' ? [
+          { v: 'stock', label: 'I’ve stocked foodstuff', sub: 'One big shop of about ₦150k, a top-up mid-month.' },
+          { v: 'cook_order', label: 'I cook, Chowdeck now and then', sub: 'Foodstuff plus about three orders a week.' },
+          { v: 'chowdeck', label: 'Full Chowdeck warrior', sub: 'About ₦20k a day.' }]
+          : [
+          { v: 'cook_order', label: 'Prince Ebeano run, then I cook', sub: 'A smaller shop plus a few orders a week.' },
+          { v: 'chowdeck', label: 'Chowdeck to the door', sub: 'About ₦20k a day.' },
+          { v: 'restaurants', label: 'Brunches and restaurants', sub: 'About ₦15k a day.' },
+          { v: 'gram', label: 'A new spot every day for the gram', sub: 'About ₦35k a day.' }];
+        return [{ key: 'food', options: opts }];
       } },
 
     { id: 'drip', title: 'Drip and glam', quip: 'The outfit is half the outing.',
@@ -150,36 +265,6 @@
           { v: 'none', label: 'Wash and go' },
           { v: 'fresh', label: 'Barber or a light beat', sub: 'About ₦8k each outing.' },
           { v: 'full', label: 'Hair, nails, lashes, full beat', sub: 'About ₦20k per outing, plus hair and nails for the season.' }] }]; } },
-
-    { id: 'base', title: 'Where are you sleeping, and how are you moving?', quip: 'December shortlet prices and December Bolt prices. Pick your poison.',
-      groups: function (a) {
-        var t = travelling(a);
-        return [
-          { key: 'stay', legend: 'Sleeping', options: t ? [
-            { v: 'family', label: 'Family house', sub: 'Free. Mummy will still find work for you.' },
-            { v: 'home', label: 'My own place in Lagos' },
-            { v: 'shortlet_split', label: 'Shortlet, splitting with the guys', sub: 'About ₦60k a night each.' },
-            { v: 'shortlet', label: 'Lekki or VI shortlet, solo', sub: 'About ₦170k a night in December.' },
-            { v: 'hotel', label: 'Hotel', sub: 'About ₦230k a night.' }] : [
-            { v: 'home', label: 'My own place' }, { v: 'family', label: 'Family house', sub: 'Free, plus unlimited errands.' },
-            { v: 'shortlet', label: 'Shortlet for the big weekends', sub: 'Five nights at about ₦170k each.' },
-            { v: 'hotel', label: 'Hotel for the big weekends', sub: 'Five nights at about ₦230k each.' }] },
-          { key: 'transport', legend: 'Getting around', options: [
-            { v: 'bolt', label: 'Bolt everywhere', sub: 'About ₦18k a night out with December surge. Uber left in September.' },
-            { v: 'car', label: 'My own car', sub: 'Petrol is about ₦1,400 a litre.' },
-            { v: 'danfo', label: 'Danfo, BRT and keke', sub: 'Built different.' },
-            { v: 'driver', label: 'I have a driver', sub: 'Okay, Chairman.' }] }];
-      } },
-
-    { id: 'food', title: 'Food and beach days', quip: 'Some restaurants add 17.5% in tax and service charge. Boxing Day at the beach is basically law.',
-      groups: function () { return [
-        { key: 'food', legend: 'Food', options: [
-          { v: 'home', label: 'Mama’s pot', sub: 'Home food, all day.' },
-          { v: 'mix', label: 'Home food, plus suya and small chops' },
-          { v: 'restaurants', label: 'Brunches and restaurants', sub: 'Every other day, at least.' },
-          { v: 'gram', label: 'A new spot every day for the gram' }] },
-        { key: 'beach', legend: 'Beach and day parties', compact: true, options: [
-          { v: 0, label: 'No beach' }, { v: 2, label: 'Once or twice' }, { v: 4, label: 'Three or four' }, { v: 7, label: 'Every Sunday and holiday' }] }]; } },
 
     { id: 'family', title: 'Family, gifts and crossover night',
       quip: function (a) { return a.traveller === 'ijgb' ? 'They know you came from abroad. Prices adjust.' : 'Black tax is the real headliner of December.'; },
@@ -205,30 +290,39 @@
     { id: 'name', custom: 'name', title: 'Last one. What name goes on your forecast?',
       quip: function () { return state.group.length ? 'It goes on your card and on your group chat’s leaderboard.' : 'Optional. It goes on your card and nowhere else.'; } }
   ];
+  var STEP_NAMES = { wallet: 'Money', incoming: 'Money coming & January', menu: 'Your December', shows: 'Shows', clubs: 'Clubs', beach: 'Beach', boat: 'Boat cruise',
+    jams: 'Street jams', owambe: 'Owambes', shortlet: 'Shortlet', unplanned: 'Unplanned nights', base: 'Sleep & rides', food: 'Food', drip: 'Drip', family: 'Family & crossover' };
+  var CAT_STEP = { shows: 'shows', clubs: 'clubs', mint: 'clubs', beach: 'beach', boat: 'boat', jams: 'jams', owambe: 'owambe', transport: 'base',
+    food: 'food', glam: 'drip', family: 'family', gift: 'family', crossover: 'family', impromptu: 'unplanned', latenight: 'unplanned', januwary: 'incoming' };
+  function stepForCat(cat, a) { if (cat === 'stay') return travelling(a) ? 'base' : planned(a, 'shortlet') ? 'shortlet' : 'base'; return CAT_STEP[cat] || null; }
+  function stepIndex(id) { for (var i = 0; i < STEPS.length; i++) if (STEPS[i].id === id) return i; return -1; }
 
   function visibleSteps(a) { return STEPS.filter(function (s) { return !s.when || s.when(a); }); }
   function stepGroups(s, a) { return s.groups ? s.groups(a) : []; }
   function isComplete(s, a) {
     if (s.complete) return s.complete(a);
     if (s.custom) return true;
-    if (s.amount === 'wallet') return a.wallet != null && a.wallet >= 0;
     return stepGroups(s, a).every(function (g) { return a[g.key] != null; });
   }
 
   // ---------- the live forecast ----------
+  // Only what's been answered counts: anything still blank costs nothing yet.
   function partial(a) {
     return Object.assign({}, a, {
-      crew: a.crew || 'solo', currency: a.currency || 'NGN', stay: a.stay || 'home', clubNights: a.clubNights || 0, clubStyle: a.clubStyle || 'dance',
-      owambes: a.owambes || 0, owambeStyle: a.owambeStyle || 'mine', fits: a.fits || 'repeat', glam: a.glam || 'none', transport: a.transport || 'danfo',
-      food: a.food || 'home', beach: a.beach || 0, family: a.family || 'none', crossover: a.crossover || 'sleep', friend: a.friend || 'leave',
-      payday: a.payday || 'none', inflowWhen: a.inflowWhen || 'none'
+      crew: a.crew || 'solo', currency: a.currency || 'NGN', stay: a.stay || (travelling(a) ? 'family' : 'home'),
+      transport: a.transport || 'none', food: a.food || 'none', fits: a.fits || 'repeat', glam: a.glam || 'none',
+      family: a.family || 'none', crossover: a.crossover || 'sleep', friend: a.friend || 'leave',
+      payday: a.payday || 'none', inflowWhen: a.inflowWhen || 'none', horizon: a.horizon || 'december',
+      plans: a.plans || {}, impromptu: a.impromptu || 0, lateFood: a.lateFood || 'never', boredRuns: a.boredRuns || 0,
+      owambes: a.owambes || 0, jams: a.jams || 0
     });
   }
   function liveResult(a) { return a.wallet == null ? null : M.forecast(partial(a), OPTS); }
 
+  var deltaTimer;
   function liveBar(a) {
     var r = liveResult(a);
-    if (!r) return '<div class="live"><span class="live-icon">' + ART.iconSVG('flush', 'Flush') + '</span><div class="live-text"><b>Your forecast starts here</b><span>Add your wallet and watch the sky change with every choice.</span></div></div>';
+    if (!r) return '<div class="live"><span class="live-icon">' + ART.iconSVG('flush', 'Flush') + '</span><div class="live-text"><b>Your forecast starts here</b><span>Type your wallet and watch the sky change with every choice.</span></div></div>';
     var delta = '';
     var prev = state.live;
     if (prev && (prev.sapa !== r.sapaDate || prev.damage !== r.damage)) {
@@ -242,11 +336,12 @@
       delta = bits.join(', ');
     }
     state.live = { sapa: r.sapaDate, damage: r.damage };
-    var head = r.sapaDate ? 'Sapa lands ' + M.fmtDate(r.sapaDate) : 'No landfall till ' + M.fmtDate(r.end);
+    var head = r.sapaDate ? 'Sapa lands ' + M.fmtDate(r.sapaDate) : r.damage ? 'No landfall so far' : 'Clear skies so far';
     var sky = M.skyFor(r);
+    var normal = 'So far: ' + money(r.damage) + ' planned, from ' + money(r.moneyIn);
+    if (delta) { clearTimeout(deltaTimer); deltaTimer = setTimeout(function () { var el = app.querySelector('.live-sub.is-delta'); if (el) { el.textContent = el.getAttribute('data-normal'); el.classList.remove('is-delta'); } }, 2800); }
     return '<div class="live"><span class="live-icon">' + ART.iconSVG(sky, M.WEATHER[sky].label) + '</span>' +
-      '<div class="live-text"><b>' + esc(head) + '</b><span>' + money(r.damage) + ' planned from ' + money(r.moneyIn) + '</span></div>' +
-      (delta ? '<span class="live-delta" role="status">' + esc(delta) + '</span>' : '') + '</div>';
+      '<div class="live-text"><b>' + esc(head) + '</b><span class="live-sub' + (delta ? ' is-delta' : '') + '" data-normal="' + esc(normal) + '" role="status">' + esc(delta || normal) + '</span></div></div>';
   }
 
   // ---------- rendering basics ----------
@@ -267,11 +362,6 @@
     return '<button type="button" class="opt" data-action="pick" data-key="' + g.key + '" data-v="' + esc(JSON.stringify(o.v)) + '" aria-pressed="' + pressed + '"' + (o.disabled ? ' disabled' : '') + '>' +
       '<span class="opt-label">' + esc(o.label) + '</span>' + (o.sub ? '<span class="opt-sub">' + esc(o.sub) + '</span>' : '') + '</button>';
   }
-  function amountField(field, a) {
-    var typed = field === 'wallet' ? (a.walletPick == null && a.wallet != null ? a.wallet : '') : (a.inflowPick == null && a.inflowAmount ? a.inflowAmount : '');
-    return '<div class="amount"><input inputmode="numeric" autocomplete="off" data-field="' + field + '" placeholder="Or type the exact amount in ' + esc(D.currencySymbol[a.currency || 'NGN']) + '" value="' + esc(typed) + '" aria-label="Exact amount in ' + esc(a.currency || 'NGN') + '"></div>';
-  }
-
   // ---------- home ----------
   function demoStrip() {
     var demo = [['2026-12-01', 'flush', '100%'], ['2026-12-11', 'flush', '88%'], ['2026-12-18', 'fair', '61%'],
@@ -299,9 +389,9 @@
     render(masthead('') +
       '<section class="hero">' +
         '<h1 class="display hero-title">When will December finish your money?</h1>' + groupBox() +
-        '<p class="lede">Plan your Detty December with real Lagos prices: every show and its ticket tiers, clubs, owambes, shortlets, Bolt and black tax. Watch your sapa date move with every choice.</p>' +
+        '<p class="lede">Plan your Detty December with real Lagos prices: shows and party nights, club tables and mint, Tarkwa or Ilashe, boat cruises, street jams, shortlet nights, Chowdeck and black tax. Watch your sapa date move with every choice.</p>' +
         '<div class="hero-cta"><button class="btn btn-primary" data-action="start" type="button">' + (state.group.length ? 'Add my forecast' : 'Plan my December') + '</button>' +
-        '<p class="fine">About two minutes. You get a forecast, a save-me plan and a card for your status.</p></div>' +
+        '<p class="fine">About three minutes. You get a forecast, a Detty or Dirty verdict, a save-me plan and a card for your status.</p></div>' +
         '<div class="demo">' + demoStrip() + '<p class="demo-caption">What “yes to everything” looks like on a ₦1m wallet.</p></div>' +
       '</section>' +
       (items ? '<aside class="ticker" aria-label="Ticket prices this December"><div class="ticker-inner"><span class="ticker-label">Price watch</span>' +
@@ -310,7 +400,7 @@
   }
 
   // ---------- the show list ----------
-  var FILTERS = [['all', 'All'], ['headliner', 'Big headliners'], ['intl', 'International'], ['alte', 'Alté & live'], ['street', 'Street'], ['budget', 'Under ₦40k']];
+  var FILTERS = [['all', 'All'], ['party', 'Party nights'], ['headliner', 'Big headliners'], ['intl', 'International'], ['alte', 'Alté & live'], ['street', 'Street'], ['budget', 'Under ₦40k']];
   function matchesFilter(e, f) {
     if (f === 'all') return true;
     if (f === 'budget') return e.tiers[0][1] <= 40000;
@@ -366,43 +456,161 @@
     return { n: n, sum: sum };
   }
 
+  // ---------- what's on your December ----------
+  function menuUI(a) {
+    var items = MENU.filter(function (m) { return !(m[0] === 'shortlet' && travelling(a)); });
+    var n = items.filter(function (m) { return planned(a, m[0]); }).length;
+    return '<div class="opts menu" role="group" aria-label="Your December">' + items.map(function (m) {
+      return '<button type="button" class="opt" data-action="plan" data-k="' + m[0] + '" aria-pressed="' + planned(a, m[0]) + '"><span class="opt-label">' + esc(m[1]) + '</span><span class="opt-sub">' + esc(m[2]) + '</span></button>';
+    }).join('') + '</div><p class="q-note">' + (n ? n + ' picked. The unplanned nights, food, rides and family come after.' : 'Nothing ticked is fine too: an indoor December still costs money.') + '</p>';
+  }
+
+  // ---------- clubs ----------
+  function clubDefaults(a, c) {
+    var crew = D.crews[a.crew] || D.crews.solo;
+    return { n: 1, spot: 0, pay: crew.invited ? 'settings' : 'me', split: crew.squad || 4, mint: 0, bundles: 1 };
+  }
+  function clubNightCost(a, c, x) {
+    var P = D.prices, spot = c.spots[x.spot || 0];
+    var mintCost = (x.mint === 200 || x.mint === 500) ? (x.bundles || 0) * P.mint[x.mint] * (1 + P.mintPremium) : 0;
+    var crew = D.crews[a.crew] || D.crews.solo, cm = (crew.mult || {}).clubs || 1, sh = crew.shares || 1;
+    if (x.pay === 'settings') return mintCost;
+    if (spot[2] !== 'table') return spot[1] * cm + mintCost;
+    var total = spot[1] * (1 + P.tableExtras);
+    return (x.pay === 'baller' ? total : total / (x.split || 4) * Math.min(sh, x.split || 4)) + mintCost;
+  }
+  function clubsUI(a) {
+    return '<div class="shows">' + D.clubs.map(function (c) {
+      var x = a.clubs[c.id], on = !!x;
+      var meta = c.area + (c.est ? '. Prices are our estimate.' : '');
+      var html = '<div class="show' + (on ? ' is-on' : '') + '"><button type="button" class="show-head" data-action="club" data-id="' + c.id + '" aria-pressed="' + on + '">' +
+        '<span class="show-row"><span class="show-name">' + esc(c.name) + '</span><span class="show-price">from ' + money(Math.min.apply(null, c.spots.map(function (s) { return s[1]; }))) + '</span></span>' +
+        '<span class="show-meta">' + esc(meta) + '</span></button>';
+      if (on) {
+        var spot = c.spots[x.spot || 0], table = spot[2] === 'table', base = 'clubs.' + c.id;
+        html += '<div class="show-opts">' + stepper(base + '.n', x.n, 1, 12, 'Nights', x.n === 1 ? 'night' : 'nights') +
+          '<p class="mini">Where you’ll be</p><div class="chips" role="group" aria-label="Spot at ' + esc(c.name) + '">' + c.spots.map(function (s, i) {
+            return '<button type="button" class="chip" data-action="cspot" data-id="' + c.id + '" data-i="' + i + '" aria-pressed="' + ((x.spot || 0) === i) + '">' + esc(s[0]) + ' <b>' + money(s[1]) + (s[2] === 'table' ? ' min' : '') + '</b>' + (s[3] ? ' <i>est.</i>' : '') + '</button>';
+          }).join('') + '</div>' +
+          '<p class="mini">' + (table ? 'Who’s paying for the table?' : 'Who’s paying?') + '</p>' +
+          chipSet(base + '.pay', x.pay, table ? [['split', 'We’re splitting it'], ['baller', 'Main baller, it’s on me'], ['settings', 'I’m invited']] : [['me', 'I pay my way'], ['settings', 'Someone’s buying']], 'Who pays') +
+          (table && x.pay === 'split' ? stepper(base + '.split', x.split || 4, 2, 20, 'Splitting with', 'people') : '') +
+          '<p class="mini">Odogwu corner: collecting mint?</p>' +
+          chipSet(base + '.mint', x.mint || 0, [[0, 'No mint'], [200, '₦200 bundles'], [500, '₦500 bundles']], 'Mint') +
+          (x.mint ? stepper(base + '.bundles', x.bundles || 1, 1, 20, 'Bundles a night', '') + '<p class="q-note">A ₦' + (x.mint === 200 ? '200' : '500') + ' bundle is ₦' + (x.mint === 200 ? '200k' : '500k') + ' of notes. Vendors charge about 65% on top.</p>' : '') +
+          '<p class="club-cost">About <b>' + money(clubNightCost(a, c, x)) + '</b> a night for you' + (table && x.pay === 'split' ? ', ' + money(spot[1] * (1 + D.prices.tableExtras) / (x.split || 4)) + ' each for the table' : '') + '.</p></div>';
+      }
+      return html + '</div>';
+    }).join('') + '</div>';
+  }
+  function clubsTally(a) {
+    var n = 0, sum = 0;
+    Object.keys(a.clubs).forEach(function (id) { var c = M.CLUBS[id], x = a.clubs[id]; if (!c) return; n += x.n; sum += clubNightCost(a, c, x) * x.n; });
+    return n ? n + (n === 1 ? ' club night, about ' : ' club nights, about ') + money(sum) : 'No clubs picked. Saving money, or saving face?';
+  }
+
+  // ---------- beach ----------
+  function beachUI(a) {
+    var bp = a.beachPlan, B = D.prices.beach;
+    var group = bp.ilasheGroup || 10;
+    var houseDay = (function () { for (var i = 0; i < B.ilasheHouse.length; i++) if (group <= B.ilasheHouse[i][0]) return B.ilasheHouse[i][1]; return 0; })();
+    var boat = group <= 10 ? B.ilasheBoat[0][1] : B.ilasheBoat[1][1];
+    var ilTotal = houseDay + boat + B.ilashePerHead * group;
+    var html = '<div class="shows">';
+    html += '<div class="show' + (bp.tarkwa ? ' is-on' : '') + '"><div class="show-opts"><p class="show-name">Tarkwa Bay</p><p class="show-meta">Boat from the jetty, huts on the sand, as much settings as you want.</p>' +
+      stepper('beachPlan.tarkwa', bp.tarkwa || 0, 0, 6, 'Trips', '') +
+      (bp.tarkwa ? chipSet('beachPlan.tarkwaLevel', bp.tarkwaLevel || 0, B.tarkwa.map(function (t, i) { return [i, esc(t[0].split(':')[0]) + ' <b>' + money(t[1]) + '</b>']; }), 'Tarkwa settings') : '') + '</div></div>';
+    html += '<div class="show' + (bp.ilashe ? ' is-on' : '') + '"><div class="show-opts"><p class="show-name">Ilashe beach house</p><p class="show-meta">Boat only. A house for the day, a chef and the whole crew.</p>' +
+      stepper('beachPlan.ilashe', bp.ilashe || 0, 0, 4, 'Trips', '') +
+      (bp.ilashe ? '<p class="mini">Your role</p>' + chipSet('beachPlan.ilasheRole', bp.ilasheRole || 'split', [['baller', 'Main baller, it’s on me'], ['split', 'We’re contributing'], ['settings', 'I’m the settings']], 'Ilashe role') +
+        '<p class="mini">How many people?</p>' + chipSet('beachPlan.ilasheGroup', group, [[6, '6'], [10, '10'], [15, '15'], [20, '20']], 'Group size') +
+        '<p class="club-cost">House, boat and drinks for ' + group + ': about <b>' + money(ilTotal) + '</b>. ' +
+        (bp.ilasheRole === 'baller' ? 'All on you, plus a ' + money(B.ilasheCaution) + ' caution fee you get back the next day.' : bp.ilasheRole === 'settings' ? 'You pay nothing. Bring the energy.' : 'Your share: ' + money(ilTotal / group) + '.') + '</p>' : '') + '</div></div>';
+    html += '<div class="show' + (bp.bclub ? ' is-on' : '') + '"><div class="show-opts"><p class="show-name">Beach club</p><p class="show-meta">Day beds, DJs and a minimum spend. Prices are our estimate.</p>' +
+      stepper('beachPlan.bclub', bp.bclub || 0, 0, 6, 'Visits', '') +
+      (bp.bclub ? chipSet('beachPlan.bclubVenue', bp.bclubVenue || 'nautica', D.prices.beachClubs.map(function (b) { return [b[0], esc(b[1].split(',')[0])]; }), 'Beach club') +
+        chipSet('beachPlan.bclubMode', bp.bclubMode || 'entry', [['entry', 'Entry, food and drinks <b>' + money(B.clubEntry) + '</b>'], ['daybed', 'Day bed or cabana <b>' + money(B.clubDaybed) + ' min</b>']], 'How you’re doing it') +
+        (bp.bclubMode === 'daybed' ? stepper('beachPlan.bclubSplit', bp.bclubSplit || 4, 1, 12, 'Splitting with', 'people') : '') : '') + '</div></div>';
+    return html + '</div>';
+  }
+  function beachTally(a) {
+    var bp = a.beachPlan, n = (bp.tarkwa || 0) + (bp.ilashe || 0) + (bp.bclub || 0);
+    return n ? n + (n === 1 ? ' beach day' : ' beach days') + ' planned.' : 'No beach days yet. Add a trip.';
+  }
+
+  // ---------- shortlet nights ----------
+  var SL_PRESETS = [['weekend', 'The big weekend, 18–20 Dec', ['2026-12-18', '2026-12-19', '2026-12-20']],
+    ['xmas', 'Christmas, 24–26 Dec', ['2026-12-24', '2026-12-25', '2026-12-26']],
+    ['xover', 'Crossover, 30 Dec–1 Jan', ['2026-12-30', '2026-12-31', '2027-01-01']]];
+  function shortletUI(a) {
+    var from = NOW > D.season.start ? NOW : D.season.start;
+    var nights = M.dateRange(D.season.start, M.addDays(D.season.dettyEnd, -1));
+    var lead = new Date(Date.UTC(2026, 11, 1)).getUTCDay(); // Tue
+    var head = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(function (d) { return '<span class="cal-dow" aria-hidden="true">' + d + '</span>'; }).join('');
+    var cells = '';
+    for (var i = 0; i < lead; i++) cells += '<span></span>';
+    nights.forEach(function (d) {
+      var on = a.slNights.indexOf(d) !== -1, past = d < from;
+      var peak = d >= D.prices.shortlet.peakFrom && d <= D.prices.shortlet.peakTo;
+      cells += '<button type="button" class="cal-day' + (peak ? ' is-peak' : '') + '" data-action="slnight" data-d="' + d + '" aria-pressed="' + on + '"' + (past ? ' disabled' : '') + ' aria-label="Night of ' + esc(M.fmtDate(d)) + (peak ? ', peak' : '') + '">' + (+d.slice(8)) + (d.slice(5, 7) === '01' ? '<small>Jan</small>' : '') + '</button>';
+    });
+    var total = 0, caution = (D.prices.shortlet.caution[a.slBeds] || 0);
+    a.slNights.forEach(function (d) { total += M.shortletRate(a.slBeds, a.slArea, d); });
+    var mine = Math.min(((D.crews[a.crew] || {}).shares || 1), a.slShare) / a.slShare;
+    return '<div class="chips" role="group" aria-label="Quick picks">' + SL_PRESETS.map(function (p) {
+        return '<button type="button" class="chip" data-action="slpreset" data-p="' + p[0] + '">' + esc(p[1]) + '</button>';
+      }).join('') + (a.slNights.length ? '<button type="button" class="chip chip-quiet" data-action="slclear">Clear</button>' : '') + '</div>' +
+      '<div class="cal" role="group" aria-label="Shortlet nights">' + head + cells + '</div><p class="q-note"><span class="peak-dot"></span>Peak nights cost about 45% more than a normal night.</p>' +
+      '<fieldset class="q-group"><legend class="q-legend">Bedrooms</legend>' + chipSet('slBeds', a.slBeds, [[1, '1 bed'], [2, '2 beds'], [3, '3 beds'], [4, '4 beds']], 'Bedrooms') + '</fieldset>' +
+      '<fieldset class="q-group"><legend class="q-legend">Area</legend>' + chipSet('slArea', a.slArea, [['lekki', 'Lekki Phase 1'], ['vi', 'VI or Ikoyi'], ['ajah', 'Ajah side'], ['mainland', 'Mainland']], 'Area') + '</fieldset>' +
+      '<fieldset class="q-group"><legend class="q-legend">Splitting with how many people, you included?</legend>' + chipSet('slShare', a.slShare, [[1, 'Just me'], [2, '2'], [3, '3'], [4, '4'], [5, '5'], [6, '6']], 'Sharing') + '</fieldset>' +
+      (a.slNights.length ? '<p class="club-cost">' + a.slNights.length + (a.slNights.length === 1 ? ' night' : ' nights') + ', about <b>' + money(total) + '</b> for the apartment. Your share: ' + money(total * mine) +
+        ', plus ' + money(caution * mine) + ' caution you get back two days after you check out, and a Prince Ebeano run for essentials.</p>' : '');
+  }
+
   // ---------- a planner step ----------
   function renderStep(index) {
     var a = state.a;
     var steps = visibleSteps(a);
     var s = STEPS[index];
-    if (!s || (s.when && !s.when(a))) { renderHome(); return; }
+    if (!s || (s.when && !s.when(a))) { if (state.edit) editDone(); else renderHome(); return; }
     state.index = index;
-    var pos = steps.indexOf(s), body = '';
+    var pos = steps.indexOf(s), body = '', editing = !!state.edit;
 
     stepGroups(s, a).forEach(function (g, gi) {
       var legend = g.legend ? '<legend class="q-legend">' + esc(g.legend) + '</legend>' : (gi === 0 ? '<legend class="visually-hidden">' + esc(val(s.title, a)) + '</legend>' : '');
       body += '<fieldset class="q-group">' + legend + '<div class="opts' + (g.compact ? ' compact' : '') + '">' +
-        g.options.map(function (o) { return optionButton(g, o, a); }).join('') + '</div>' + (g.amount ? amountField(g.amount, a) : '') + '</fieldset>';
+        g.options.map(function (o) { return optionButton(g, o, a); }).join('') + '</div>' + (g.money ? moneyBox(g.money, a) : '') + '</fieldset>';
     });
-    if (s.amount === 'wallet') body += amountField('wallet', a);
+    if (s.custom === 'money') body += moneyBox('wallet', a) +
+      '<button type="button" class="opt none-opt" data-action="wallet-zero" aria-pressed="' + (a.wallet === 0) + '"><span class="opt-label">Nothing. I’m running on vibes.</span><span class="opt-sub">Start from ₦0 and let money still coming carry you.</span></button>';
+    if (s.custom === 'menu') body += menuUI(a);
     if (s.custom === 'shows') body += showsUI(a);
+    if (s.custom === 'clubs') body += clubsUI(a);
+    if (s.custom === 'beach') body += beachUI(a);
+    if (s.custom === 'shortlet') body += shortletUI(a);
     if (s.custom === 'name') {
       body += '<div class="q-group"><label class="visually-hidden" for="name">Your name</label>' +
         '<input class="textfield" id="name" maxlength="20" autocomplete="given-name" placeholder="e.g. Tolu" value="' + esc(a.name) + '">' +
         (S.enabled ? '<label class="check"><input type="checkbox" id="share" ' + (a.share ? 'checked' : '') + '><span>Add my answers to the anonymous Lagos-wide stats. Your name is never sent.</span></label>' : '') + '</div>';
     }
 
-    var complete = isComplete(s, a), foot = '';
-    if (s.custom === 'name') foot = '<div class="q-foot"><button class="btn btn-primary btn-block" data-action="finish" type="button">Show my forecast</button></div>';
-    else if (s.custom === 'shows') {
+    var complete = isComplete(s, a), foot = '', tally = '';
+    if (s.custom === 'shows') {
       var t = ticketsTotal(a);
-      foot = '<div class="q-foot"><p class="q-tally">' + (t.n ? t.n + (t.n === 1 ? ' show, ' : ' shows, ') + money(t.sum) + ' in tickets' : a.noShows ? 'No shows. Saving money, respect.' : 'Pick at least one show, or none.') + '</p>' +
-        '<button class="btn btn-primary btn-block" data-action="next" type="button"' + (complete ? '' : ' disabled') + '>Next</button></div>';
-    } else if (s.amount === 'wallet') foot = '<div class="q-foot"' + (a.walletPick == null && a.wallet != null ? '' : ' hidden') + '><button class="btn btn-primary btn-block" data-action="next" type="button">Next</button></div>';
-    else if (!s.auto) foot = '<div class="q-foot"><button class="btn btn-primary btn-block" data-action="next" type="button"' + (complete ? '' : ' disabled') + '>Next</button></div>';
+      tally = t.n ? t.n + (t.n === 1 ? ' show, ' : ' shows, ') + money(t.sum) + ' in tickets' : a.noShows ? 'No shows. Saving money, respect.' : 'Pick at least one show, or none.';
+    } else if (s.custom === 'clubs') tally = clubsTally(a);
+    else if (s.custom === 'beach') tally = beachTally(a);
+    var btn = '<button class="btn btn-primary btn-block" data-action="' + (editing ? 'edit-done' : 'next') + '" type="button"' + (complete ? '' : ' disabled') + '>' + (editing ? 'Update my forecast' : 'Next') + '</button>';
+    if (s.custom === 'name' && !editing) foot = '<div class="q-foot"><button class="btn btn-primary btn-block" data-action="finish" type="button">Show my forecast</button></div>';
+    else if (!s.auto || editing) foot = '<div class="q-foot">' + (tally ? '<p class="q-tally">' + esc(tally) + '</p>' : '') + btn + '</div>';
 
     var bar = steps.map(function (x, i) { return '<span class="' + (i < pos ? 'done' : i === pos ? 'now' : '') + '"></span>'; }).join('');
     render(
-      '<div class="top">' + masthead('<button class="mast-link" data-action="back" type="button">Back</button>') +
-      '<div class="q-progress" aria-hidden="true">' + bar + '</div>' + liveBar(a) + '</div>' +
+      '<div class="top">' + masthead(editing ? '<button class="mast-link" data-action="edit-cancel" type="button">Cancel</button>' : '<button class="mast-link" data-action="back" type="button">Back</button>') +
+      (editing ? '' : '<div class="q-progress" aria-hidden="true">' + bar + '</div>') + liveBar(a) + '</div>' +
       '<section class="q" data-step="' + s.id + '">' +
-        '<p class="q-count">' + (pos + 1) + ' of ' + steps.length + '</p>' +
+        '<p class="q-count">' + (editing ? 'Changing your plan' : (pos + 1) + ' of ' + steps.length) + '</p>' +
         '<h2 class="q-title" tabindex="-1" data-focus>' + esc(val(s.title, a)) + '</h2>' +
         (s.quip ? '<p class="q-quip">' + esc(val(s.quip, a)) + '</p>' : '') + body + foot +
       '</section>',
@@ -418,9 +626,14 @@
     for (var i = from + 1; i < STEPS.length; i++) if (!STEPS[i].when || STEPS[i].when(state.a)) return i;
     return -1;
   }
-  function advance() { var n = nextIndex(state.index); if (n === -1) finish(); else go(n); }
+  function advance() {
+    if (STEPS[state.index] && STEPS[state.index].id === 'menu') state.a.plans = state.a.plans || {};
+    var n = nextIndex(state.index); if (n === -1) finish(); else go(n);
+  }
   window.addEventListener('popstate', function (e) {
     var st = e.state;
+    if (state.edit && !(st && st.sapa === 'e')) { cancelEdit(true); return; }
+    if (st && st.sapa === 'e' && state.edit) { renderStep(st.i); window.scrollTo(0, 0); return; }
     if (st && st.sapa === 'q') { renderStep(st.i); window.scrollTo(0, 0); }
     else if (st && st.sapa === 'r' && state.result) renderResults();
     else renderHome();
@@ -454,6 +667,29 @@
       case 'alerts-all': state.alertsAll = true; renderTab(); return;
       case 'alerts-big': state.alertsAll = false; renderTab(); return;
       case 'group-name': var inp = document.getElementById('gname'); if (inp && inp.value.trim()) { a.name = inp.value.replace(/\s+/g, ' ').trim().slice(0, 20); rebuildCard(); renderResults(); } return;
+      case 'addamt': if (el.getAttribute('data-field') === 'wallet') a.wallet = (a.wallet || 0) + +el.getAttribute('data-v'); else a.inflowAmount = (a.inflowAmount || 0) + +el.getAttribute('data-v'); refreshStep(); return;
+      case 'clearamt': if (el.getAttribute('data-field') === 'wallet') a.wallet = null; else a.inflowAmount = null; refreshStep(); return;
+      case 'wallet-zero': a.wallet = 0; refreshStep(); return;
+      case 'plan': var pk = el.getAttribute('data-k'); a.plans = a.plans || {}; a.plans[pk] = !a.plans[pk]; refreshStep(); return;
+      case 'club': if (a.clubs[id]) delete a.clubs[id]; else a.clubs[id] = clubDefaults(a, M.CLUBS[id]); refreshStep(); return;
+      case 'cspot':
+        var cx = a.clubs[id];
+        if (cx) { cx.spot = +el.getAttribute('data-i'); var csp = M.CLUBS[id].spots[cx.spot]; if (csp[2] === 'table') { if (cx.pay === 'me') cx.pay = 'split'; } else if (cx.pay !== 'settings') cx.pay = 'me'; }
+        refreshStep(); return;
+      case 'num':
+        var np = el.getAttribute('data-path'), nv = (+getPath(a, np) || 0) + +el.getAttribute('data-d');
+        setPath(a, np, Math.min(+el.getAttribute('data-max'), Math.max(+el.getAttribute('data-min'), nv))); refreshStep(); return;
+      case 'set': setPath(a, el.getAttribute('data-path'), JSON.parse(el.getAttribute('data-v'))); refreshStep(); return;
+      case 'slnight': var sd = el.getAttribute('data-d'), si = a.slNights.indexOf(sd); if (si === -1) a.slNights.push(sd); else a.slNights.splice(si, 1); a.slNights.sort(); refreshStep(); return;
+      case 'slpreset':
+        SL_PRESETS.filter(function (x) { return x[0] === el.getAttribute('data-p'); }).forEach(function (x) { x[2].forEach(function (d) { if (d >= NOW && a.slNights.indexOf(d) === -1) a.slNights.push(d); }); });
+        a.slNights.sort(); refreshStep(); return;
+      case 'slclear': a.slNights = []; refreshStep(); return;
+      case 'horizon': a.horizon = el.getAttribute('data-h'); state.result = M.forecast(a, OPTS); state.plan = null; refreshResults(a.horizon === 'december' ? 'Now counting December only.' : 'Now counting till payday.'); return;
+      case 'edit': startEdit(el.getAttribute('data-step')); return;
+      case 'edit-done': editDone(); return;
+      case 'edit-cancel': cancelEdit(); return;
+      case 'split-wa': sendSplit(+el.getAttribute('data-i')); return;
       case 'filter': state.filter = el.getAttribute('data-f'); refreshStep(); return;
       case 'noshows': a.noShows = !a.noShows; if (a.noShows) a.picks = {}; refreshStep(); return;
       case 'show':
@@ -467,49 +703,64 @@
     }
   });
 
+  var FOOD_OK = { family: ['pot', 'pot_out', 'chowdeck'], home: ['stock', 'cook_order', 'chowdeck'], away: ['cook_order', 'chowdeck', 'restaurants', 'gram'] };
   function pick(el) {
     var a = state.a, key = el.getAttribute('data-key'), v = JSON.parse(el.getAttribute('data-v'));
     a[key] = v;
-    if (key === 'walletPick') a.wallet = v;
-    if (key === 'inflowPick') a.inflowAmount = v;
-    if (key === 'currency') { a.walletPick = null; a.wallet = null; }
-    if (key === 'traveller') { a.currency = v === 'ijgb' ? null : 'NGN'; a.wallet = null; a.walletPick = null; if (!travelling(a)) a.arrival = null; if (v === 'ijgb') { a.payday = null; a.inflowWhen = null; } }
-    if (key === 'inflowWhen' && v === 'none') { a.inflowAmount = null; a.inflowPick = null; }
-    if (key === 'clubNights' && v === 0) a.clubStyle = null;
-    if (key === 'owambes' && v === 0) a.owambeStyle = null;
-    if (key === 'crew') { // re-apply the crew's ticket defaults to any shows already picked
+    if (key === 'currency') { a.wallet = null; a.inflowAmount = null; }
+    if (key === 'traveller') {
+      a.currency = v === 'ijgb' ? null : 'NGN'; a.wallet = null; a.inflowAmount = null;
+      if (!travelling(a)) { a.arrival = null; if (a.stay === 'shortlet' || a.stay === 'hotel') a.stay = null; }
+      if (v === 'ijgb') { a.payday = null; a.inflowWhen = null; a.horizon = null; }
+    }
+    if (key === 'inflowWhen' && v === 'none') a.inflowAmount = null;
+    if (key === 'stay' && a.food && FOOD_OK[homeKind(a)].indexOf(a.food) === -1) a.food = null;
+    if (key === 'boatKind') { if (a.boatTrips == null) a.boatTrips = 1; if (v === 'private' && a.boatSplit == null) a.boatSplit = 10; }
+    if (key === 'crew') { // re-apply the crew's defaults to shows and clubs already picked
       var c = D.crews[v] || D.crews.solo;
       Object.keys(a.picks).forEach(function (id) { a.picks[id].qty = c.plusOne ? 2 : 1; a.picks[id].free = !!c.invited; });
+      Object.keys(a.clubs).forEach(function (id) {
+        var x = a.clubs[id], table = M.CLUBS[id].spots[x.spot || 0][2] === 'table';
+        if (c.invited) x.pay = 'settings'; else if (x.pay === 'settings') x.pay = table ? 'split' : 'me';
+      });
       if (v !== 'couple' && v !== 'sponsored') a.partnerGift = null;
-      if (v === 'settings' || v === 'sponsored') a.clubStyle = null; // their table is on someone else
     }
     var s = STEPS[state.index];
     refreshStep();
-    if (s.auto && isComplete(s, state.a)) { clearTimeout(autoTimer); autoTimer = setTimeout(advance, 320); }
+    if (s.auto && !state.edit && isComplete(s, state.a)) { clearTimeout(autoTimer); autoTimer = setTimeout(advance, 320); }
   }
 
+  var liveTimer;
   app.addEventListener('input', function (ev) {
-    var field = ev.target.getAttribute && ev.target.getAttribute('data-field');
+    var el = ev.target, field = el.getAttribute && el.getAttribute('data-field');
     if (!field) return;
-    var digits = ev.target.value.replace(/[^\d]/g, '');
+    var raw = el.value, caret = el.selectionStart == null ? raw.length : el.selectionStart;
+    var digitsBefore = raw.slice(0, caret).replace(/[^\d]/g, '').length;
+    var digits = raw.replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '');
     var n = digits ? Math.min(1e11, parseInt(digits, 10)) : null;
     var a = state.a;
-    if (field === 'wallet') {
-      a.walletPick = null; a.wallet = n;
-      app.querySelectorAll('[data-key="walletPick"]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-      var foot = app.querySelector('.q-foot'); if (foot) foot.hidden = n == null;
-    } else {
-      a.inflowPick = null; a.inflowAmount = n;
-      app.querySelectorAll('[data-key="inflowPick"]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-      var btn = app.querySelector('[data-action="next"]'); if (btn) btn.disabled = !isComplete(STEPS[state.index], a);
+    if (field === 'wallet') a.wallet = n; else a.inflowAmount = n;
+    var formatted = fmtInt(n);
+    if (el.value !== formatted) {
+      el.value = formatted;
+      var pos = 0, seen = 0;
+      while (pos < formatted.length && seen < digitsBefore) { if (/\d/.test(formatted[pos])) seen++; pos++; }
+      try { el.setSelectionRange(pos, pos); } catch (e) { /* some inputs don't allow it */ }
     }
-    var live = app.querySelector('.live'); if (live) { live.outerHTML = liveBar(a); }
-    if (a.wallet != null) setSky(M.skyFor(liveResult(a)));
+    var btn = app.querySelector('[data-action="next"], [data-action="edit-done"]');
+    if (btn) btn.disabled = !isComplete(STEPS[state.index], a);
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(function () { // wait until they stop typing before recalculating
+      var live = app.querySelector('.live'); if (live) live.outerHTML = liveBar(state.a);
+      if (state.a.wallet != null) setSky(M.skyFor(liveResult(state.a)));
+      var hint = app.querySelector('.money-hint[data-for="' + field + '"]'), amt = field === 'wallet' ? state.a.wallet : state.a.inflowAmount;
+      if (hint) hint.textContent = amt != null ? 'About ' + money(M.toNaira(amt, state.a.currency)) + ' at street rate.' : 'We convert at street rate.';
+    }, 450);
   });
   app.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Enter') return;
     var field = ev.target.getAttribute && ev.target.getAttribute('data-field');
-    if (field === 'wallet' && state.a.wallet != null) advance();
+    if (field === 'wallet' && state.a.wallet != null) { if (state.edit) editDone(); else advance(); }
     if (ev.target.id === 'name') { readNameStep(); finish(); }
     if (ev.target.id === 'gname') { var b = app.querySelector('[data-action="group-name"]'); if (b) b.click(); }
   });
@@ -518,6 +769,41 @@
     var sh = document.getElementById('share'); if (sh) state.a.share = sh.checked;
   }
   function openLink(url) { var w = window.open(url, '_blank', 'noopener'); if (!w) location.href = url; }
+
+  // ---------- changing one part of the plan from the results ----------
+  function startEdit(stepId) {
+    var i = stepIndex(stepId);
+    if (i === -1 || (STEPS[i].when && !STEPS[i].when(state.a))) return;
+    state.edit = { snapshot: M.clone(state.a), queue: [], wasPlans: M.clone(state.a.plans || {}) };
+    history.pushState({ sapa: 'e', i: i }, '');
+    renderStep(i); window.scrollTo(0, 0);
+  }
+  function editDone() {
+    var e = state.edit, a = state.a;
+    if (!e) return;
+    var cur = STEPS[state.index] || {};
+    if (cur.id === 'menu') {
+      a.plans = a.plans || {};
+      MENU.forEach(function (m) { if (a.plans[m[0]] && !e.wasPlans[m[0]] && e.queue.indexOf(m[0]) === -1) e.queue.push(m[0]); });
+      e.wasPlans = M.clone(a.plans);
+    }
+    // anything the change made incomplete gets asked before the forecast updates
+    visibleSteps(a).forEach(function (x) { if (x.id !== 'name' && x.id !== cur.id && !isComplete(x, a) && e.queue.indexOf(x.id) === -1) e.queue.push(x.id); });
+    while (e.queue.length) {
+      var ni = stepIndex(e.queue.shift());
+      if (ni !== -1 && ni !== state.index && (!STEPS[ni].when || STEPS[ni].when(a))) { history.replaceState({ sapa: 'e', i: ni }, ''); renderStep(ni); window.scrollTo(0, 0); return; }
+    }
+    state.edit = null;
+    state.result = M.forecast(a, OPTS); state.plan = null; state.original = null;
+    history.replaceState({ sapa: 'r' }, '');
+    refreshResults('Forecast updated.');
+  }
+  function cancelEdit(fromPop) {
+    var e = state.edit; if (!e) return;
+    state.a = e.snapshot; state.edit = null;
+    if (!fromPop) history.replaceState({ sapa: 'r' }, '');
+    renderResults(); window.scrollTo(0, 0);
+  }
 
   // ---------- results ----------
   function finish() {
@@ -544,7 +830,7 @@
     state.cardBlob = null; state.cardUrl = null;
     var token = state.cardToken = (state.cardToken || 0) + 1;
     state.cardReady = ART.fontsReady().then(function () {
-      var card = ART.renderCard(state.result, { name: state.a.name, crew: state.a.crew, url: CFG.displayUrl || SITE.replace(/^https?:\/\//, ''), handle: CFG.handle });
+      var card = ART.renderCard(state.result, { name: state.a.name, crew: state.a.crew, url: SITE === CFG.siteUrl && CFG.displayUrl ? CFG.displayUrl : DISPLAY, handle: CFG.handle });
       return new Promise(function (resolve) {
         card.toBlob(function (b) {
           if (token !== state.cardToken) { resolve(); return; } // a newer card is already on its way
@@ -563,7 +849,7 @@
   }
 
   function landfallSub(r) {
-    if (!r.sapaDate) return r.hasJanuary ? 'Still standing on ' + M.fmtDate(r.end) + ' with ' + money(r.left) + ' left.' : 'You fly out with ' + money(r.left) + ' left.';
+    if (!r.sapaDate) return r.horizon === 'flight' ? 'You fly out with ' + money(r.left) + ' left.' : 'Still standing on ' + M.fmtDate(r.end) + ' with ' + money(r.left) + ' left.';
     var before = M.daysBetween(r.sapaDate, '2026-12-25');
     return Math.round(r.prob * 100) + '% chance. ' + (before > 1 ? before + ' days before Christmas.' : before === 1 ? 'Christmas Eve. Ouch.' : before === 0 ? 'On Christmas Day itself.' : 'After Christmas, at least.');
   }
@@ -586,13 +872,20 @@
         '<section class="reveal"><p class="r-label">' + (r.sapaDate ? 'Sapa makes landfall' : 'No sapa landfall') + '</p>' +
           '<p class="display r-date">' + esc(r.sapaDate ? M.fmtDate(r.sapaDate) : money(r.left) + ' left') + '</p>' +
           '<p class="r-sub">' + esc(landfallSub(r)) + '</p>' +
-          (r.retro ? '<p class="r-sub">Detty December 2026 is over, so this is a look back at how the season would have gone.</p>' : '') + '</section>' +
+          (r.retro ? '<p class="r-sub">Detty December 2026 is over, so this is a look back at how the season would have gone.</p>' : '') +
+          (a.traveller !== 'ijgb' ? '<div class="chips horizon" role="group" aria-label="What to count">' +
+            '<button type="button" class="chip" data-action="horizon" data-h="payday" aria-pressed="' + (a.horizon !== 'december') + '">' + (a.payday && a.payday !== 'none' ? 'Till payday' : 'Till end of January') + '</button>' +
+            '<button type="button" class="chip" data-action="horizon" data-h="december" aria-pressed="' + (a.horizon === 'december') + '">December only</button></div>' : '') + '</section>' +
         '<dl class="r-numbers">' +
           '<div class="r-num"><dt>Damage</dt><dd>' + money(r.damage) + '</dd></div>' +
           '<div class="r-num"><dt>Money in</dt><dd>' + money(r.moneyIn) + '</dd></div>' +
           '<div class="r-num"><dt>' + third[0] + '</dt><dd>' + esc(third[1]) + '</dd></div>' +
         '</dl>' +
+        verdictHTML(r.verdict) +
         '<button class="btn btn-primary btn-block" data-action="share" type="button">Share my forecast</button>' +
+        '<div class="edit-row"><p class="r-label">Change your plans</p><div class="chips">' + visibleSteps(a).filter(function (st) { return STEP_NAMES[st.id]; }).map(function (st) {
+          return '<button type="button" class="chip" data-action="edit" data-step="' + st.id + '">' + esc(STEP_NAMES[st.id]) + '</button>';
+        }).join('') + '</div></div>' +
         '<nav class="tabs" role="tablist" aria-label="Forecast details">' + [['forecast', 'Forecast'], ['save', 'Save me'], ['alerts', 'Alerts'], ['group', 'Group chat']].map(function (t) {
           return '<button type="button" role="tab" class="tab" data-action="tab" data-tab="' + t[0] + '" aria-selected="' + (state.tab === t[0]) + '">' + t[1] + '</button>';
         }).join('') + '</nav>' +
@@ -613,6 +906,12 @@
     );
     renderTab();
     if (S.enabled) loadStats();
+  }
+
+  function verdictHTML(v) {
+    return '<section class="verdict" aria-label="Detty or Dirty?"><div class="dd-top"><p class="r-label">Detty or Dirty?</p><p class="dd-score">' + v.score + '% Detty</p></div>' +
+      '<div class="dd-bar" aria-hidden="true"><i style="width:' + v.score + '%"></i></div><div class="dd-ends" aria-hidden="true"><span>Dirty</span><span>Detty</span></div>' +
+      '<p class="dd-name">' + esc(v.name) + '</p><p class="r-sub tight">' + esc(v.line) + '</p></section>';
   }
 
   function renderTab() {
@@ -638,9 +937,41 @@
       '<div class="fig-wrap"><h3 class="r-h3">Your balance, day by day</h3><div class="fig" role="img" aria-label="Balance chart from ' + esc(M.fmtDate(r.start)) + ' to ' + esc(M.fmtDate(r.end)) + '"></div>' +
       '<p class="fig-key"><span class="k k-show"></span>Show <span class="k k-in"></span>Money in <span class="k k-sapa"></span>Landfall</p></div>' +
       '<h3 class="r-h3">Biggest threats</h3><ul class="threats">' + threats.map(function (t) {
-        return '<li><div class="threat-row"><span class="threat-name">' + esc(t.label) + '</span><span class="threat-amt">' + money(t.amount) + '</span></div><div class="bar"><i style="width:' + Math.max(4, Math.round(t.amount / maxAmt * 100)) + '%"></i></div></li>';
-      }).join('') + '</ul>' +
+        var st = stepForCat(t.cat, state.a);
+        return '<li><div class="threat-row"><span class="threat-name">' + esc(t.label) + '</span><span class="threat-amt">' + money(t.amount) + '</span></div><div class="bar"><i style="width:' + Math.max(4, Math.round(t.amount / maxAmt * 100)) + '%"></i></div>' +
+          (st && stepIndex(st) !== -1 && (!STEPS[stepIndex(st)].when || STEPS[stepIndex(st)].when(state.a)) ? '<button type="button" class="linkish threat-edit" data-action="edit" data-step="' + st + '">Change this</button>' : '') + '</li>';
+      }).join('') + '</ul>' + splitsHTML(r) +
       '<details class="more"><summary>Full breakdown</summary><ul class="items">' + breakdownHTML(r) + '</ul></details>';
+  }
+  // money other people owe you: one line per thing you're splitting, nights of the same table merged
+  function splitList(r) {
+    var out = [], byKey = {};
+    r.splits.forEach(function (sp) {
+      var k = sp.kind + '|' + sp.label + '|' + Math.round(sp.each) + '|' + sp.people;
+      if (byKey[k] && sp.kind !== 'shortlet') { byKey[k].dates = byKey[k].dates.concat(sp.dates); byKey[k].times++; return; }
+      byKey[k] = { kind: sp.kind, label: sp.label, each: sp.each, people: sp.people, total: sp.total, dates: sp.dates.slice(), times: 1 };
+      out.push(byKey[k]);
+    });
+    return out;
+  }
+  function splitWhen(sp) {
+    if (sp.kind === 'shortlet') return M.fmtDayMonth(sp.dates[0]) + ' to ' + M.fmtDayMonth(sp.dates[1]);
+    return sp.dates.map(function (d) { return M.fmtDate(d); }).join(', ');
+  }
+  function splitsHTML(r) {
+    var list = splitList(r);
+    if (!list.length) return '';
+    return '<h3 class="r-h3">Money to collect</h3><p class="plan-intro">You’re splitting these. Send each group their share before the day, not after.</p><ul class="splits">' + list.map(function (sp, i) {
+      return '<li class="split"><div class="split-top"><span class="split-name">' + esc(sp.label) + '</span><span class="split-amt">' + money(sp.each) + ' each' + (sp.times > 1 ? ' a night' : '') + '</span></div>' +
+        '<p class="split-meta">' + esc(splitWhen(sp)) + '. ' + sp.people + ' people, ' + money(sp.total) + ' in total' + (sp.times > 1 ? ' each night' : '') + '.</p>' +
+        '<button type="button" class="btn btn-quiet btn-small" data-action="split-wa" data-i="' + i + '">Send to the group</button></li>';
+    }).join('') + '</ul>';
+  }
+  function sendSplit(i) {
+    var sp = splitList(state.result)[i]; if (!sp) return;
+    var text = sp.label + ', ' + splitWhen(sp) + ': ' + M.fmtNairaFull(Math.ceil(sp.each / 100) * 100) + ' each' + (sp.times > 1 ? ' per night' : '') + ', ' + sp.people + ' of us. Abeg send your share before the day 🙏' +
+      ' Planned with Sapa Forecast: ' + SITE;
+    openLink('https://wa.me/?text=' + encodeURIComponent(text));
   }
   function breakdownHTML(r) {
     var byCat = {};
@@ -723,11 +1054,13 @@
   // --- save me tab ---
   function targetsFor(r) {
     var t = [['christmas', 'Christmas']];
+    if (r.horizon === 'december') { t.push(['nye', 'New Year’s Eve']); return t; }
     t.push(['jan3', state.a.traveller === 'ijgb' ? 'My flight out' : '3 January']);
     if (r.hasJanuary) t.push(['payday', r.payday ? 'Payday, ' + M.fmtDayMonth(r.payday) : '31 January']);
     return t;
   }
   function defaultTarget(r) {
+    if (r.horizon === 'december') return r.sapaDate && r.sapaDate <= '2026-12-25' ? 'christmas' : 'nye';
     if (!r.sapaDate) return r.hasJanuary ? 'payday' : 'jan3';
     if (r.sapaDate <= '2026-12-25') return 'christmas';
     if (r.sapaDate <= D.season.dettyEnd) return 'jan3';
@@ -781,13 +1114,15 @@
 
   // --- debit alerts tab ---
   // minutes after midnight, so a day's alerts come out in the order they'd hit your phone
-  var ALERT_MIN = { glam: 620, family: 765, beach: 785, gift: 810, daily: 855, owambe: 940, stay: 960, transport: 1090, shows: 1185, clubs: 1430, crossover: 1438 };
+  var ALERT_MIN = { glam: 620, family: 765, beach: 785, gift: 810, daily: 855, boat: 900, owambe: 940, stay: 960, deposit: 965, transport: 1090,
+    shows: 1185, jams: 1260, impromptu: 1320, clubs: 1430, mint: 1434, crossover: 1438, latenight: 170 };
+  function alertOrder(cat) { return cat === 'latenight' ? 1500 : (ALERT_MIN[cat] || 720); } // 3am runs belong at the end of the night
   function clock(m) { var h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return h + ':' + (mm < 10 ? '0' : '') + mm + ap; }
   var DAILY = { food: 1, vibes: 1 };
   function buildAlerts(r) {
     var list = [], bal = r.wallet, jan = 0, janDays = 0, landed = false;
     r.timeline.forEach(function (d) {
-      if (d.credit) { bal += d.credit; list.push({ d: d.date, t: clock(540), type: 'Credit', amt: d.credit, label: 'Money in', bal: bal }); }
+      (d.credits || []).forEach(function (c) { bal += c.amount; list.push({ d: d.date, t: clock(c.refund ? 600 : 540), type: 'Credit', amt: c.amount, label: c.label, bal: bal }); });
       var merged = {};
       d.items.forEach(function (it) {
         if (it.cat === 'januwary') { jan += it.amount; janDays++; return; }
@@ -797,7 +1132,7 @@
         m.amt += it.amount;
       });
       Object.keys(merged).map(function (k) { return merged[k]; })
-        .sort(function (p, q) { return (ALERT_MIN[p.cat] || 720) - (ALERT_MIN[q.cat] || 720); })
+        .sort(function (p, q) { return alertOrder(p.cat) - alertOrder(q.cat); })
         .forEach(function (m) {
           bal -= m.amt;
           list.push({ d: d.date, t: clock(ALERT_MIN[m.cat] || 720), type: 'Debit', amt: m.amt, label: m.label, bal: bal, daily: m.cat === 'daily' });
@@ -872,8 +1207,8 @@
   function shareText(forX) {
     var r = state.result;
     var t = r.sapaDate
-      ? 'my detty december forecast says sapa lands ' + M.fmtDate(r.sapaDate).toLowerCase() + (r.daysBroke > 1 ? ' and i’m broke for ' + r.daysBroke + ' days' : '') + '. apparently i’m a “' + r.persona.name + '” 😭 check yours:'
-      : 'my detty december forecast: no sapa landfall, ' + money(r.left) + ' left at the end. “' + r.persona.name + '” behaviour. check yours:';
+      ? 'my detty december forecast says sapa lands ' + M.fmtDate(r.sapaDate).toLowerCase() + (r.daysBroke > 1 ? ' and i’m broke for ' + r.daysBroke + ' days' : '') + '. apparently i’m a “' + r.persona.name + '” and my december is ' + r.verdict.score + '% detty 😭 check yours:'
+      : 'my detty december forecast: no sapa landfall, ' + money(r.left) + ' left at the end, ' + r.verdict.score + '% detty. “' + r.persona.name + '” behaviour. check yours:';
     if (forX && CFG.handle) t = t.replace('check yours:', 'check yours (via ' + CFG.handle + '):');
     return t;
   }
@@ -911,19 +1246,21 @@
     var P = D.prices, topics = {};
     D.sources.forEach(function (s) { (topics[s.topic] = topics[s.topic] || []).push(s); });
     return '<details class="method"><summary>How we worked this out</summary>' +
-      '<p>We lay your plans on the real December calendar: shows on their actual dates, clubs on the big Fridays and Saturdays, owambes on Saturdays, beach on Sundays and holidays, black tax on Christmas Eve. Each day’s spending comes off your wallet, money coming in goes on, and the first day the balance goes below zero is your landfall. After 3 January the forecast switches to plain January survival until payday.</p>' +
+      '<p>We lay your plans on the real December calendar: shows and party nights on their actual dates, clubs on the big Fridays and Saturdays, owambes on Saturdays, beach days and boat cruises on Sundays and holidays, street jams around Christmas, black tax on Christmas Eve. Each day’s spending comes off your wallet, money coming in goes on, and the first day the balance goes below zero is your landfall. If the money has to last till payday, January switches to plain survival: food and transport until salary lands.</p>' +
       '<ul>' +
-        '<li>Tickets use the published tier prices plus ' + Math.round(P.ticketFees * 100) + '% booking fees. A table tier is your share: where the table size isn’t published, we assume eight people.</li>' +
-        '<li>Who you’re rolling with changes the maths: paying for two doubles tickets and most outings, a sponsor or a settings invitation covers most of them, and a squad splits tables, shortlets and rides four ways.</li>' +
-        '<li>January survival is ₦' + P.januarySurvival.toLocaleString('en-US') + ' a day: the national median spend on food and transport.</li>' +
-        '<li>Foreign money uses late-November street rates: $1 = ₦' + D.fx.USD.toLocaleString('en-US') + ', £1 = ₦' + D.fx.GBP.toLocaleString('en-US') + ', €1 = ₦' + D.fx.EUR.toLocaleString('en-US') + ', C$1 = ₦' + D.fx.CAD.toLocaleString('en-US') + '.</li>' +
-        '<li>IJGBs pay a ' + Math.round(P.ijgbTax * 100) + '% “vendor heard your accent” premium on food, rides and nights out. Locals spending like IJGBs pay the same as an audacity tax.</li>' +
-        '<li>Every season day gets ' + Math.round(P.vibesTax * 100) + '% extra for things nobody plans. New outfits are our estimate of about ₦' + P.fitPrice.toLocaleString('en-US') + ' each.</li>' +
+        '<li>Tickets use the published tier prices plus ' + Math.round(P.ticketFees * 100) + '% booking fees. Club tables use the published minimum spend plus about ' + Math.round(P.tableExtras * 100) + '% service and tax, split by however many of you there are. Where a club or a party doesn’t publish prices, we say so and use our estimate.</li>' +
+        '<li>Mint: a ₦200 bundle is ₦200k of notes and a ₦500 bundle ₦500k, with about ' + Math.round(P.mintPremium * 100) + '% on top to the vendor.</li>' +
+        '<li>Shortlets use a normal Lekki Phase 1 night by bedrooms, about ' + Math.round((P.shortlet.december - 1) * 100) + '% more in December and ' + Math.round((P.shortlet.peak - 1) * 100) + '% more from 18 December to 2 January. VI and Ikoyi cost more, Ajah and the mainland less. Caution fees leave your account at check-in and come back ' + P.shortlet.refundAfter + ' days after you check out.</li>' +
+        '<li>Food follows where you sleep: at your parents’ the festive pot is free, living alone means a foodstuff shop or Chowdeck at about ₦' + P.food.chowdeckOrder.toLocaleString('en-US') + ' an order with fees.</li>' +
+        '<li>Unplanned link-ups and 3am food runs land on quiet days and after nights out. A run to Jay’s Diner or Norma is about ₦' + P.lateRun.toLocaleString('en-US') + '.</li>' +
+        '<li>Who you’re rolling with changes the maths: paying for two doubles most things and counts as two shares in any split, a sponsor or a settings invitation covers most outings, and a squad splits the rest.</li>' +
+        '<li>Detty or Dirty weighs how much you went out against how long you’re broke.</li>' +
+        '<li>Foreign money uses late-November street rates: $1 = ₦' + D.fx.USD.toLocaleString('en-US') + ', £1 = ₦' + D.fx.GBP.toLocaleString('en-US') + ', €1 = ₦' + D.fx.EUR.toLocaleString('en-US') + ', C$1 = ₦' + D.fx.CAD.toLocaleString('en-US') + '. IJGBs pay a ' + Math.round(P.ijgbTax * 100) + '% “vendor heard your accent” premium.</li>' +
         '<li>Save me tries every cut you could make, re-runs the whole forecast for each, and keeps the one that saves the most per unit of fun lost, until you reach your date.</li>' +
         '<li>Everything here is an estimate for fun. Real prices change daily, especially in December.</li>' +
       '</ul><p>Sources, checked 1 December 2026:</p><ul>' +
       Object.keys(topics).map(function (t) {
-        return '<li>' + esc(t) + ': ' + topics[t].map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a>'; }).join('; ') + '</li>';
+        return '<li>' + esc(t) + ': ' + topics[t].map(function (s) { return s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a>' : esc(s.title); }).join('; ') + '</li>';
       }).join('') + '</ul></details>';
   }
 
@@ -932,12 +1269,16 @@
     var a = state.a, r = state.result;
     if (!S.enabled || !a.share || r.retro) return;
     if (recall('sapa_submitted') === TODAY) return; // one forecast per phone per day keeps the numbers honest
+    var bp = planned(a, 'beach') ? a.beachPlan : {};
     S.submit({
       traveller: a.traveller, crew: a.crew, currency: a.currency, wallet_ngn: Math.round(r.wallet), money_in_ngn: Math.round(r.moneyIn), damage_ngn: Math.round(r.damage),
       sapa_date: r.sapaDate, days_broke: r.daysBroke, persona: r.personaId, top_threat: r.top,
-      shows: r.counts.shows, events: Object.keys(a.picks).slice(0, 40), club_nights: r.counts.clubs, owambes: r.counts.owambe, beach_days: r.counts.beach,
-      club_style: r.counts.clubs > 0 && a.crew !== 'settings' && a.crew !== 'sponsored' ? a.clubStyle : null,
-      owambe_style: r.counts.owambe > 0 ? a.owambeStyle : null,
+      horizon: r.horizon === 'flight' ? null : r.horizon, verdict: r.verdict.id, detty_score: r.verdict.score,
+      shows: r.counts.shows, events: planned(a, 'shows') ? Object.keys(a.picks).slice(0, 40) : [],
+      club_nights: r.counts.clubs, mint_bundles: r.counts.mintBundles,
+      owambes: r.counts.owambe, owambe_style: r.counts.owambe > 0 ? a.owambeStyle : null,
+      beach_days: r.counts.beach, ilashe_trips: bp.ilashe || 0, boat_trips: r.counts.boat, jams: r.counts.jams, shortlet_nights: r.counts.shortletNights,
+      impromptu: a.impromptu, late_food: a.lateFood, bored_runs: a.boredRuns,
       partner_gift: a.crew === 'couple' || a.crew === 'sponsored' ? a.partnerGift : null,
       stay: a.stay, transport: a.transport, food: a.food, fits: a.fits, glam: a.glam, family: a.family, crossover: a.crossover, friend: a.friend
     }).then(function (ok) { if (ok) store('sapa_submitted', TODAY); });

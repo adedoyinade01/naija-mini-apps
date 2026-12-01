@@ -10,35 +10,45 @@
 --   drop table if exists public.forecasts cascade;
 
 create table if not exists public.forecasts (
-  id            bigint generated always as identity primary key,
-  created_at    timestamptz not null default now(),
-  traveller     text not null check (traveller in ('local', 'ijgb', 'visitor', 'fake')),
-  crew          text not null check (crew in ('solo', 'couple', 'sponsored', 'independent', 'settings', 'squad')),
-  currency      text not null check (currency in ('NGN', 'USD', 'GBP', 'EUR', 'CAD')),
-  wallet_ngn    bigint not null check (wallet_ngn between 0 and 100000000000),
-  money_in_ngn  bigint not null check (money_in_ngn between 0 and 200000000000),
-  damage_ngn    bigint not null check (damage_ngn between 0 and 100000000000),
-  sapa_date     date check (sapa_date between date '2026-12-01' and date '2027-01-31'),
-  days_broke    smallint not null default 0 check (days_broke between 0 and 62),
-  persona       text not null check (persona ~ '^[a-z_]{1,40}$'),
-  top_threat    text check (top_threat ~ '^[a-z_]{1,20}$'),
-  shows         smallint not null default 0 check (shows between 0 and 40),
-  events        text[] not null default '{}'
-                check (cardinality(events) <= 40 and array_to_string(events, ',') ~ '^([a-z0-9_]{1,24}(,[a-z0-9_]{1,24})*)?$'),
-  club_nights   smallint not null default 0 check (club_nights between 0 and 40),
-  club_style    text check (club_style in ('dance', 'split', 'bottle')),
-  owambes       smallint not null default 0 check (owambes between 0 and 20),
-  owambe_style  text check (owambe_style in ('mine', 'asoebi', 'glam')),
-  beach_days    smallint not null default 0 check (beach_days between 0 and 20),
-  fits          text check (fits in ('repeat', 'big', 'every')),
-  glam          text check (glam in ('none', 'fresh', 'full')),
-  stay          text check (stay in ('home', 'family', 'shortlet', 'shortlet_split', 'hotel')),
-  transport     text check (transport in ('bolt', 'car', 'danfo', 'driver')),
-  food          text check (food in ('home', 'mix', 'restaurants', 'gram')),
-  family        text check (family in ('none', 'parents', 'siblings', 'village')),
-  partner_gift  text check (partner_gift in ('vibes', 'perfume', 'staycation', 'iphone')),
-  crossover     text check (crossover in ('service', 'party', 'beach', 'sleep')),
-  friend        text check (friend in ('pay', 'split', 'forgot', 'leave'))
+  id              bigint generated always as identity primary key,
+  created_at      timestamptz not null default now(),
+  traveller       text not null check (traveller in ('local', 'ijgb', 'visitor', 'fake')),
+  crew            text not null check (crew in ('solo', 'couple', 'sponsored', 'independent', 'settings', 'squad')),
+  currency        text not null check (currency in ('NGN', 'USD', 'GBP', 'EUR', 'CAD')),
+  wallet_ngn      bigint not null check (wallet_ngn between 0 and 100000000000),
+  money_in_ngn    bigint not null check (money_in_ngn between 0 and 200000000000),
+  damage_ngn      bigint not null check (damage_ngn between 0 and 100000000000),
+  sapa_date       date check (sapa_date between date '2026-12-01' and date '2027-01-31'),
+  days_broke      smallint not null default 0 check (days_broke between 0 and 62),
+  persona         text not null check (persona ~ '^[a-z_]{1,40}$'),
+  top_threat      text check (top_threat ~ '^[a-z_]{1,20}$'),
+  horizon         text check (horizon in ('payday', 'december')),
+  verdict         text check (verdict in ('detty', 'detty_dirty', 'dry', 'dirty')),
+  detty_score     smallint check (detty_score between 0 and 100),
+  shows           smallint not null default 0 check (shows between 0 and 45),
+  events          text[] not null default '{}'
+                  check (cardinality(events) <= 45 and array_to_string(events, ',') ~ '^([a-z0-9_]{1,24}(,[a-z0-9_]{1,24})*)?$'),
+  club_nights     smallint not null default 0 check (club_nights between 0 and 60),
+  mint_bundles    smallint not null default 0 check (mint_bundles between 0 and 1000),
+  owambes         smallint not null default 0 check (owambes between 0 and 20),
+  owambe_style    text check (owambe_style in ('mine', 'asoebi', 'glam')),
+  beach_days      smallint not null default 0 check (beach_days between 0 and 20),
+  ilashe_trips    smallint not null default 0 check (ilashe_trips between 0 and 6),
+  boat_trips      smallint not null default 0 check (boat_trips between 0 and 4),
+  jams            smallint not null default 0 check (jams between 0 and 10),
+  shortlet_nights smallint not null default 0 check (shortlet_nights between 0 and 40),
+  impromptu       real check (impromptu in (0, 1, 2.5, 5)),
+  late_food       text check (late_food in ('always', 'sometimes', 'never')),
+  bored_runs      smallint check (bored_runs in (0, 1, 2, 4)),
+  fits            text check (fits in ('repeat', 'big', 'every')),
+  glam            text check (glam in ('none', 'fresh', 'full')),
+  stay            text check (stay in ('home', 'family', 'shortlet', 'hotel')),
+  transport       text check (transport in ('bolt', 'car', 'danfo', 'driver')),
+  food            text check (food in ('pot', 'pot_out', 'stock', 'cook_order', 'chowdeck', 'restaurants', 'gram')),
+  family          text check (family in ('none', 'parents', 'siblings', 'village')),
+  partner_gift    text check (partner_gift in ('vibes', 'perfume', 'staycation', 'iphone')),
+  crossover       text check (crossover in ('service', 'party', 'beach', 'sleep')),
+  friend          text check (friend in ('pay', 'split', 'forgot', 'leave'))
 );
 
 alter table public.forecasts enable row level security;
@@ -105,5 +115,15 @@ grant execute on function public.sapa_stats(bigint, text) to anon, authenticated
 --   select friend, count(*) from forecasts group by 1 order by 2 desc;
 -- Aso-ebi or nah:
 --   select owambe_style, count(*) from forecasts where owambe_style is not null group by 1 order by 2 desc;
+-- Detty or Dirty, Lagos-wide:
+--   select verdict, count(*), round(avg(detty_score)) from forecasts group by 1 order by 2 desc;
+-- How much mint is being collected:
+--   select count(*) filter (where mint_bundles > 0) as odogwus, sum(mint_bundles) as bundles from forecasts;
+-- Ilashe vs Tarkwa people, and the boat cruise crowd:
+--   select count(*) filter (where ilashe_trips > 0) as ilashe, count(*) filter (where boat_trips > 0) as boats from forecasts;
+-- Chowdeck warriors by crew:
+--   select crew, round(100.0 * count(*) filter (where food = 'chowdeck') / count(*)) as pct_chowdeck from forecasts group by 1;
+-- December only vs till payday:
+--   select horizon, count(*), round(percentile_cont(0.5) within group (order by damage_ngn)) from forecasts group by 1;
 -- Personas:
 --   select persona, count(*) from forecasts group by 1 order by 2 desc;
