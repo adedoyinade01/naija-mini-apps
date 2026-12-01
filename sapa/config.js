@@ -4,8 +4,8 @@
 // admin dashboard at /sapa/admin/. Leave them blank and the app works the same, just offline.
 // Never put the secret or service_role key here: this file is public.
 window.SAPA_CONFIG = {
-  supabaseUrl: '',
-  supabaseKey: '',
+  supabaseUrl: 'https://sicjvynyxyaeftburqar.supabase.co',
+  supabaseKey: 'sb_publishable_MTNw8nDZsEz2NfRnJNnTnA_b6LyHYJK',
 
   siteUrl: 'https://adedoyinade01.github.io/naija-mini-apps/sapa/',
   displayUrl: 'adedoyinade01.github.io/naija-mini-apps/sapa',
