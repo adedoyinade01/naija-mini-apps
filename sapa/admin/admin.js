@@ -14,8 +14,8 @@
   var state = { session: null, rows: { feed: [], fame: [], shame: [] }, seen: null, updated: 0, timer: null, tick: null, busy: false };
 
   var TITLE = { odogwu: 'Odogwu', big_baller: 'Big Baller', baller: 'Baller', settings: 'Settings', no_clubs: 'No clubs' };
-  var VIA = { wa: 'WhatsApp', x: 'X', status: 'Status', group: 'Group chat link', link: 'Copied link', direct: 'Typed it or a bookmark', other: 'Other sites' };
-  var SITE_NAME = { github: 'GitHub Pages', pages: 'Cloudflare mirror', netlify: 'Netlify', vercel: 'Vercel', custom: 'Your own domain', local: 'Local testing', other: 'Other' };
+  var VIA = { snap: 'Snapchat', wa: 'WhatsApp', x: 'X', status: 'Status', group: 'Group chat link', link: 'Copied link', direct: 'Typed it or a bookmark', other: 'Other sites' };
+  var SITE_NAME = { github: 'Old GitHub link', pages: 'sapa.detty.workers.dev', netlify: 'Netlify', vercel: 'Vercel', custom: 'Your own domain', local: 'Local testing', other: 'Other' };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function money(n) { return M.fmtNaira(+n || 0); }
@@ -186,7 +186,7 @@
       ['Live now', num(o.live_now), 'on the app in the last 5 minutes', 'is-live'],
       ['Visitors', num(o.visitors), num(o.visitors_today) + ' opened it today'],
       ['Finished', conv + '%', num(f.finished) + ' of ' + num(f.opened) + ' who opened it'],
-      ['Shared', num(f.shared), 'shared their card or link'],
+      ['Shared', num(f.shared), 'shared their card or link, ' + num(f.checkedin) + ' came back to check in'],
       ['Typical damage', money(o.median_damage), 'typical wallet ' + money(o.median_wallet)],
       ['Broke before Christmas', (o.pct_before_xmas || 0) + '%', num(o.mint_bundles) + ' mint bundles planned']
     ];

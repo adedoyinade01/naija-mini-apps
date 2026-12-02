@@ -23,7 +23,7 @@ create table if not exists public.forecasts (
   created_at      timestamptz not null default now(),
   device_id       uuid not null,
   site            text check (site in ('github', 'pages', 'netlify', 'vercel', 'custom', 'local', 'other')),
-  via             text check (via in ('wa', 'x', 'status', 'group', 'link', 'direct', 'other')),
+  via             text check (via in ('wa', 'x', 'status', 'group', 'link', 'direct', 'other', 'snap')),
   handle          text check (handle ~ '^[A-Za-z0-9_]{1,15}$'),
   hidden          boolean not null default false,
   traveller       text not null check (traveller in ('local', 'ijgb', 'visitor', 'fake')),
@@ -78,9 +78,9 @@ create table if not exists public.visits (
   id          bigint generated always as identity primary key,
   created_at  timestamptz not null default now(),
   device_id   uuid not null,
-  kind        text not null check (kind in ('open', 'start', 'finish', 'share', 'ping')),
+  kind        text not null check (kind in ('open', 'start', 'finish', 'share', 'ping', 'checkin')),
   site        text check (site in ('github', 'pages', 'netlify', 'vercel', 'custom', 'local', 'other')),
-  via         text check (via in ('wa', 'x', 'status', 'group', 'link', 'direct', 'other'))
+  via         text check (via in ('wa', 'x', 'status', 'group', 'link', 'direct', 'other', 'snap'))
 );
 create index if not exists visits_created_idx on public.visits (created_at desc);
 create index if not exists visits_device_idx on public.visits (device_id, created_at);
@@ -257,7 +257,8 @@ begin
                  'opened',   count(distinct device_id) filter (where kind = 'open'),
                  'started',  count(distinct device_id) filter (where kind = 'start'),
                  'finished', count(distinct device_id) filter (where kind = 'finish'),
-                 'shared',   count(distinct device_id) filter (where kind = 'share'))
+                 'shared',   count(distinct device_id) filter (where kind = 'share'),
+                 'checkedin', count(distinct device_id) filter (where kind = 'checkin'))
                from public.visits),
     'by_day', (select coalesce(json_agg(d order by d.day), '[]'::json) from (
                  select (created_at at time zone 'Africa/Lagos')::date as day, count(*) as plans, count(distinct device_id) as people

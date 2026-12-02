@@ -4,9 +4,9 @@
  * What gets sent, only if the person leaves "count my plan" ticked:
  *   - their finished plan (wallet, damage, landfall date, picks, answers), with no name, phone number or location
  *   - a random ID made on this phone, so we can count unique people, never who they are
- *   - which address they opened (github.io or a mirror) and whether they came from WhatsApp, X or a link
- *   - their X handle, only if they typed one to be hailed on the ticker
- * Visits (open, start, finish, share, and a ping every two minutes while the app is open) carry only the random ID.
+ *   - which address they opened and whether they came from Snapchat, WhatsApp, X or a link
+ *   - their X handle, only if they came from X and typed one to be hailed on the ticker
+ * Visits (open, start, finish, share, check-in, and a ping every two minutes while the app is open) carry only the random ID.
  */
 (function (root) {
   'use strict';
@@ -36,11 +36,14 @@
     : /vercel\.app$/.test(host) ? 'vercel' : /^(localhost|127\.0\.0\.1|\[::1\])$/.test(host) ? 'local'
     : (cfg.mirrors || []).some(function (m) { return String(m).indexOf(host) !== -1; }) ? 'custom' : 'other';
   var via = (function () {
-    var m = /[?&]via=(wa|x|status|group|link)\b/.exec((root.location && root.location.search) || '');
+    // Snapchat opens links in its own browser and says so: that beats anything in the link
+    if (/Snapchat/i.test((root.navigator && root.navigator.userAgent) || '')) return 'snap';
+    var m = /[?&]via=(wa|x|status|group|link|snap)\b/.exec((root.location && root.location.search) || '');
     if (m) return m[1];
     if (/[#&]g=/.test((root.location && root.location.hash) || '')) return 'group';
     var r = (root.document && root.document.referrer) || '';
     if (/\/\/(t\.co|x\.com|twitter\.com|mobile\.twitter\.com)\//.test(r)) return 'x';
+    if (/snapchat\.com/.test(r)) return 'snap';
     if (/whatsapp|wa\.me/.test(r)) return 'wa';
     return r && r.indexOf(host) === -1 ? 'other' : 'direct';
   })();
@@ -55,11 +58,18 @@
   function post(path, body, prefer) {
     return fetch(base + path, { method: 'POST', headers: headers(prefer), body: JSON.stringify(body), keepalive: true });
   }
+  // A database that hasn't had the Snapchat update yet refuses 'snap': send the row again as 'other' rather than lose it.
+  function postSafe(path, body, prefer) {
+    return post(path, body, prefer).then(function (r) {
+      if (r.status === 400 && body.via === 'snap') { var b2 = {}; for (var k in body) b2[k] = body[k]; b2.via = 'other'; return post(path, b2, prefer); }
+      return r;
+    });
+  }
 
   function event(kind) {
     if (!enabled) return;
     if (kind !== 'ping' && kind !== 'share' && !once('sapa_ev_' + kind)) return;
-    post('/rest/v1/visits', { device_id: device, kind: kind, site: site, via: via }, 'return=minimal').catch(function () {});
+    postSafe('/rest/v1/visits', { device_id: device, kind: kind, site: site, via: via }, 'return=minimal').catch(function () {});
   }
   // "Live now": a ping every two minutes while the app is on screen, at most 15 a visit.
   var pings = 0;
@@ -74,7 +84,7 @@
   function submit(row) {
     if (!enabled) return Promise.resolve(false);
     row.device_id = device; row.site = site; row.via = via;
-    return post('/rest/v1/forecasts', row, 'return=minimal').then(function (r) { return r.ok; }).catch(function () { return false; });
+    return postSafe('/rest/v1/forecasts', row, 'return=minimal').then(function (r) { return r.ok; }).catch(function () { return false; });
   }
   function rpc(name, body) {
     if (!enabled) return Promise.resolve(null);

@@ -312,3 +312,140 @@ test("picked days: club nights and beach days land on the dates people tap", () 
   const again = M.applyPlan({ ...a, wallet: 400000 }, plan.steps, null, TODAY);
   assert.strictEqual(again.result.damage, plan.after.damage, "a plan with picked days replays exactly");
 });
+
+// ---------- v5: the 30-second forecast, the road map, check-ins ----------
+const quick = (over = {}) => ({ traveller: "local", crew: "solo", currency: "NGN", wallet: 650000, inflowWhen: "none", payday: "2027-01-25", horizon: "payday", ...over });
+const dowOf = (d) => new Date(d + "T12:00:00Z").getUTCDay();
+
+test("a vibe plans a whole December on real dates, from today, with no double bookings", () => {
+  for (const today of ["2026-12-02", "2026-12-15", "2026-12-28"]) {
+    for (const crew of ["solo", "couple", "settings", "squad", "sponsored", "independent"]) {
+      for (const vibe of M.VIBES) {
+        for (const wallet of [0, 150000, 600000, 2000000, 6000000, 25000000]) {
+          const a = M.vibePlan(quick({ crew, wallet }), vibe, { today });
+          assert.strictEqual(a.vibe, vibe);
+          const r = M.forecast(a, { today });
+          assert.ok(Number.isFinite(r.damage) && r.damage > 0, "every December costs something");
+          const showDays = Object.keys(a.picks).map((id) => M.EVENTS[id].dates.find((d) => d >= today));
+          showDays.forEach((d) => assert.ok(d >= today && d <= "2027-01-03"));
+          assert.strictEqual(new Set(showDays).size, showDays.length, "two shows on one day");
+          const nights = Object.values(a.clubs).flatMap((x) => x.dates);
+          nights.forEach((d) => { assert.ok(d >= today); assert.ok(!showDays.includes(d), "club night on a show night"); });
+          assert.strictEqual(new Set(nights).size, nights.length);
+          if (crew === "settings" || crew === "sponsored") Object.values(a.clubs).forEach((x) => { assert.strictEqual(x.pay, "settings"); assert.strictEqual(x.mint, 0); });
+          if (crew === "couple") Object.values(a.picks).forEach((p) => assert.strictEqual(p.qty, 2));
+          Object.values(a.picks).forEach((p) => assert.ok(!/table|section/i.test(M.EVENTS[Object.keys(a.picks).find((id) => a.picks[id] === p)].tiers[p.tier][0])));
+        }
+      }
+    }
+  }
+});
+
+test("harder vibes cost more on the same wallet, and a bigger wallet buys a bigger version", () => {
+  const O = { today: "2026-12-02" };
+  for (const wallet of [150000, 600000, 2000000, 6000000]) {
+    const dmg = M.VIBES.map((v) => M.forecast(M.vibePlan(quick({ wallet }), v, O), O).damage);
+    for (let i = 1; i < dmg.length; i++) assert.ok(dmg[i] > dmg[i - 1], `${M.VIBES[i]} should cost more than ${M.VIBES[i - 1]} on ${wallet}`);
+  }
+  const small = M.forecast(M.vibePlan(quick({ wallet: 300000 }), "odogwu", O), O), big = M.forecast(M.vibePlan(quick({ wallet: 20000000 }), "odogwu", O), O);
+  assert.ok(big.damage > small.damage * 3);
+  assert.strictEqual(big.clubTitle, "odogwu");
+  assert.strictEqual(M.vibePlan(quick({ wallet: 100000 }), "calm", O).transport, "danfo");
+});
+
+test("the road map lists every plan once, with what it costs and what's left after the day", () => {
+  const O = { today: "2026-12-02" };
+  const a = M.vibePlan(quick({ wallet: 1500000, inflowWhen: "2026-12-24", inflowAmount: 400000 }), "detty", O);
+  const r = M.forecast(a, O), rm = M.roadmap(r);
+  const entries = rm.weeks.flatMap((w) => w.days.flatMap((d) => d.entries.map((e) => ({ ...e, date: d.date }))));
+  assert.strictEqual(entries.length, r.agenda.length);
+  assert.strictEqual(rm.plans, r.agenda.length);
+  rm.weeks.forEach((w) => {
+    assert.strictEqual(dowOf(w.start), 1, "weeks start on Monday");
+    const last = r.timeline.find((d) => d.date === w.to);
+    assert.strictEqual(w.left, last.left, "the checkpoint is the balance at the end of the week");
+    w.days.forEach((d) => {
+      const day = r.timeline.find((t) => t.date === d.date);
+      assert.strictEqual(d.left, day.left);
+      assert.ok(d.entries.reduce((s, e) => s + e.amount, 0) <= d.spend);
+      assert.strictEqual(d.zone, !!r.sapaDate && d.date >= r.sapaDate);
+    });
+  });
+  assert.ok(rm.weeks.some((w) => w.days.some((d) => d.credits.some((c) => c.amount === 400000))), "money coming in shows on its day");
+  assert.ok(rm.january && rm.january.days > 0);
+  // a settings night costs nothing but still shows
+  const s = M.vibePlan(quick({ crew: "settings", wallet: 1500000 }), "detty", O), rs = M.forecast(s, O);
+  const free = M.roadmap(rs).weeks.flatMap((w) => w.days.flatMap((d) => d.entries)).filter((e) => e.ref.k === "club");
+  assert.ok(free.length > 0 && free.every((e) => e.amount === 0));
+});
+
+test("dropping a plan from the road map never brings sapa earlier or costs more, and it's gone", () => {
+  for (const today of ["2026-12-02", "2026-12-20"]) {
+    for (const vibe of M.VIBES) {
+      for (const wallet of [150000, 600000, 2000000, 20000000]) {
+        for (const horizon of ["payday", "december"]) {
+          const O = { today }, a = M.vibePlan(quick({ wallet, crew: "couple", horizon }), vibe, O), r = M.forecast(a, O);
+          r.agenda.forEach((e) => {
+            const r2 = M.forecast(M.roadmapRemove(a, e.ref, r), O);
+            assert.ok(r2.damage <= r.damage, "dropping " + M.refKey(e.ref) + " cost more");
+            if (r.sapaDate && r2.sapaDate) assert.ok(r2.sapaDate >= r.sapaDate, "dropping " + M.refKey(e.ref) + " brought sapa earlier");
+            if (!["crossover", "family", "gift"].includes(e.ref.k)) assert.ok(!r2.agenda.some((x) => x.date === e.date && M.refKey(x.ref) === M.refKey(e.ref)), M.refKey(e.ref) + " is still there");
+          });
+        }
+      }
+    }
+  }
+});
+
+test("swapping finds a different show, another club on the same night, or the other beach", () => {
+  const O = { today: "2026-12-02" }, a = M.vibePlan(quick({ wallet: 1500000 }), "detty", O), r = M.forecast(a, O);
+  const show = r.agenda.find((e) => e.ref.k === "show"), club = r.agenda.find((e) => e.ref.k === "club"), beach = r.agenda.find((e) => e.ref.k === "beach");
+  const s1 = M.roadmapSwap(a, show.ref, O, [], r);
+  assert.ok(s1.to !== show.ref.id && s1.answers.picks[s1.to] && !s1.answers.picks[show.ref.id]);
+  assert.strictEqual(Object.keys(s1.answers.picks).length, Object.keys(a.picks).length);
+  const again = M.roadmapSwap(s1.answers, { k: "show", id: s1.to }, O, [show.ref.id]);
+  assert.ok(again.to !== show.ref.id, "a swap doesn't bounce straight back");
+  const s2 = M.roadmapSwap(a, club.ref, O, [], r);
+  assert.ok(s2.to !== club.ref.id && s2.answers.clubs[s2.to].dates.includes(club.ref.d));
+  assert.ok(!(s2.answers.clubs[club.ref.id] || { dates: [] }).dates.includes(club.ref.d));
+  const s3 = M.roadmapSwap(a, beach.ref, O, [], r);
+  assert.ok(s3.answers.beachPlan[s3.to + "Dates"].includes(beach.ref.d));
+  assert.strictEqual(M.roadmapSwap(a, { k: "owambe", n: 0 }, O), null, "owambes can be dropped, not swapped");
+});
+
+test("a check-in re-runs from today: one-off costs already paid, black tax from the plan, past owambes stay past", () => {
+  const plan = M.vibePlan(quick({ wallet: 2000000 }), "steady", { today: "2026-12-02" });
+  plan.food = "stock"; plan.owambes = 3;
+  const r0 = M.forecast(plan, { today: "2026-12-02" });
+  const pinned = M.pinDates(plan, r0);
+  assert.strictEqual(pinned.owambeDates.length, 3);
+  const a = { ...pinned, wallet: 900000, checkin: { since: "2026-12-02", base: 2000000 } };
+  const r = M.forecast(a, { today: "2026-12-14" });
+  assert.strictEqual(r.since, "2026-12-02");
+  assert.ok(!r.timeline.some((d) => d.items.some((i) => i.label === "Foodstuff shopping")), "the big shop was already done");
+  assert.strictEqual(daysWith(r, "owambe").length, pinned.owambeDates.filter((d) => d >= "2026-12-14").length, "past owambes aren't moved into the future");
+  const fresh = M.forecast({ ...a, checkin: undefined }, { today: "2026-12-14" });
+  assert.ok(cat(r, "family") > cat(fresh, "family"), "black tax follows the wallet they planned with");
+  assert.ok(fresh.timeline.some((d) => d.items.some((i) => i.label === "Foodstuff shopping")));
+});
+
+test("pins keep plans that fall outside the window, so a re-run adds nothing", () => {
+  const O = { today: "2026-12-20" };
+  const a = M.vibePlan(quick({ wallet: 600000, horizon: "december", payday: "none" }), "detty", O), r = M.forecast(a, O);
+  const p = M.pinDates(a, r), r2 = M.forecast(p, O);
+  assert.strictEqual(p.jamDates.length, a.jams);
+  assert.strictEqual(r2.damage, r.damage);
+  assert.deepStrictEqual(r2.agenda.map((e) => e.date + M.refKey(e.ref)), r.agenda.map((e) => e.date + M.refKey(e.ref)));
+});
+
+test("reactions and check-in lines talk in pidgin, and match what happened", () => {
+  assert.match(M.reaction({ sapa: "2026-12-20", damage: 1e6 }, { sapa: "2026-12-17", damage: 1.2e6 }), /3 days closer|3 days of peace/);
+  assert.match(M.reaction({ sapa: "2026-12-20", damage: 1e6 }, { sapa: "2026-12-21", damage: 9e5 }), /1 more day|back 1 day/);
+  assert.match(M.reaction({ sapa: null, damage: 1e6 }, { sapa: "2026-12-21", damage: 2e6 }), /Sapa don (land|enter)/);
+  assert.match(M.reaction({ sapa: "2026-12-21", damage: 2e6 }, { sapa: null, damage: 1e6 }), /no fit find you|Clear skies/);
+  assert.match(M.reaction({ sapa: null, damage: 1e6 }, { sapa: null, damage: 9e5 }), /^−₦100k/);
+  assert.strictEqual(M.reaction({ sapa: null, damage: 1e6 }, { sapa: null, damage: 1e6 }), "");
+  assert.strictEqual(M.checkinLine(300000, 200000, 1).kind, "shade");
+  assert.strictEqual(M.checkinLine(300000, 400000, 1).kind, "hail");
+  assert.match(M.checkinLine(300000, 305000, 1).line, /on track|on plan/i);
+});

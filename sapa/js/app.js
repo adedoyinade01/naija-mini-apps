@@ -10,21 +10,19 @@
   var params = new URLSearchParams(location.search);
   var TODAY = /^\d{4}-\d{2}-\d{2}$/.test(params.get('today') || '') ? params.get('today') : M.todayLagos();
   var NOW = TODAY > D.season.dettyEnd ? D.season.start : TODAY; // after the season it becomes a look back
-  // Share links follow whichever public address the person opened, so a mirror keeps working on networks that block the other.
-  var SITE = (function () {
-    var here = location.origin + location.pathname.replace(/index\.html$/, '');
-    var mirrors = CFG.mirrors || [];
-    if (/^https?:$/.test(location.protocol) && (/(\.github\.io|\.netlify\.app|\.pages\.dev|\.workers\.dev|\.vercel\.app)$/.test(location.hostname) || mirrors.indexOf(location.hostname) !== -1)) return here;
-    return CFG.siteUrl || here;
-  })();
+  // Share links always use the short link (sapa.detty.workers.dev), wherever the app was opened.
+  var SITE = CFG.siteUrl || (location.origin + location.pathname.replace(/index\.html$/, ''));
   var DISPLAY = SITE.replace(/^https?:\/\//, '').replace(/\/$/, '');
   var OPTS = { today: NOW };
 
   var state = {
     a: fresh(), index: 0, result: null, card: null, cardBlob: null, cardUrl: null,
     live: null, group: readGroup(), tab: 'forecast', filter: 'all',
-    plan: null, planTarget: null, planOn: [], original: null, alertsAll: false, edit: null
+    plan: null, planTarget: null, planOn: [], original: null, alertsAll: false, edit: null,
+    mode: null, checkin: null, ciAmount: null, swapAvoid: [], liveMsg: null
   };
+  // in-app browsers (Snapchat, Instagram, TikTok, Facebook) can't download files, so cards open full screen to save
+  var IN_APP = /Snapchat|Instagram|FBAN|FBAV|FB_IAB|musical_ly|Bytedance|TikTok/i.test(navigator.userAgent || '');
 
   function fresh() {
     return { traveller: null, currency: 'NGN', arrival: null, crew: null, wallet: null,
@@ -35,7 +33,7 @@
       slNights: [], slBeds: 1, slArea: 'lekki', slShare: 1,
       impromptu: null, lateFood: null, boredRuns: null,
       stay: null, transport: null, food: null, fits: null, glam: null, family: null, partnerGift: null, crossover: null, friend: null,
-      name: '', handle: '', share: true };
+      name: '', handle: '', share: true, vibe: null, qhorizon: null, exact: false };
   }
 
   // ---------- helpers ----------
@@ -106,15 +104,23 @@
     ['owambe', 'Owambes and weddings', 'Aso-ebi, gele, the works.'],
     ['shortlet', 'A shortlet for some nights', 'Pick the exact nights, the bedrooms and who you’re splitting with.']
   ];
+  // Two ways through: the 30-second forecast (crew, money, vibe, how long) and the exact planner, which starts
+  // with every answer already filled in from the vibe. Steps marked Q or E only show in that mode.
+  var Q = ['quick'], E = ['exact'];
+  function inflowOptions() {
+    return [{ v: 'none', label: 'Nothing else is coming' }].concat(
+      [['2026-12-18', 'Before the big weekend'], ['2026-12-24', 'Christmas Eve'], ['2026-12-31', 'End of the month']]
+        .filter(function (x) { return x[0] >= NOW; }).map(function (x) { return { v: x[0], label: x[1], sub: M.fmtDate(x[0]) }; }));
+  }
   var STEPS = [
-    { id: 'who', auto: true, title: 'Who you be this December?', quip: 'Be honest. The forecast can tell.',
+    { id: 'who', modes: E, auto: true, title: 'Who you be this December?', quip: 'Be honest. The forecast can tell.',
       groups: function () { return [{ key: 'traveller', options: [
         { v: 'local', label: 'Lagos resident', sub: 'I live here. Third Mainland Bridge knows my name.' },
         { v: 'ijgb', label: 'IJGB, just landing', sub: 'I Just Got Back, with foreign currency.' },
         { v: 'visitor', label: 'Coming in from another state', sub: 'Abuja, PH, Ibadan. Lagos is calling.' },
         { v: 'fake', label: 'Local, but spending like an IJGB', sub: 'No passport, all the audacity.' }] }]; } },
 
-    { id: 'landing', when: travelling,
+    { id: 'landing', modes: E, when: travelling,
       title: function (a) { return a.traveller === 'ijgb' ? 'Which money is carrying you, and when do you land?' : 'When do you land in Lagos?'; },
       quip: function (a) { return a.traveller === 'ijgb' ? 'We convert at street rates, not the official one.' : 'Your forecast starts the day you arrive.'; },
       groups: function (a) {
@@ -135,16 +141,32 @@
         { v: 'squad', label: 'The squad', sub: 'We split tables, shortlets and Bolt between us.' }] }]; } },
 
     { id: 'wallet', custom: 'money', title: 'How much is in the December wallet right now?',
-      quip: function (a) { return a.traveller === 'ijgb' ? 'Everything you’re bringing to spend, after your flight. Type it exactly.' : 'Money you have now, after rent and bills. Type it exactly. Salary still coming goes on the next screen.'; },
+      quip: function (a) { return a.traveller === 'ijgb' ? 'Everything you’re bringing to spend, after your flight. Type it exactly.' : 'Money you have now, after rent and bills. Type it exactly. Salary still coming comes up in a second.'; },
       complete: function (a) { return a.wallet != null && a.wallet >= 0; } },
+
+    { id: 'vibe', modes: Q, auto: true, title: 'How hard you dey go this December?',
+      quip: 'Pick one. We plan the rest on real Lagos dates and prices, and you can change any of it after.',
+      groups: function () { return [{ key: 'vibe', options: [
+        { v: 'calm', label: 'Calm', sub: 'One show, one beach day, family time. Mostly at home.' },
+        { v: 'steady', label: 'Steady', sub: 'A couple of shows, a beach day, maybe one club night.' },
+        { v: 'detty', label: 'Detty', sub: 'Every weekend booked: shows, club nights, beach and a boat cruise.' },
+        { v: 'odogwu', label: 'Odogwu', sub: 'Tables, VIP tickets, Ilashe and mint. Money no be problem (we go see).' }] }]; } },
+
+    { id: 'qtill', modes: Q, custom: 'qtill', last: true, title: 'Last one. Any money still coming, and how long must it last?',
+      quip: 'December salary, a bonus, “help” from abroad. Then the big question: January.',
+      groups: function (a) {
+        return [{ key: 'inflowWhen', legend: 'Money still coming in December', options: inflowOptions(), money: a.inflowWhen && a.inflowWhen !== 'none' ? 'inflowAmount' : null },
+          { key: 'qhorizon', legend: 'Must it carry you into January?', options: [
+            { v: 'salary', label: 'Yes, till my January salary', sub: 'Around 25 January. We count January food and transport too.' },
+            { v: 'january', label: 'Yes, till the end of January', sub: 'No salary coming. January is long.' },
+            { v: 'december', label: 'No, December only', sub: 'January can meet me there.' }] }];
+      },
+      complete: function (a) { return !!a.inflowWhen && (a.inflowWhen === 'none' || a.inflowAmount > 0) && !!a.qhorizon; } },
 
     { id: 'incoming', when: function (a) { return a.traveller !== 'ijgb'; }, title: 'Any money still coming, and does it have to last?',
       quip: 'December salary, a bonus, “help” from abroad. Then the big question about January.',
       groups: function (a) {
-        var whenOpts = [{ v: 'none', label: 'Nothing else is coming' }].concat(
-          [['2026-12-18', 'Before the big weekend'], ['2026-12-24', 'Christmas Eve'], ['2026-12-31', 'End of the month']]
-            .filter(function (x) { return x[0] >= NOW; }).map(function (x) { return { v: x[0], label: x[1], sub: M.fmtDate(x[0]) }; }));
-        var g = [{ key: 'inflowWhen', legend: 'Money still coming in December', options: whenOpts, money: a.inflowWhen && a.inflowWhen !== 'none' ? 'inflowAmount' : null }];
+        var g = [{ key: 'inflowWhen', legend: 'Money still coming in December', options: inflowOptions(), money: a.inflowWhen && a.inflowWhen !== 'none' ? 'inflowAmount' : null }];
         g.push({ key: 'payday', legend: 'January salary', compact: true, options: [
           { v: '2027-01-22', label: 'Fri 22 Jan' }, { v: '2027-01-25', label: 'Mon 25 Jan' },
           { v: '2027-01-29', label: 'Fri 29 Jan' }, { v: 'none', label: 'No salary' }] });
@@ -255,23 +277,21 @@
         return [{ key: 'food', options: opts }];
       } },
 
-    { id: 'drip', title: 'Drip and glam', quip: 'The outfit is half the outing.',
-      groups: function () { return [
-        { key: 'fits', legend: 'Fits', options: [
-          { v: 'repeat', label: 'Repeating outfits', sub: 'Nobody is counting.' },
-          { v: 'big', label: 'New fits for the big nights', sub: 'About four outfits, around ₦45k each.' },
-          { v: 'every', label: 'A new fit every single outing', sub: 'Up to twelve outfits.' }] },
-        { key: 'glam', legend: 'Grooming', options: [
-          { v: 'none', label: 'Wash and go' },
-          { v: 'fresh', label: 'Barber or a light beat', sub: 'About ₦8k each outing.' },
-          { v: 'full', label: 'Hair, nails, lashes, full beat', sub: 'About ₦20k per outing, plus hair and nails for the season.' }] }]; } },
-
-    { id: 'family', title: 'Family, gifts and crossover night',
-      quip: function (a) { return a.traveller === 'ijgb' ? 'They know you came from abroad. Prices adjust.' : 'Black tax is the real headliner of December.'; },
+    { id: 'extras', title: 'Extras: fits, glam, family and crossover night',
+      quip: function (a) { return a.traveller === 'ijgb' ? 'The outfit is half the outing. And family know you came from abroad.' : 'The outfit is half the outing. Black tax is the real headliner of December.'; },
       groups: function (a) {
-        var g = [{ key: 'family', legend: 'How many people will ask, “what did you bring for me?”', options: [
-          { v: 'none', label: 'Nobody knows I’m in town' }, { v: 'parents', label: 'Just my parents' },
-          { v: 'siblings', label: 'Parents, siblings and that one aunty' }, { v: 'village', label: 'The whole extended family WhatsApp group' }] }];
+        var g = [
+          { key: 'fits', legend: 'Fits', options: [
+            { v: 'repeat', label: 'Repeating outfits', sub: 'Nobody is counting.' },
+            { v: 'big', label: 'New fits for the big nights', sub: 'About four outfits, around ₦45k each.' },
+            { v: 'every', label: 'A new fit every single outing', sub: 'Up to twelve outfits.' }] },
+          { key: 'glam', legend: 'Grooming', options: [
+            { v: 'none', label: 'Wash and go' },
+            { v: 'fresh', label: 'Barber or a light beat', sub: 'About ₦8k each outing.' },
+            { v: 'full', label: 'Hair, nails, lashes, full beat', sub: 'About ₦20k per outing, plus hair and nails for the season.' }] },
+          { key: 'family', legend: 'How many people will ask, “what did you bring for me?”', options: [
+            { v: 'none', label: 'Nobody knows I’m in town' }, { v: 'parents', label: 'Just my parents' },
+            { v: 'siblings', label: 'Parents, siblings and that one aunty' }, { v: 'village', label: 'The whole extended family WhatsApp group' }] }];
         if (a.crew === 'couple' || a.crew === 'sponsored') g.push({ key: 'partnerGift', legend: 'Christmas gift for your babe', options: [
           { v: 'vibes', label: 'A card and good vibes' }, { v: 'perfume', label: 'Perfume and flowers', sub: 'About ₦120k.' },
           { v: 'staycation', label: 'A staycation for two', sub: 'About ₦400k.' },
@@ -287,17 +307,20 @@
         { v: 'pay', label: 'Pay. Na my guy.' }, { v: 'split', label: 'Split it with the others' },
         { v: 'forgot', label: 'I also “forgot” mine' }, { v: 'leave', label: 'Leave him for the bouncer' }] }]; } },
 
-    { id: 'name', custom: 'name', title: 'Last one. What name goes on your forecast?',
+    { id: 'name', custom: 'name', last: true, title: 'Last one. What name goes on your forecast?',
       quip: function () { return state.group.length ? 'It goes on your card and on your group chat’s leaderboard.' : 'Optional. It goes on your card and nowhere else.'; } }
   ];
+  STEPS.forEach(function (st) { if (!st.modes && st.id !== 'crew' && st.id !== 'wallet') st.modes = E; }); // crew and money are asked both ways
   var STEP_NAMES = { wallet: 'Money', incoming: 'Money coming & January', menu: 'Your December', shows: 'Shows', clubs: 'Clubs', beach: 'Beach', boat: 'Boat cruise',
-    jams: 'Street jams', owambe: 'Owambes', shortlet: 'Shortlet', unplanned: 'Unplanned nights', base: 'Sleep & rides', food: 'Food', drip: 'Drip', family: 'Family & crossover' };
+    jams: 'Street jams', owambe: 'Owambes', shortlet: 'Shortlet', unplanned: 'Unplanned nights', base: 'Sleep & rides', food: 'Food', extras: 'Fits, family & crossover' };
   var CAT_STEP = { shows: 'shows', clubs: 'clubs', mint: 'clubs', beach: 'beach', boat: 'boat', jams: 'jams', owambe: 'owambe', transport: 'base',
-    food: 'food', glam: 'drip', family: 'family', gift: 'family', crossover: 'family', impromptu: 'unplanned', latenight: 'unplanned', januwary: 'incoming' };
+    food: 'food', glam: 'extras', family: 'extras', gift: 'extras', crossover: 'extras', impromptu: 'unplanned', latenight: 'unplanned', januwary: 'incoming' };
   function stepForCat(cat, a) { if (cat === 'stay') return travelling(a) ? 'base' : planned(a, 'shortlet') ? 'shortlet' : 'base'; return CAT_STEP[cat] || null; }
   function stepIndex(id) { for (var i = 0; i < STEPS.length; i++) if (STEPS[i].id === id) return i; return -1; }
 
-  function visibleSteps(a) { return STEPS.filter(function (s) { return !s.when || s.when(a); }); }
+  function stepVisible(s, a, mode) { return !!s && (!s.modes || s.modes.indexOf(mode || state.mode || 'exact') !== -1) && (!s.when || s.when(a)); }
+  function visibleSteps(a, mode) { return STEPS.filter(function (s) { return stepVisible(s, a, mode); }); }
+  function firstStep() { for (var i = 0; i < STEPS.length; i++) if (stepVisible(STEPS[i], state.a)) return i; return 0; }
   function stepGroups(s, a) { return s.groups ? s.groups(a) : []; }
   function isComplete(s, a) {
     if (s.complete) return s.complete(a);
@@ -323,23 +346,17 @@
   function liveBar(a) {
     var r = liveResult(a);
     if (!r) return '<div class="live"><span class="live-icon">' + ART.iconSVG('flush', 'Flush') + '</span><div class="live-text"><b>Your forecast starts here</b><span>Type your wallet and watch the sky change with every choice.</span></div></div>';
-    var delta = '';
-    var prev = state.live;
+    // every change gets a reaction in pidgin; it stays up across the next screen so a tap that moves on still shows it
+    var delta = '', prev = state.live, now = Date.now();
     if (prev && (prev.sapa !== r.sapaDate || prev.damage !== r.damage)) {
-      var d = r.damage - prev.damage, bits = [];
-      if (Math.abs(d) >= 1000) bits.push((d > 0 ? '+' : '−') + money(Math.abs(d)).replace('−', ''));
-      if (prev.sapa && r.sapaDate && prev.sapa !== r.sapaDate) {
-        var n = M.daysBetween(prev.sapa, r.sapaDate);
-        bits.push('sapa moved ' + Math.abs(n) + (Math.abs(n) === 1 ? ' day ' : ' days ') + (n < 0 ? 'earlier' : 'later'));
-      } else if (!prev.sapa && r.sapaDate) bits.push('sapa just made landfall');
-      else if (prev.sapa && !r.sapaDate) bits.push('sapa cleared');
-      delta = bits.join(', ');
-    }
+      delta = M.reaction(prev, { sapa: r.sapaDate, damage: r.damage });
+      if (delta) state.liveMsg = { text: delta, at: now };
+    } else if (state.liveMsg && now - state.liveMsg.at < 2600) delta = state.liveMsg.text;
     state.live = { sapa: r.sapaDate, damage: r.damage };
     var head = r.sapaDate ? 'Sapa lands ' + M.fmtDate(r.sapaDate) : r.damage ? 'No landfall so far' : 'Clear skies so far';
     var sky = M.skyFor(r);
     var normal = 'So far: ' + money(r.damage) + ' planned, from ' + money(r.moneyIn);
-    if (delta) { clearTimeout(deltaTimer); deltaTimer = setTimeout(function () { var el = app.querySelector('.live-sub.is-delta'); if (el) { el.textContent = el.getAttribute('data-normal'); el.classList.remove('is-delta'); } }, 2800); }
+    if (delta) { clearTimeout(deltaTimer); deltaTimer = setTimeout(function () { var el = app.querySelector('.live-sub.is-delta'); if (el) { el.textContent = el.getAttribute('data-normal'); el.classList.remove('is-delta'); } }, 3200); }
     return '<div class="live"><span class="live-icon">' + ART.iconSVG(sky, M.WEATHER[sky].label) + '</span>' +
       '<div class="live-text"><b>' + esc(head) + '</b><span class="live-sub' + (delta ? ' is-delta' : '') + '" data-normal="' + esc(normal) + '" role="status">' + esc(delta || normal) + '</span></div></div>';
   }
@@ -362,6 +379,67 @@
     return '<button type="button" class="opt" data-action="pick" data-key="' + g.key + '" data-v="' + esc(JSON.stringify(o.v)) + '" aria-pressed="' + pressed + '"' + (o.disabled ? ' disabled' : '') + '>' +
       '<span class="opt-label">' + esc(o.label) + '</span>' + (o.sub ? '<span class="opt-sub">' + esc(o.sub) + '</span>' : '') + '</button>';
   }
+  // ---------- check-ins: the plan lives on this phone, so coming back takes one number ----------
+  function rememberPlan() {
+    var r = state.result; if (!r || r.retro) return;
+    var left = {}; r.timeline.forEach(function (d) { left[d.date] = Math.round(d.left); });
+    var a = M.pinDates(state.a, r), base = a.checkin && a.checkin.base ? a.checkin.base : Math.round(r.wallet); // pinned days tell a check-in what already happened
+    delete a.checkin;
+    store('sapa_plan', JSON.stringify({ v: 1, at: r.start, a: a, sapa: r.sapaDate, wallet: Math.round(r.wallet), base: base, left: left }));
+  }
+  function savedPlan() {
+    try { var p = JSON.parse(recall('sapa_plan') || 'null'); return p && p.v === 1 && p.a && /^\d{4}-\d{2}-\d{2}$/.test(p.at) && p.left ? p : null; } catch (e) { return null; }
+  }
+  function plannedOn(p, day) { // what the plan said they'd have at the start of this day
+    if (day <= p.at) return p.wallet;
+    var keys = Object.keys(p.left).filter(function (k) { return k < day; }).sort();
+    return keys.length ? p.left[keys[keys.length - 1]] : p.wallet;
+  }
+  function runCheckin() {
+    var p = savedPlan(), amt = state.ciAmount;
+    if (!p || amt == null) return;
+    var a = M.clone(p.a);
+    a.wallet = amt;
+    if (p.at < NOW) a.checkin = { since: p.at, base: p.base || p.wallet };
+    state.mode = a.vibe && !a.exact ? 'quick' : 'exact';
+    state.a = a; state.edit = null; state.original = null; state.plan = null; state.swapAvoid = []; state.live = null;
+    state.checkin = { at: NOW, since: p.at, prevSapa: p.sapa, planned: plannedOn(p, NOW), actual: M.toNaira(amt, a.currency) };
+    S.event('checkin');
+    finish();
+  }
+  function showLastPlan() {
+    var p = savedPlan(); if (!p) return;
+    state.a = M.clone(p.a); state.mode = p.a.vibe && !p.a.exact ? 'quick' : 'exact';
+    state.checkin = null; state.edit = null; state.original = null; state.plan = null; state.swapAvoid = [];
+    state.result = M.forecast(state.a, OPTS); state.tab = 'roadmap';
+    history.pushState({ sapa: 'r' }, '');
+    rebuildCard(); renderResults(); window.scrollTo(0, 0);
+  }
+  function checkinBox() {
+    var p = savedPlan();
+    if (!p || NOW !== TODAY) return ''; // only while the season is on
+    var a = p.a, sym = D.currencySymbol[a.currency || 'NGN'] || '₦';
+    return '<section class="checkin" aria-labelledby="ci-title"><p class="ci-kicker">Welcome back' + (a.name ? ', ' + esc(a.name) : '') + '</p>' +
+      '<h2 class="ci-title" id="ci-title">How far now?</h2>' +
+      '<p class="ci-sub">On ' + esc(M.fmtDate(p.at)) + ' your forecast said ' + (p.sapa ? 'sapa lands <b>' + esc(M.fmtDate(p.sapa)) + '</b>' : '<b>no sapa landfall</b>') +
+        '. Tell us what’s left and we’ll re-run your December from today.</p>' +
+      '<label class="q-legend" for="ci-amt">How much is in your account now?</label>' +
+      '<div class="money"><span class="money-cur" aria-hidden="true">' + esc(sym) + '</span><input class="money-input" id="ci-amt" inputmode="numeric" autocomplete="off" data-field="checkin" placeholder="0" value="' + esc(fmtInt(state.ciAmount)) + '"></div>' +
+      '<button class="btn btn-primary btn-block" data-action="checkin" type="button"' + (state.ciAmount == null ? ' disabled' : '') + '>Update my forecast</button>' +
+      (p.at === NOW ? '<button class="btn btn-quiet btn-block" data-action="lastplan" type="button">See today’s forecast again</button>' : '') + '</section>';
+  }
+  function checkinHTML(r) {
+    var c = state.checkin, t = M.checkinLine(c.planned, c.actual, r.damage / 1000), move = '';
+    if (c.prevSapa && r.sapaDate && c.prevSapa !== r.sapaDate) move = 'Sapa don move from ' + M.fmtDate(c.prevSapa) + ' to ' + M.fmtDate(r.sapaDate) + (r.sapaDate < c.prevSapa ? ' 😭' : ' 🙏');
+    else if (c.prevSapa && !r.sapaDate) move = 'Sapa was coming ' + M.fmtDate(c.prevSapa) + '. Now e no fit find you.';
+    else if (!c.prevSapa && r.sapaDate) move = 'Last time, no sapa. Now e go land ' + M.fmtDate(r.sapaDate) + '.';
+    else if (c.prevSapa) move = 'Sapa still lands ' + M.fmtDate(r.sapaDate) + ', same as your plan.';
+    return '<section class="ci-result" role="status"><p class="r-label">Check-in, ' + esc(M.fmtDate(c.at)) + '</p>' +
+      '<p class="ci-line"><span class="talk-tag' + (t.kind === 'shade' ? ' is-shade' : '') + '">' + (t.kind === 'shade' ? 'Shade' : 'Hail') + '<span class="visually-hidden">: </span></span>' + esc(t.line) + '</p>' +
+      (move ? '<p class="ci-move">' + esc(move) + '</p>' : '') +
+      '<p class="fine">You have ' + money(c.actual) + (c.planned == null || c.since >= c.at ? '.' : c.planned < 0 ? '. Your plan said you’d be ' + money(-c.planned) + ' short by now.' : '. Your plan said ' + money(c.planned) + ' by now.') + '</p></section>';
+  }
+
   // ---------- home ----------
   function demoStrip() {
     var demo = [['2026-12-01', 'flush', '100%'], ['2026-12-11', 'flush', '88%'], ['2026-12-18', 'fair', '61%'],
@@ -385,13 +463,14 @@
       }).join('') + '</ol><p class="fine">Add yours and see where you land.</p></section>';
   }
   function renderHome() {
-    var items = tickerItems();
-    render(masthead('') +
+    var items = tickerItems(), back = savedPlan();
+    state.checkin = null;
+    render(masthead('') + checkinBox() +
       '<section class="hero">' +
         '<h1 class="display hero-title">When will December finish your money?</h1>' + groupBox() +
         '<p class="lede">Plan your Detty December with real Lagos prices: shows and party nights, club tables and mint, Tarkwa or Ilashe, boat cruises, street jams, shortlet nights, Chowdeck and black tax. Watch your sapa date move with every choice.</p>' +
-        '<div class="hero-cta"><button class="btn btn-primary" data-action="start" type="button">' + (state.group.length ? 'Add my forecast' : 'Plan my December') + '</button>' +
-        '<p class="fine">About three minutes. You get a forecast, a Detty or Dirty verdict, a save-me plan and a card for your status.</p></div>' +
+        '<div class="hero-cta"><button class="btn ' + (back && NOW === TODAY ? 'btn-quiet' : 'btn-primary') + '" data-action="start" type="button">' + (state.group.length ? 'Add my forecast' : back ? 'Start a new forecast' : 'Plan my December') + '</button>' +
+        '<p class="fine">Four quick questions, about 30 seconds. You get your sapa date, a road map of your December and a card for your status.</p></div>' +
         '<div class="demo">' + demoStrip() + '<p class="demo-caption">What “yes to everything” looks like on a ₦1m wallet.</p></div>' +
       '</section>' + (S.enabled ? '<section class="feed feed-home" id="feed-home" hidden></section>' : '') +
       (items ? '<aside class="ticker" aria-label="Ticket prices this December"><div class="ticker-inner"><span class="ticker-label">Price watch</span>' +
@@ -664,9 +743,9 @@
     var a = state.a;
     var steps = visibleSteps(a);
     var s = STEPS[index];
-    if (!s || (s.when && !s.when(a))) { if (state.edit) editDone(); else renderHome(); return; }
+    if (!s || !stepVisible(s, a)) { if (state.edit) editDone(); else renderHome(); return; }
     state.index = index;
-    var pos = steps.indexOf(s), body = '', editing = !!state.edit;
+    var pos = steps.indexOf(s), body = '', editing = !!state.edit, quick = state.mode === 'quick', prefilled = !quick && !!a.vibe;
 
     stepGroups(s, a).forEach(function (g, gi) {
       var legend = g.legend ? '<legend class="q-legend">' + esc(g.legend) + '</legend>' : (gi === 0 ? '<legend class="visually-hidden">' + esc(val(s.title, a)) + '</legend>' : '');
@@ -682,11 +761,9 @@
     if (s.custom === 'shortlet') body += shortletUI(a);
     if (s.custom === 'name') {
       body += '<div class="q-group"><label class="visually-hidden" for="name">Your name</label>' +
-        '<input class="textfield" id="name" maxlength="20" autocomplete="given-name" placeholder="e.g. Tolu" value="' + esc(a.name) + '">' +
-        (S.enabled ? '<label class="check"><input type="checkbox" id="share" ' + (a.share ? 'checked' : '') + '><span>Count my plan in the Lagos-wide stats. It’s anonymous: no name, number or location, just a random ID for this phone.</span></label>' +
-          '<label class="handle-field" for="handle"><span class="mini">Want the live ticker to hail you (or shade you)? Add your X handle. Optional.</span>' +
-          '<span class="handle-box"><span aria-hidden="true">@</span><input class="textfield" id="handle" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourhandle" value="' + esc(a.handle || '') + '"></span></label>' : '') + '</div>';
+        '<input class="textfield" id="name" maxlength="20" autocomplete="given-name" placeholder="e.g. Tolu" value="' + esc(a.name) + '">' + statsChoice(a) + '</div>';
     }
+    if (s.custom === 'qtill') body += '<div class="q-group">' + statsChoice(a) + '</div>';
 
     var complete = isComplete(s, a), foot = '', tally = '';
     if (s.custom === 'shows') {
@@ -695,15 +772,21 @@
     } else if (s.custom === 'clubs') tally = clubsTally(a);
     else if (s.custom === 'beach') tally = beachTally(a);
     var btn = '<button class="btn btn-primary btn-block" data-action="' + (editing ? 'edit-done' : 'next') + '" type="button"' + (complete ? '' : ' disabled') + '>' + (editing ? 'Update my forecast' : 'Next') + '</button>';
-    if (s.custom === 'name' && !editing) foot = '<div class="q-foot"><button class="btn btn-primary btn-block" data-action="finish" type="button">Show my forecast</button></div>';
-    else if (!s.auto || editing) foot = '<div class="q-foot">' + (tally ? '<p class="q-tally">' + esc(tally) + '</p>' : '') + btn + '</div>';
+    // planning from a vibe, every answer is already filled in: Next keeps it, and the rest can be skipped
+    var skip = prefilled && !editing && !s.last ? '<button type="button" class="linkish q-skip" data-action="finish-now">Skip the rest, show my result</button>' : '';
+    if (s.last && !editing) foot = '<div class="q-foot"><button class="btn btn-primary btn-block" data-action="finish" type="button"' + (complete ? '' : ' disabled') + '>Show my forecast</button></div>';
+    else if (!s.auto || editing || (prefilled && complete)) foot = '<div class="q-foot">' + (tally ? '<p class="q-tally">' + esc(tally) + '</p>' : '') + btn + skip + '</div>';
+    else if (skip) foot = '<div class="q-foot">' + skip + '</div>';
+    var remaining = steps.length - pos - 1;
+    var count = editing ? 'Changing your plan' : quick ? 'Question ' + (pos + 1) + ' of ' + steps.length
+      : remaining === 0 ? 'Last one' : remaining <= 3 ? 'Almost there: ' + remaining + ' more' : (pos + 1) + ' of ' + steps.length;
 
     var bar = steps.map(function (x, i) { return '<span class="' + (i < pos ? 'done' : i === pos ? 'now' : '') + '"></span>'; }).join('');
     render(
       '<div class="top">' + masthead(editing ? '<button class="mast-link" data-action="edit-cancel" type="button">Cancel</button>' : '<button class="mast-link" data-action="back" type="button">Back</button>') +
       (editing ? '' : '<div class="q-progress" aria-hidden="true">' + bar + '</div>') + liveBar(a) + '</div>' +
       '<section class="q" data-step="' + s.id + '">' +
-        '<p class="q-count">' + (editing ? 'Changing your plan' : (pos + 1) + ' of ' + steps.length) + '</p>' +
+        '<p class="q-count">' + count + '</p>' +
         '<h2 class="q-title" tabindex="-1" data-focus>' + esc(val(s.title, a)) + '</h2>' +
         (s.quip ? '<p class="q-quip">' + esc(val(s.quip, a)) + '</p>' : '') + body + foot +
       '</section>',
@@ -722,9 +805,9 @@
   }
 
   // ---------- navigation (the phone's back button works too) ----------
-  function go(index) { history.pushState({ sapa: 'q', i: index }, ''); renderStep(index); window.scrollTo(0, 0); }
+  function go(index) { history.pushState({ sapa: 'q', i: index, m: state.mode }, ''); renderStep(index); window.scrollTo(0, 0); }
   function nextIndex(from) {
-    for (var i = from + 1; i < STEPS.length; i++) if (!STEPS[i].when || STEPS[i].when(state.a)) return i;
+    for (var i = from + 1; i < STEPS.length; i++) if (stepVisible(STEPS[i], state.a)) return i;
     return -1;
   }
   function advance() {
@@ -735,7 +818,7 @@
     var st = e.state;
     if (state.edit && !(st && st.sapa === 'e')) { cancelEdit(true); return; }
     if (st && st.sapa === 'e' && state.edit) { renderStep(st.i); window.scrollTo(0, 0); return; }
-    if (st && st.sapa === 'q') { renderStep(st.i); window.scrollTo(0, 0); }
+    if (st && st.sapa === 'q') { if (st.m) state.mode = st.m; renderStep(st.i); window.scrollTo(0, 0); }
     else if (st && st.sapa === 'r' && state.result) renderResults();
     else renderHome();
   });
@@ -749,11 +832,23 @@
 
     switch (act) {
       case 'home': ev.preventDefault(); history.pushState(null, '', location.pathname + location.search + location.hash); renderHome(); return;
-      case 'start': S.event('start'); state.openDays = null; state.a = fresh(); state.live = null; state.original = null; state.plan = null; go(0); return;
+      case 'start': startQuick(); return;
       case 'back': history.back(); return;
       case 'next': advance(); return;
-      case 'finish': readNameStep(); finish(); return;
-      case 'retake': state.openDays = null; state.a = fresh(); state.live = null; state.result = null; state.original = null; state.plan = null; go(0); return;
+      case 'finish': case 'finish-now': readNameStep(); finish(); return;
+      case 'retake': startQuick(); return;
+      case 'exact': startExact(); return;
+      case 'rm-drop': roadmapChange('drop', el); return;
+      case 'rm-swap': roadmapChange('swap', el); return;
+      case 'rm-share': S.event('share'); shareRoadmap(); return;
+      case 'rm-save': S.event('share'); saveRoadmap(); return;
+      case 'snap': S.event('share'); openLink('https://www.snapchat.com/share?link=' + encodeURIComponent(groupLink('snap'))); return;
+      case 'checkin': runCheckin(); return;
+      case 'lastplan': showLastPlan(); return;
+      case 'card-name':
+        var cn = document.getElementById('cardname');
+        if (cn && cn.value.trim()) { a.name = cn.value.replace(/\s+/g, ' ').trim().slice(0, 20); rebuildCard(); renderResults(); rememberPlan(); toast('Your name is on the card.'); }
+        return;
       case 'share': S.event('share'); shareImage(); return;
       case 'save': S.event('share'); saveImage(); return;
       case 'whatsapp': S.event('share'); openLink('https://wa.me/?text=' + encodeURIComponent(shareText(false) + ' ' + groupLink('wa'))); return;
@@ -836,6 +931,8 @@
       });
       if (v !== 'couple' && v !== 'sponsored') a.partnerGift = null;
     }
+    if (key === 'qhorizon') { a.payday = v === 'salary' ? '2027-01-25' : 'none'; a.horizon = v === 'december' ? 'december' : 'payday'; }
+    if (key === 'vibe' || (key === 'crew' && state.mode === 'quick' && a.vibe)) state.a = M.vibePlan(a, a.vibe, OPTS);
     var s = STEPS[state.index];
     refreshStep();
     if (s.auto && !state.edit && isComplete(s, state.a)) { clearTimeout(autoTimer); autoTimer = setTimeout(advance, 320); }
@@ -851,7 +948,7 @@
     var digits = raw.replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '');
     var n = digits ? Math.min(1e11, parseInt(digits, 10)) : null;
     var a = state.a;
-    if (field === 'wallet') a.wallet = n; else a.inflowAmount = n;
+    if (field === 'checkin') state.ciAmount = n; else if (field === 'wallet') a.wallet = n; else a.inflowAmount = n;
     var formatted = fmtInt(n);
     if (el.value !== formatted) {
       el.value = formatted;
@@ -859,10 +956,12 @@
       while (pos < formatted.length && seen < digitsBefore) { if (/\d/.test(formatted[pos])) seen++; pos++; }
       try { el.setSelectionRange(pos, pos); } catch (e) { /* some inputs don't allow it */ }
     }
-    var btn = app.querySelector('[data-action="next"], [data-action="edit-done"]');
+    if (field === 'checkin') { var cb = app.querySelector('[data-action="checkin"]'); if (cb) cb.disabled = n == null; return; }
+    var btn = app.querySelector('[data-action="next"], [data-action="edit-done"], [data-action="finish"]');
     if (btn) btn.disabled = !isComplete(STEPS[state.index], a);
     clearTimeout(liveTimer);
     liveTimer = setTimeout(function () { // wait until they stop typing before recalculating
+      if (field === 'wallet' && state.mode === 'quick' && state.a.vibe) state.a = M.vibePlan(state.a, state.a.vibe, OPTS);
       var live = app.querySelector('.live'); if (live) live.outerHTML = liveBar(state.a);
       if (state.a.wallet != null) setSky(M.skyFor(liveResult(state.a)));
       var hint = app.querySelector('.money-hint[data-for="' + field + '"]'), amt = field === 'wallet' ? state.a.wallet : state.a.inflowAmount;
@@ -887,9 +986,18 @@
     if (ev.key !== 'Enter') return;
     var field = ev.target.getAttribute && ev.target.getAttribute('data-field');
     if (field === 'wallet' && state.a.wallet != null) { if (state.edit) editDone(); else advance(); }
+    if (field === 'checkin' && state.ciAmount != null) runCheckin();
     if (ev.target.id === 'name') { readNameStep(); finish(); }
     if (ev.target.id === 'gname') { var b = app.querySelector('[data-action="group-name"]'); if (b) b.click(); }
+    if (ev.target.id === 'cardname') { var cbtn = app.querySelector('[data-action="card-name"]'); if (cbtn) cbtn.click(); }
   });
+  // "count my plan", and the X handle box only for people who came from X: everyone else never needs it
+  function statsChoice(a) {
+    if (!S.enabled) return '';
+    return '<label class="check"><input type="checkbox" id="share" ' + (a.share ? 'checked' : '') + '><span>Count my plan in the Lagos-wide stats. It’s anonymous: no name, number or location, just a random ID for this phone.</span></label>' +
+      (S.via === 'x' || a.handle ? '<label class="handle-field" for="handle"><span class="mini">Want the live ticker to hail you (or shade you)? Add your X handle. Optional.</span>' +
+        '<span class="handle-box"><span aria-hidden="true">@</span><input class="textfield" id="handle" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourhandle" value="' + esc(a.handle || '') + '"></span></label>' : '');
+  }
   function readNameStep() {
     var n = document.getElementById('name'); if (n) state.a.name = n.value.replace(/\s+/g, ' ').trim().slice(0, 20);
     var sh = document.getElementById('share'); if (sh) state.a.share = sh.checked;
@@ -901,10 +1009,23 @@
     if (w) { try { w.opener = null; } catch (e) { /* cross-origin already */ } } else location.href = url;
   }
 
+  // ---------- two ways in: 30 seconds, then exact if they want ----------
+  function startQuick() {
+    S.event('start');
+    state.mode = 'quick'; state.openDays = null; state.a = fresh(); state.a.traveller = 'local'; state.a.currency = 'NGN';
+    state.live = null; state.liveMsg = null; state.result = null; state.original = null; state.plan = null; state.checkin = null; state.edit = null; state.swapAvoid = [];
+    go(firstStep());
+  }
+  function startExact() {
+    state.mode = 'exact'; state.openDays = null; state.edit = null; state.live = null; state.liveMsg = null;
+    go(firstStep());
+  }
+
   // ---------- changing one part of the plan from the results ----------
   function startEdit(stepId) {
     var i = stepIndex(stepId);
-    if (i === -1 || (STEPS[i].when && !STEPS[i].when(state.a))) return;
+    state.mode = 'exact'; // changes always use the full screens
+    if (i === -1 || !stepVisible(STEPS[i], state.a)) return;
     state.edit = { snapshot: M.clone(state.a), queue: [], wasPlans: M.clone(state.a.plans || {}) };
     history.pushState({ sapa: 'e', i: i }, '');
     renderStep(i); window.scrollTo(0, 0);
@@ -938,37 +1059,48 @@
 
   // ---------- results ----------
   function finish() {
-    var a = state.a;
+    var a = state.a, fast = state.mode === 'quick' || !!state.checkin;
+    if (state.mode === 'exact' && a.vibe) a.exact = true;
     state.result = M.forecast(a, OPTS);
-    state.tab = 'forecast'; state.plan = null; state.alertsAll = false;
+    state.tab = 'roadmap'; state.plan = null; state.alertsAll = false; state.swapAvoid = [];
     history.pushState({ sapa: 'r' }, '');
-    var lines = ['Checking Bolt surge on Ozumba Mbadiwe', 'Counting your aso-ebi', a.traveller === 'ijgb' ? 'Converting your money at street rate' : 'Reading your bank app from here', 'Asking January for comment'];
+    var lines = state.checkin ? ['Counting what you have left', 'Re-running your December from today', 'Asking January for comment']
+      : ['Checking Bolt surge on Ozumba Mbadiwe', 'Counting your aso-ebi', a.traveller === 'ijgb' ? 'Converting your money at street rate' : 'Reading your bank app from here', 'Asking January for comment'];
     render('<section class="scan" role="status"><div class="radar" aria-hidden="true"></div><p class="scan-line">' + lines[0] + '</p></section>', M.skyFor(state.result));
     window.scrollTo(0, 0);
     var li = 0, lineEl = app.querySelector('.scan-line');
     var iv = setInterval(function () { li++; if (lineEl && lines[li]) lineEl.textContent = lines[li]; }, 650);
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var wait = new Promise(function (r) { setTimeout(r, reduce ? 300 : 2600); });
+    var wait = new Promise(function (r) { setTimeout(r, reduce ? 300 : fast ? 1400 : 2600); });
     Promise.all([wait, rebuildCard()]).then(function () {
       clearInterval(iv);
-      if (history.state && history.state.sapa === 'r') { renderResults(); S.event('finish'); submitStats(); }
+      if (history.state && history.state.sapa === 'r') { renderResults(); S.event('finish'); submitStats(); rememberPlan(); }
     });
   }
 
   // The card redraws in the background; the page never waits for it.
   function rebuildCard() {
     if (state.cardUrl && state.cardUrl.indexOf('blob:') === 0) URL.revokeObjectURL(state.cardUrl);
-    state.cardBlob = null; state.cardUrl = null;
+    if (state.rmUrl && state.rmUrl.indexOf('blob:') === 0) URL.revokeObjectURL(state.rmUrl);
+    state.cardBlob = null; state.cardUrl = null; state.rmCard = null; state.rmBlob = null; state.rmUrl = null;
     var token = state.cardToken = (state.cardToken || 0) + 1;
     withTalk(state.result);
     state.cardReady = ART.fontsReady().then(function () {
-      var card = ART.renderCard(state.result, { name: state.a.name, crew: state.a.crew, url: SITE === CFG.siteUrl && CFG.displayUrl ? CFG.displayUrl : DISPLAY, handle: CFG.handle });
+      var url = SITE === CFG.siteUrl && CFG.displayUrl ? CFG.displayUrl : DISPLAY;
+      var card = ART.renderCard(state.result, { name: state.a.name, crew: state.a.crew, url: url, handle: CFG.handle });
+      var rmCard = null;
+      try { rmCard = ART.renderRoadmap(state.result, M.roadmap(state.result), { name: state.a.name, url: url, handle: CFG.handle }); } catch (e) { rmCard = null; }
       return new Promise(function (resolve) {
         card.toBlob(function (b) {
           if (token !== state.cardToken) { resolve(); return; } // a newer card is already on its way
           state.card = card; state.cardBlob = b; state.cardUrl = b ? URL.createObjectURL(b) : card.toDataURL('image/png');
           var img = app.querySelector('.share-card'); if (img) img.src = state.cardUrl;
-          resolve();
+          if (!rmCard) { resolve(); return; }
+          rmCard.toBlob(function (b2) {
+            if (token !== state.cardToken) { resolve(); return; }
+            state.rmCard = rmCard; state.rmBlob = b2; state.rmUrl = b2 ? URL.createObjectURL(b2) : rmCard.toDataURL('image/png');
+            resolve();
+          }, 'image/png');
         }, 'image/png');
       });
     }).catch(function () {});
@@ -978,7 +1110,7 @@
     rebuildCard();
     renderResults(); window.scrollTo(0, 0);
     if (msg) toast(msg);
-    submitStats();
+    submitStats(); rememberPlan();
   }
 
   function landfallSub(r) {
@@ -994,9 +1126,10 @@
     var who = (a.name ? esc(a.name) + '’s' : 'Your') + ' wallet forecast' + (crew.tag ? ', ' + esc(crew.tag) : '');
     var third = r.daysBroke > 0 ? ['Days broke', String(r.daysBroke)] : ['Left at the end', money(r.left)];
     var applied = state.original ? '<p class="applied" role="status">Save-me plan applied. <button type="button" class="linkish" data-action="undo-plan">Undo</button></p>' : '';
+    var quickPlan = !!a.vibe && !a.exact;
     render(
       masthead('<button class="mast-link" data-action="retake" type="button">Retake</button>') +
-      '<article class="r">' + applied +
+      '<article class="r">' + applied + (state.checkin ? checkinHTML(r) : '') +
         '<section class="reveal">' +
           '<div class="r-top"><div><p class="r-who">' + who + '</p><p class="r-sub tight">' + esc(r.severity) + '</p></div><div class="r-icon">' + ART.iconSVG(sky, M.WEATHER[sky].label) + '</div></div>' +
           '<h1 class="display r-persona" tabindex="-1" data-focus>' + esc(r.persona.name) + '</h1>' +
@@ -1016,17 +1149,23 @@
         '</dl>' +
         verdictHTML(r.verdict) +
         '<button class="btn btn-primary btn-block" data-action="share" type="button">Share my forecast</button>' +
-        '<div class="edit-row"><p class="r-label">Change your plans</p><div class="chips">' + visibleSteps(a).filter(function (st) { return STEP_NAMES[st.id]; }).map(function (st) {
-          return '<button type="button" class="chip" data-action="edit" data-step="' + st.id + '">' + esc(STEP_NAMES[st.id]) + '</button>';
-        }).join('') + '</div></div>' +
-        '<nav class="tabs" role="tablist" aria-label="Forecast details">' + [['forecast', 'Forecast'], ['save', 'Save me'], ['alerts', 'Alerts'], ['group', 'Group chat']].map(function (t) {
+        (quickPlan ? '<section class="exact-cta"><p class="r-label">This was the 30-second version</p>' +
+          '<p class="exact-text">We planned your December from your vibe. Make it exact: your own shows, club nights and beach days, with every answer already filled in. Change what’s wrong, skip the rest.</p>' +
+          '<button class="btn btn-quiet btn-block" data-action="exact" type="button">Make it exact</button></section>'
+          : '<div class="edit-row"><p class="r-label">Change your plans</p><div class="chips">' + visibleSteps(a, 'exact').filter(function (st) { return STEP_NAMES[st.id]; }).map(function (st) {
+            return '<button type="button" class="chip" data-action="edit" data-step="' + st.id + '">' + esc(STEP_NAMES[st.id]) + '</button>';
+          }).join('') + '</div></div>') +
+        '<nav class="tabs" role="tablist" aria-label="Forecast details">' + [['roadmap', 'Road map'], ['forecast', 'Chart'], ['save', 'Save me'], ['alerts', 'Alerts'], ['group', 'Group']].map(function (t) {
           return '<button type="button" role="tab" class="tab" data-action="tab" data-tab="' + t[0] + '" aria-selected="' + (state.tab === t[0]) + '">' + t[1] + '</button>';
         }).join('') + '</nav>' +
         '<section class="panel" id="panel" role="tabpanel"></section>' +
         '<section><h2 class="r-h">Your card</h2>' +
+          (a.name ? '' : '<div class="amount card-name"><label class="visually-hidden" for="cardname">Your name for the card</label><input class="textfield" id="cardname" maxlength="20" autocomplete="given-name" placeholder="Put your name on the card">' +
+            '<button class="btn btn-quiet" data-action="card-name" type="button">Add</button></div>') +
           '<img class="share-card" ' + (state.cardUrl ? 'src="' + state.cardUrl + '" ' : '') + 'alt="Your Sapa Forecast card: ' + esc(r.persona.name) + ', ' + esc(r.sapaDate ? 'sapa lands ' + M.fmtDate(r.sapaDate) : 'no sapa landfall') + '">' +
           '<div class="share-actions"><button class="btn btn-primary btn-block" data-action="share" type="button">Share to your status</button>' +
-          '<div class="share-row"><button class="btn btn-quiet" data-action="whatsapp" type="button">WhatsApp</button>' +
+          '<div class="share-row four"><button class="btn btn-quiet" data-action="snap" type="button">Snapchat</button>' +
+          '<button class="btn btn-quiet" data-action="whatsapp" type="button">WhatsApp</button>' +
           '<button class="btn btn-quiet" data-action="x" type="button">Post on X</button>' +
           '<button class="btn btn-quiet" data-action="copy" type="button">Copy link</button></div>' +
           '<button class="btn btn-quiet btn-block" data-action="save" type="button">Save image</button></div>' +
@@ -1065,7 +1204,8 @@
     var panel = document.getElementById('panel');
     if (!panel) return;
     app.querySelectorAll('.tab').forEach(function (t) { t.setAttribute('aria-selected', String(t.getAttribute('data-tab') === state.tab)); });
-    if (state.tab === 'save') { if (!state.plan) buildPlan(); panel.innerHTML = saveHTML(); }
+    if (state.tab === 'roadmap') panel.innerHTML = roadmapHTML();
+    else if (state.tab === 'save') { if (!state.plan) buildPlan(); panel.innerHTML = saveHTML(); }
     else if (state.tab === 'alerts') panel.innerHTML = alertsHTML();
     else if (state.tab === 'group') panel.innerHTML = groupHTML();
     else { panel.innerHTML = forecastHTML(); drawChart(); }
@@ -1306,6 +1446,82 @@
       '<p class="fine">SAPA MFB is not a real bank. The overdraft, sadly, is real maths.</p>';
   }
 
+  // --- road map tab: the December you planned, week by week, with what's left after each day ---
+  function rangeLabel(from, to) {
+    if (from === to) return M.fmtDate(from);
+    return from.slice(5, 7) === to.slice(5, 7) ? (+from.slice(8)) + '–' + M.fmtDayMonth(to) : M.fmtDayMonth(from) + '–' + M.fmtDayMonth(to);
+  }
+  function refAttr(ref) { return esc(JSON.stringify(ref)); }
+  function roadmapHTML() {
+    var r = state.result, rm = M.roadmap(r), zoneOpen = false;
+    var html = '<h3 class="r-h3">Your Detty December road map</h3>' +
+      '<p class="plan-intro">' + (rm.plans ? rm.plans + (rm.plans === 1 ? ' plan' : ' plans') + ' on real dates. Tap <b>Swap</b> for something similar or <b>✕</b> to drop it, and watch your sapa date move.'
+        : 'Nothing planned yet. An indoor December still costs money: food, rides and family.') + '</p>';
+    rm.weeks.forEach(function (w, wi) {
+      html += '<section class="rm-week"><h4 class="rm-week-h">' + (wi === 0 ? 'This week, ' : '') + esc(rangeLabel(w.from, w.to)) + '</h4><ol class="rm-days">';
+      w.days.forEach(function (d) {
+        if (d.zone && !zoneOpen) { zoneOpen = true; html += '<li class="rm-zone-start">Sapa zone from ' + esc(M.fmtDate(r.sapaDate)) + '. From here na indomie.</li>'; }
+        html += '<li class="rm-day' + (d.zone ? ' is-zone' : '') + '"><div class="rm-dhead"><span class="rm-date">' + esc(M.fmtDate(d.date)) + '</span>' +
+          '<span class="rm-left' + (d.left < 0 ? ' is-neg' : '') + '">' + esc(d.left < 0 ? money(-d.left) + ' short' : money(d.left) + ' left') + '</span></div><ul class="rm-items">' +
+          d.credits.map(function (c) { return '<li class="rm-item is-credit"><span class="rm-what">' + esc(c.label) + '</span><span class="rm-cost">+' + esc(money(c.amount)) + '</span></li>'; }).join('') +
+          d.entries.map(function (e) {
+            return '<li class="rm-item"><span class="rm-what">' + esc(e.label) + '</span><span class="rm-cost">' + (e.amount ? esc(money(e.amount)) : 'Free') + '</span>' +
+              '<span class="rm-acts">' + (e.swap ? '<button type="button" class="rm-btn" data-action="rm-swap" data-ref="' + refAttr(e.ref) + '">Swap</button>' : '') +
+              '<button type="button" class="rm-btn rm-x" data-action="rm-drop" data-ref="' + refAttr(e.ref) + '" aria-label="Drop ' + esc(e.label) + '">✕</button></span></li>';
+          }).join('') + '</ul>' +
+          (d.landfall ? '<p class="rm-land">Sapa lands here.</p>' : '') +
+          (d.other >= 1000 ? '<p class="rm-other">+ ' + esc(money(d.other)) + ' on rides, food and the rest</p>' : '') + '</li>';
+      });
+      if (!w.days.length) html += '<li class="rm-quiet">A quiet week. Food, rides and the rest still count.</li>';
+      html += '</ol><p class="rm-check' + (w.left < 0 ? ' is-neg' : '') + '">' + (w.left >= 0 ? 'Checkpoint: by ' + esc(M.fmtDate(w.to)) + ' you should still have <b>' + esc(money(w.left)) + '</b>.'
+        : 'By ' + esc(M.fmtDate(w.to)) + ' you’re <b>' + esc(money(-w.left)) + '</b> short.') + '</p></section>';
+    });
+    if (rm.january) html += '<section class="rm-week"><h4 class="rm-week-h">January, till ' + (r.payday ? 'payday' : 'the end of the month') + '</h4>' +
+      '<p class="rm-jan">' + rm.january.days + ' days of food and transport: <b>' + esc(money(rm.january.amount)) + '</b>.' + (rm.january.landfall ? ' Sapa lands ' + esc(M.fmtDate(r.sapaDate)) + '.' : '') + '</p>' +
+      '<p class="rm-check' + (rm.january.left < 0 ? ' is-neg' : '') + '">' + (rm.january.left >= 0 ? 'You end on <b>' + esc(money(rm.january.left)) + '</b>.' : 'You end <b>' + esc(money(-rm.january.left)) + '</b> short.') + '</p></section>';
+    html += '<div class="share-row two rm-share"><button class="btn btn-primary" data-action="rm-share" type="button">Share my road map</button>' +
+      '<button class="btn btn-quiet" data-action="rm-save" type="button">Save image</button></div>';
+    return html;
+  }
+  // Drop or swap one plan, re-run the forecast, say what it did
+  function roadmapChange(kind, el) {
+    var ref, sw = null, next;
+    try { ref = JSON.parse(el.getAttribute('data-ref')); } catch (e) { return; }
+    var prev = state.result;
+    if (kind === 'drop') next = M.roadmapRemove(state.a, ref, prev);
+    else {
+      sw = M.roadmapSwap(state.a, ref, OPTS, state.swapAvoid, prev);
+      if (!sw) { toast('Nothing close enough to swap in. Drop it instead?'); return; }
+      state.swapAvoid.push(sw.from); next = sw.answers;
+    }
+    state.a = next; state.result = M.forecast(next, OPTS); state.plan = null; state.tab = 'roadmap';
+    var line = M.reaction({ sapa: prev.sapaDate, damage: prev.damage }, { sapa: state.result.sapaDate, damage: state.result.damage });
+    var y = window.scrollY;
+    rebuildCard(); renderResults(); window.scrollTo(0, y);
+    toast((sw ? 'Swapped for ' + sw.name + '. ' : 'Dropped. ') + line);
+    submitStats(); rememberPlan();
+  }
+  function roadmapText() {
+    var r = state.result, n = M.roadmap(r).plans;
+    return 'my detty december road map: ' + n + (n === 1 ? ' plan' : ' plans') + (r.sapaDate ? ', and sapa lands ' + M.fmtDate(r.sapaDate).toLowerCase() + ' 😭' : ', and sapa no fit find me') + '. plan yours:';
+  }
+  function shareRoadmap(waited) {
+    if (!state.rmBlob && state.cardReady && waited !== true) { state.cardReady.then(function () { shareRoadmap(true); }); return; }
+    if (!state.rmCard) { toast('The road map is still drawing. Try again in a second.'); return; }
+    var file = null;
+    try { file = state.rmBlob ? new File([state.rmBlob], 'sapa-road-map.png', { type: 'image/png' }) : null; } catch (e) { file = null; }
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], text: roadmapText() + ' ' + groupLink() }).catch(function (e) { if (e && e.name !== 'AbortError') saveRoadmap(true); });
+      return;
+    }
+    saveRoadmap(true);
+  }
+  function saveRoadmap(waited) {
+    if (!state.rmCard && state.cardReady && waited !== true) { state.cardReady.then(function () { saveRoadmap(true); }); return; }
+    if (!state.rmCard) { toast('The road map is still drawing. Try again in a second.'); return; }
+    keepImage(state.rmCard, state.rmUrl, 'sapa-road-map.png', 'Your Detty December road map');
+  }
+
   // --- group chat tab ---
   function myEntry() { return state.a.name ? M.groupEntry(state.a.name, state.result) : null; }
   function groupEntries() {
@@ -1358,6 +1574,8 @@
       ? 'my detty december forecast says sapa lands ' + M.fmtDate(r.sapaDate).toLowerCase() + (r.daysBroke > 1 ? ' and i’m broke for ' + r.daysBroke + ' days' : '') + '. apparently i’m a “' + r.persona.name + '” and my december is ' + r.verdict.score + '% detty 😭 check yours:'
       : 'my detty december forecast: no sapa landfall, ' + money(r.left) + ' left at the end, ' + r.verdict.score + '% detty. “' + r.persona.name + '” behaviour. check yours:';
     if (forX && CFG.handle) t = t.replace('check yours:', 'check yours (via ' + CFG.handle + '):');
+    var c = state.checkin;
+    if (c && c.prevSapa && r.sapaDate && c.prevSapa !== r.sapaDate) t = 'sapa don move from ' + M.fmtDayMonth(c.prevSapa).toLowerCase() + ' to ' + M.fmtDayMonth(r.sapaDate).toLowerCase() + (r.sapaDate < c.prevSapa ? ' 😭 ' : ' 🙏 ') + t;
     return t;
   }
   function cardFile() { if (!state.cardBlob) return null; try { return new File([state.cardBlob], 'sapa-forecast.png', { type: 'image/png' }); } catch (e) { return null; } }
@@ -1365,18 +1583,39 @@
     if (!state.cardBlob && state.cardReady && waited !== true) { state.cardReady.then(function () { shareImage(true); }); return; }
     var file = cardFile();
     if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file], text: shareText(false) + ' ' + groupLink() }).catch(function (e) { if (e && e.name !== 'AbortError') saveImage(); });
+      navigator.share({ files: [file], text: shareText(false) + ' ' + groupLink() }).catch(function (e) { if (e && e.name !== 'AbortError') saveImage(true); });
       return;
     }
-    if (saveImage()) toast('Image saved. Post it on your status.');
+    saveImage(true);
   }
   function saveImage(waited) {
     if (!state.cardUrl && state.cardReady && waited !== true) { state.cardReady.then(function () { saveImage(true); }); return; }
     if (!state.cardUrl) { toast('The card is still drawing. Try again in a second.'); return; }
+    return keepImage(state.card, state.cardUrl, 'sapa-forecast.png', 'Your Sapa Forecast card');
+  }
+  // In Snapchat, Instagram and TikTok's own browsers a download goes nowhere, so the card opens full screen to press and hold.
+  function keepImage(canvas, url, filename, title) {
+    if (IN_APP && canvas) { showImage(canvas, title); return 'shown'; }
     var el = document.createElement('a');
-    el.href = state.cardUrl; el.download = 'sapa-forecast.png';
+    el.href = url; el.download = filename;
     document.body.appendChild(el); el.click(); el.remove();
+    toast('Image saved. Post it on your status.');
     return true;
+  }
+  function showImage(canvas, title) {
+    var old = document.querySelector('.overlay'); if (old) old.remove();
+    var src; try { src = canvas.toDataURL('image/jpeg', 0.9); } catch (e) { src = state.cardUrl; }
+    var o = document.createElement('div');
+    o.className = 'overlay'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', title);
+    o.innerHTML = '<div class="ov-inner"><p class="ov-title">Press and hold the picture, then save it</p>' +
+      '<p class="ov-sub">Then post it on your Snapchat story or WhatsApp status.</p><img class="ov-img" src="' + src + '" alt="' + esc(title) + '">' +
+      '<button class="btn btn-primary btn-block" data-close type="button">Done</button></div>';
+    var close = function () { o.remove(); document.removeEventListener('keydown', onKey); };
+    var onKey = function (e) { if (e.key === 'Escape') close(); };
+    o.addEventListener('click', function (e) { if (e.target === o || (e.target.hasAttribute && e.target.hasAttribute('data-close'))) close(); });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(o);
+    o.querySelector('[data-close]').focus();
   }
   function copyLink(link) {
     var done = function () { toast('Link copied. Send it to the group chat.'); };

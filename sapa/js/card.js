@@ -250,6 +250,86 @@
     return c;
   }
 
+  // ---------- the road map card: the big dates of their December, for a Snapchat story ----------
+  function renderRoadmap(res, rm, opts) {
+    opts = opts || {};
+    var W = 1080, H = 1920, P = 84, CW = W - P * 2;
+    var key = M.skyFor(res), sky = SKIES[key];
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var ctx = c.getContext('2d');
+    paintSky(ctx, W, H, key);
+    ctx.textBaseline = 'alphabetic';
+
+    ctx.fillStyle = sky.ink; ctx.textAlign = 'left';
+    font(ctx, 900, 66, FD); ctx.fillText('SAPA FORECAST', P, 150);
+    ctx.textAlign = 'right'; ctx.fillStyle = sky.soft;
+    font(ctx, 600, 30, FB); ctx.fillText('Detty December 2026, Lagos', W - P, 146);
+    ctx.textAlign = 'left';
+
+    // title
+    var name = (opts.name || '').trim();
+    var title = ((name ? name + '’s' : 'My') + ' Detty December').toUpperCase();
+    var tSize = 120;
+    font(ctx, 900, tSize, FD);
+    var tLines = wrap(ctx, title, CW);
+    while (tLines.length > 2 && tSize > 80) { tSize -= 8; font(ctx, 900, tSize, FD); tLines = wrap(ctx, title, CW); }
+    ctx.fillStyle = sky.ink;
+    var y = 300;
+    tLines.forEach(function (l, i) { ctx.fillText(l, P, y + i * tSize * 0.9); });
+    y += (tLines.length - 1) * tSize * 0.9 + 64;
+    ctx.fillStyle = sky.soft; font(ctx, 600, 38, FB);
+    ctx.fillText('Road map: ' + rm.plans + (rm.plans === 1 ? ' plan' : ' plans') + ' on real dates', P, y);
+    y += 54;
+
+    // the dates: all of them if they fit, otherwise the biggest ones, in date order
+    var all = [];
+    rm.weeks.forEach(function (w) { w.days.forEach(function (d) { d.entries.forEach(function (e) { all.push({ date: d.date, label: e.label, amount: e.amount, zone: d.zone }); }); }); });
+    // as many rows as fit above the landfall date and the footer
+    var rowH = 100, bigBlock = 60 + 190 + 70, footTop = H - 122 - 70;
+    var max = Math.max(3, Math.floor((footTop - bigBlock - y - 40 - (res.sapaDate ? 64 : 0)) / rowH));
+    var rows = all.length <= max ? all : all.slice().sort(function (p, q) { return q.amount - p.amount || (p.date < q.date ? -1 : 1); }).slice(0, max)
+      .sort(function (p, q) { return p.date < q.date ? -1 : p.date > q.date ? 1 : 0; });
+    var zoneAt = -1;
+    rows.forEach(function (r, i) { if (r.zone && zoneAt === -1) zoneAt = i; });
+    var panelH = Math.max(1, rows.length) * rowH + (zoneAt !== -1 ? 64 : 0) + 40;
+    ctx.fillStyle = sky.panel; rrect(ctx, P - 24, y, CW + 48, panelH, 32); ctx.fill();
+    var ry = y + 20;
+    if (!rows.length) { ctx.fillStyle = sky.soft; font(ctx, 500, 38, FB); ctx.fillText('A quiet December. Food, rides and family.', P, ry + 64); }
+    rows.forEach(function (r, i) {
+      if (i === zoneAt) {
+        ctx.fillStyle = sky.accent; font(ctx, 900, 40, FD); ctx.fillText('SAPA ZONE', P, ry + 46);
+        ctx.fillRect(P + ctx.measureText('SAPA ZONE ').width + 8, ry + 30, CW - ctx.measureText('SAPA ZONE ').width - 8, 4);
+        ry += 64;
+      }
+      var day = (r.date.slice(5, 7) === '01' ? M.fmtDayMonth(r.date) : M.fmtShort(r.date)).toUpperCase();
+      ctx.fillStyle = r.zone ? sky.accent : sky.ink; font(ctx, 900, 46, FD); ctx.fillText(day, P, ry + 64);
+      var amt = r.amount ? M.fmtNaira(r.amount) : 'FREE';
+      font(ctx, 800, 42, FD); ctx.textAlign = 'right'; ctx.fillText(amt, W - P, ry + 64);
+      var amtW = ctx.measureText(amt).width;
+      ctx.textAlign = 'left'; ctx.fillStyle = r.zone ? sky.accent : sky.ink; font(ctx, 600, 36, FB);
+      ctx.fillText(ellipsize(ctx, r.label, CW - 220 - amtW - 24), P + 200, ry + 62);
+      ry += rowH;
+    });
+    y += panelH + 90;
+
+    // the loud part
+    ctx.fillStyle = sky.ink; font(ctx, 600, 42, FB);
+    ctx.fillText(res.sapaDate ? 'Sapa makes landfall' : 'No sapa landfall', P, y);
+    var big = res.sapaDate ? M.fmtDate(res.sapaDate).toUpperCase() : (M.fmtNaira(res.left) + ' LEFT').toUpperCase();
+    var bSize = fit(ctx, big, 900, FD, 200, 110, CW);
+    ctx.fillStyle = sky.accent; font(ctx, 900, bSize, FD);
+    ctx.fillText(big, P - 4, y + bSize * 0.9);
+
+    var fy = H - 122;
+    ctx.fillStyle = sky.ink; font(ctx, 900, 58, FD); ctx.fillText('PLAN YOURS', P, fy);
+    ctx.fillStyle = sky.soft; font(ctx, 600, 31, FB);
+    ctx.fillText(ellipsize(ctx, opts.url || '', CW), P, fy + 52);
+    ctx.textAlign = 'right'; font(ctx, 600, 31, FB);
+    ctx.fillText(opts.handle || '', W - P, fy - 4);
+    ctx.textAlign = 'left';
+    return c;
+  }
+
   // ---------- 1200x630 link preview ----------
   function renderOG() {
     var W = 1200, H = 630, P = 72;
@@ -275,5 +355,5 @@
     return c;
   }
 
-  root.SapaArt = { iconSVG: iconSVG, drawIcon: drawIcon, renderCard: renderCard, renderOG: renderOG, fontsReady: fontsReady, SKIES: SKIES };
+  root.SapaArt = { iconSVG: iconSVG, drawIcon: drawIcon, renderCard: renderCard, renderRoadmap: renderRoadmap, renderOG: renderOG, fontsReady: fontsReady, SKIES: SKIES };
 })(window);

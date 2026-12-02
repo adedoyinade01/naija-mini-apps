@@ -470,3 +470,65 @@ details.more summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .day-done { width: 100%; min-height: 46px; }
 .talk-tag.is-tip { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--fg-soft); }
 @media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
+
+/* the 30-second start: skip the rest from any exact step */
+.q-skip { display: block; margin: 12px auto 0; padding: 6px 4px; font-size: 15px; }
+
+/* coming back: how far now? */
+.checkin { background: var(--panel); border: 2px solid var(--danfo); border-radius: var(--r-lg); padding: 18px 18px 16px; margin-top: 18px; }
+.ci-kicker { margin: 0; font-weight: 700; color: var(--fg-soft); font-size: 15px; }
+.ci-title { font-family: var(--display); font-weight: 900; font-size: 46px; line-height: .95; text-transform: uppercase; margin: 4px 0 8px; }
+.ci-sub { margin: 0 0 14px; font-size: 16px; line-height: 1.4; }
+.checkin .q-legend { display: block; margin-top: 4px; }
+.checkin .btn { margin-top: 12px; }
+.ci-result { background: var(--danfo); color: var(--ink); border-radius: var(--r-md); padding: 14px 16px; margin: 0 0 16px; }
+.ci-result .r-label { font-size: 14px; }
+.ci-line { margin: 8px 0 0; font-size: 18px; font-weight: 650; line-height: 1.35; }
+.ci-result .talk-tag { background: var(--ink); color: var(--chalk); }
+.ci-move { margin: 10px 0 0; font-family: var(--display); font-weight: 900; font-size: 25px; line-height: 1.05; text-transform: uppercase; }
+.ci-result .fine { color: rgba(42,18,56,.8); }
+
+/* the 30-second version invites you to make it exact */
+.exact-cta { border: 2px dashed var(--line); border-radius: var(--r-md); padding: 14px 16px; margin-top: 14px; }
+.exact-text { margin: 6px 0 12px; font-size: 15.5px; color: var(--fg-soft); line-height: 1.4; }
+
+/* the road map: one card per day, weeks with a checkpoint, the sapa zone marked */
+.rm-week { margin-top: 18px; }
+.rm-week-h { font-family: var(--display); font-weight: 800; font-size: 20px; line-height: 1; margin: 0 0 8px; text-transform: uppercase; letter-spacing: .02em; color: var(--fg-soft); }
+.rm-days { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rm-day { background: var(--panel); border-radius: var(--r-md); padding: 10px 12px; }
+.rm-day.is-zone { box-shadow: inset 4px 0 0 var(--accent); }
+.rm-dhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.rm-date { font-family: var(--display); font-weight: 900; font-size: 21px; line-height: 1.1; }
+.rm-left { font-size: 13.5px; font-weight: 700; color: var(--fg-soft); white-space: nowrap; }
+.rm-left.is-neg { color: var(--accent); }
+.rm-items { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 8px; }
+.rm-item { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'what cost' 'acts acts'; gap: 4px 10px; align-items: baseline; }
+.rm-item.is-credit { grid-template-areas: 'what cost'; }
+.rm-what { grid-area: what; font-size: 15.5px; line-height: 1.35; font-weight: 600; }
+.rm-cost { grid-area: cost; font-family: var(--display); font-weight: 800; font-size: 18px; white-space: nowrap; }
+.rm-acts { grid-area: acts; display: flex; gap: 6px; }
+.rm-btn { border: 1.5px solid var(--line); background: none; color: var(--fg); border-radius: 999px; font: inherit; font-size: 13.5px; font-weight: 700; padding: 4px 12px; min-height: 34px; cursor: pointer; }
+.rm-btn:active { transform: scale(.97); }
+.rm-x { min-width: 42px; }
+.rm-other { margin: 6px 0 0; font-size: 13.5px; color: var(--fg-soft); }
+.rm-land { margin: 6px 0 0; font-weight: 800; color: var(--accent); }
+.rm-zone-start { background: var(--danfo); color: var(--ink); border-radius: var(--r-md); padding: 10px 12px; font-weight: 800; }
+.rm-quiet { font-size: 14.5px; color: var(--fg-soft); padding: 2px; }
+.rm-check { margin: 8px 2px 0; font-size: 14.5px; color: var(--fg-soft); }
+.rm-check b { color: var(--fg); }
+.rm-check.is-neg b { color: var(--accent); }
+.rm-jan { margin: 0; font-size: 15.5px; }
+.rm-share { margin-top: 20px; }
+
+/* sharing: Snapchat first, four buttons in two rows, and a name for the card */
+.share-row.four { grid-template-columns: 1fr 1fr; }
+.card-name { margin: 0 0 12px; }
+
+/* in Snapchat and other in-app browsers the card opens full screen to press and hold */
+.overlay { position: fixed; inset: 0; z-index: 50; background: rgba(14,11,43,.93); display: grid; place-items: center; overflow-y: auto;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); }
+.ov-inner { width: min(420px, 100%); display: grid; gap: 10px; text-align: center; color: var(--chalk); }
+.ov-title { margin: 0; font-family: var(--display); font-weight: 900; font-size: 28px; line-height: 1; text-transform: uppercase; }
+.ov-sub { margin: 0; font-size: 15px; opacity: .85; }
+.ov-img { width: 100%; max-height: 62vh; object-fit: contain; border-radius: 14px; -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto; }
