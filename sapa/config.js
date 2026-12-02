@@ -12,10 +12,10 @@ window.SAPA_CONFIG = {
   handle: '@Aded0yin_',
   creator: 'Adedoyin',
   creatorUrl: 'https://x.com/Aded0yin_',
-  homeUrl: '../',
+  homeUrl: 'https://adedoyinade01.github.io/naija-mini-apps/',
 
   // Share links point to whichever address someone opened the app on: github.io, the Cloudflare mirror
-  // (naija-mini-apps.adedoyinadeyoyin.workers.dev), a *.netlify.app or *.pages.dev mirror, or any custom domain
-  // listed here. That way the link works on their network too.
+  // (sapa.<subdomain>.workers.dev), a *.netlify.app or *.pages.dev mirror, or any custom domain listed here.
+  // That way the link works on their network too.
   mirrors: []
 };

@@ -1,0 +1,4 @@
+# Files that stay off the Cloudflare mirror (same format as .gitignore)
+.DS_Store
+README.md
+supabase/
