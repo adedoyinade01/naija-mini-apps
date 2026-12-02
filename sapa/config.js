@@ -15,7 +15,7 @@ window.SAPA_CONFIG = {
   homeUrl: 'https://adedoyinade01.github.io/naija-mini-apps/',
 
   // Share links point to whichever address someone opened the app on: github.io, the Cloudflare mirror
-  // (sapa.<subdomain>.workers.dev), a *.netlify.app or *.pages.dev mirror, or any custom domain listed here.
+  // (sapa.detty.workers.dev), a *.netlify.app or *.pages.dev mirror, or any custom domain listed here.
   // That way the link works on their network too.
   mirrors: []
 };

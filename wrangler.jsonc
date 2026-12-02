@@ -1,6 +1,6 @@
 {
   // Cloudflare mirror of Sapa Forecast: a second, short link for networks that can't open github.io.
-  // Cloudflare redeploys it on every push to main, at https://sapa.<your-subdomain>.workers.dev/
+  // Cloudflare redeploys it on every push to main, at https://sapa.detty.workers.dev/
   // "name" must match the Worker's name in the Cloudflare dashboard.
   "name": "sapa",
   "compatibility_date": "2026-11-30",

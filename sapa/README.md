@@ -69,12 +69,13 @@ node --test tests/sapa.test.js
 
 ## A second address for networks that can't reach GitHub Pages
 
-Some Nigerian mobile networks have trouble reaching certain hosting providers, so the app is also served free on Cloudflare Workers, at a short link of the form `https://sapa.<subdomain>.workers.dev/`.
+Some Nigerian mobile networks have trouble reaching certain hosting providers, so the app is also served free on Cloudflare Workers, at a short link: https://sapa.detty.workers.dev/
 
 - Cloudflare is connected to this GitHub repo and redeploys on every push to `main`.
 - `wrangler.jsonc` at the repo root tells Cloudflare to serve just the `sapa` folder as a plain static site, at the root of the link.
 - `sapa/.assetsignore` keeps the README and the database setup off the mirror.
-- The short name comes from two parts: the Worker is called `sapa`, and the account's workers.dev subdomain is set in the Cloudflare dashboard (Workers & Pages, then Change next to the subdomain).
+- The short name comes from two parts: the Worker is called `sapa`, and the account's workers.dev subdomain is `detty` (set in the Cloudflare dashboard: Workers & Pages, then the pencil next to Subdomain).
+- Link previews use the picture from the Cloudflare link, so they load on networks that block github.io too.
 
 Share links use whichever address the person opened, and the admin dashboard shows the mirror as "Cloudflare mirror". For a custom domain, add it to `mirrors` in `config.js`.
 
