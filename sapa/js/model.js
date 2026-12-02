@@ -215,7 +215,8 @@
       items[date].push(it);
     };
     // The road map's list of plans, free ones included (a settings table costs nothing but it's still a night out)
-    var agenda = [], placed = { owambe: [], jam: [], boat: [] }; // placed: every day the pools chose, even outside the window
+    // placed: every day the pools chose for a plan without dates, even outside the window, so pinDates can fix them
+    var agenda = [], placed = { owambe: [], jam: [], boat: [], club: {}, beach: { ilashe: [], bclub: [], tarkwa: [] }, shortlet: [] };
     var note = function (date, ref, label) { if (items[date]) agenda.push({ date: date, ref: ref, label: label }); };
     // A check-in re-runs the plan from today with the balance someone has now: one-off costs from before today are already paid
     var since = a.checkin && ISO_DAY.test(a.checkin.since || '') && a.checkin.since < start && !retro ? a.checkin.since : null;
@@ -277,6 +278,7 @@
       for (var k = 0; k < clubNights; k++) {
         var d = picked ? picked[k] : clubPool();
         if (!d) break;
+        if (!picked) (placed.club[id] = placed.club[id] || []).push(d);
         if (!items[d]) continue; // a picked night outside the forecast: before you land, or January on "December only"
         if (picked) (taken[d] = taken[d] || []).push(c.name);
         var cref = { k: 'club', id: id, d: d };
@@ -315,10 +317,10 @@
     var bp = plansOn(a, 'beach') ? (a.beachPlan || {}) : {};
     var beachPool = taker(CAL.beach);
     var BP = P.beach;
-    // Picked days are used as they are; older plans without dates still get Sundays and holidays.
+    // Picked days are used as they are; "not sure of the dates" (and older plans) get Sundays and holidays.
     var beachDay = function (k, i, name) {
       var p = pickedDays(bp[k + 'Dates']);
-      if (!p) return beachPool();
+      if (!p) { var pd = beachPool(); if (pd) placed.beach[k].push(pd); return pd; }
       if (p[i] && items[p[i]]) (taken[p[i]] = taken[p[i]] || []).push(name);
       return p[i];
     };
@@ -362,7 +364,7 @@
     }
 
     // Boat cruise
-    var boatTrips = plansOn(a, 'boat') && a.boatKind ? clampInt(a.boatTrips, 0, 4, 1) : 0;
+    var boatTrips = plansOn(a, 'boat') && a.boatKind ? clampInt(a.boatTrips, 0, 8, 1) : 0;
     var boatPool = taker(CAL.boat), boatPins = pickedDays(a.boatDates) || [];
     boatPins.slice(0, boatTrips).forEach(function (d) { if (items[d]) mark(d, true, false); });
     for (var bt = 0; bt < boatTrips; bt++) {
@@ -409,8 +411,13 @@
     var slShareMine = Math.min(shares(a), slPeople) / slPeople;
     var nights = [];
     if (travelling(a) && a.stay === 'shortlet') nights = days.filter(function (d) { return d < dettyEnd; });
-    else if (!travelling(a) && plansOn(a, 'shortlet') && Array.isArray(a.slNights)) {
-      nights = a.slNights.filter(function (d) { return typeof d === 'string' && inRange(d) && d < dettyEnd; }).sort()
+    else if (!travelling(a) && plansOn(a, 'shortlet')) {
+      var slList = Array.isArray(a.slNights) ? a.slNights : null;
+      if (!slList && a.slCount > 0) { // "not sure of the nights yet": the big weekend first, then Christmas, then crossover
+        slList = (CAL.shortlet || []).filter(function (d) { return d >= start && d < dettyEnd; }).slice(0, clampInt(a.slCount, 0, 20, 0));
+        placed.shortlet = slList.slice();
+      }
+      if (slList) nights = slList.filter(function (d) { return typeof d === 'string' && inRange(d) && d < dettyEnd; }).sort()
         .filter(function (d, i, arr) { return arr.indexOf(d) === i; });
     }
     if (travelling(a) && a.stay === 'hotel') {
@@ -811,10 +818,13 @@
     if (plansOn(a, 'jams') && a.jamDrink === 'buy' && a.jams > 0) add('jamdrink', 'Street jams: bring your own bottle instead of buying there', 0.7, function (x) { x.jamDrink = 'byob'; return x; });
     if (plansOn(a, 'jams') && a.jams > 1) add('jamnum', plural(a.jams - 1, 'street jam') + ' instead of ' + o.jams, 1.2, function (x) { x.jams -= 1; return x; });
 
-    if (!travelling(a) && plansOn(a, 'shortlet') && Array.isArray(a.slNights) && a.slNights.length) {
-      var pricey = a.slNights.slice().sort(function (p, q) { return shortletRate(1, 'lekki', q) - shortletRate(1, 'lekki', p) || (p < q ? 1 : -1); })[0];
-      var origN = (o.slNights || []).length;
-      add('slnights', 'Shortlet: ' + plural(a.slNights.length - 1, 'night') + ' instead of ' + origN, 1.5, function (x) { x.slNights = x.slNights.filter(function (d) { return d !== pricey; }); return x; });
+    var slDated = Array.isArray(a.slNights), slN = slDated ? a.slNights.length : clampInt(a.slCount, 0, 20, 0);
+    if (!travelling(a) && plansOn(a, 'shortlet') && slN) {
+      var origN = Array.isArray(o.slNights) ? o.slNights.length : clampInt(o.slCount, 0, 20, 0);
+      if (slDated) {
+        var pricey = a.slNights.slice().sort(function (p, q) { return shortletRate(1, 'lekki', q) - shortletRate(1, 'lekki', p) || (p < q ? 1 : -1); })[0];
+        add('slnights', 'Shortlet: ' + plural(slN - 1, 'night') + ' instead of ' + origN, 1.5, function (x) { x.slNights = x.slNights.filter(function (d) { return d !== pricey; }); return x; });
+      } else if (slN > 1) add('slnights', 'Shortlet: ' + plural(slN - 1, 'night') + ' instead of ' + origN, 1.5, function (x) { x.slCount -= 1; return x; });
       if ((a.slShare || 1) < 6) add('slshare', 'Shortlet: split it ' + ((a.slShare || 1) + 1) + ' ways instead of ' + (o.slShare || 1), 1, function (x) { x.slShare = (x.slShare || 1) + 1; return x; });
       if ((a.slBeds || 1) > 1) add('slbeds', 'Shortlet: ' + (a.slBeds - 1) + '-bed instead of ' + (o.slBeds || 1) + '-bed', 1.1, function (x) { x.slBeds -= 1; return x; });
       if (AREA_DOWN[a.slArea]) add('slarea', 'Shortlet in ' + AREA_NAME[AREA_DOWN[a.slArea]] + ' instead of ' + AREA_NAME[o.slArea || 'lekki'], 1.2, function (x) { x.slArea = AREA_DOWN[x.slArea]; return x; });
@@ -1063,10 +1073,12 @@
     return (text + tail).length > 280 ? text.slice(0, 280 - tail.length - 1) + '…' + tail : text + tail;
   }
 
-  // ---------- the 30-second forecast: a whole December from a vibe ----------
-  // Four answers (crew, money, vibe, how long it must last) become a full plan on real dates. The vibe says how hard
-  // you go, the wallet says at what price: a Detty month on ₦200k is Tarkwa and a split table, on ₦5m it's Quilox.
+  // ---------- how detty: the everyday style of a December, from one answer ----------
+  // The vibe never picks plans: people pick their own shows, clubs and beach days. It fills in how they live around
+  // them (rides, food, outfits, grooming, black tax, the nights nobody plans) at the price their wallet suggests,
+  // and they change any of it on the everyday screen.
   var VIBES = ['calm', 'steady', 'detty', 'odogwu'];
+  var VIBE_NAMES = { calm: 'Calm', steady: 'Steady', detty: 'Detty', odogwu: 'Odogwu' };
   function walletLevel(n) { return n < 250000 ? 0 : n < 800000 ? 1 : n < 3000000 ? 2 : n < 10000000 ? 3 : 4; }
   function planStart(a, opts) {
     var t = (opts && opts.today) || todayLagos(), s = t > D.season.start ? t : D.season.start;
@@ -1074,92 +1086,9 @@
     return s;
   }
   function openDate(e, start) { for (var i = 0; i < e.dates.length; i++) if (e.dates[i] >= start && e.dates[i] <= D.season.dettyEnd) return e.dates[i]; return null; }
-  // club nights per vibe and wallet level: [club, nights, who pays, split, table, mint, bundles, parade]
-  var VIBE_CLUBS = {
-    calm: [[], [], [], [], []],
-    steady: [[], [['redroom', 1, 'split', 5]], [['hotbox', 1, 'split', 4]], [['dna', 1, 'split', 3]], [['quilox', 1, 'split', 3]]],
-    detty: [[['redroom', 1, 'split', 6]], [['hotbox', 1, 'split', 4], ['bayrock', 1, 'split', 4]], [['dna', 1, 'split', 3], ['library', 1, 'split', 3]],
-      [['quilox', 2, 'split', 2]], [['quilox', 1, 'alone'], ['vaniti', 1, 'split', 2]]],
-    odogwu: [[['hotbox', 2, 'split', 6]], [['dna', 2, 'split', 4], ['redroom', 1, 'split', 4]], [['quilox', 2, 'split', 3, 0, 200, 1], ['library', 1, 'split', 3]],
-      [['quilox', 2, 'alone', 0, 0, 200, 1], ['vaniti', 1, 'split', 2]], [['vaniti', 2, 'alone', 0, 1, 500, 1, true], ['quilox', 1, 'alone', 0, 1]]]
-  };
-  var VIBE_NIGHTS = ['2026-12-19', '2026-12-26', '2026-12-18', '2026-12-24', '2026-12-12', '2027-01-01', '2026-12-27', '2026-12-11', '2026-12-20',
-    '2027-01-02', '2026-12-05', '2026-12-04', '2026-12-23', '2026-12-22', '2026-12-30', '2026-12-29'];
-  function showScore(e, L) {
-    var t = e.tags, s = 0;
-    if (t.indexOf('headliner') !== -1) s += 6;
-    if (t.indexOf('intl') !== -1) s += 4;
-    if (t.indexOf('party') !== -1) s += 3;
-    if (t.indexOf('street') !== -1) s += L <= 1 ? 3 : 1;
-    if (t.indexOf('alte') !== -1) s += 1;
-    return s;
-  }
-  function vibeTier(e, vibe, L) {
-    var i = vibe === 'odogwu' ? (L >= 4 ? 2 : L >= 2 ? 1 : 0) : vibe === 'detty' && L >= 3 ? 1 : 0;
-    i = Math.min(i, e.tiers.length - 1);
-    while (i > 0 && /table|section/i.test(e.tiers[i][0])) i--; // nobody gets defaulted into a table share
-    return i;
-  }
-  function vibePlan(a, vibe, opts) {
+  function vibeStyle(a, vibe) {
     if (VIBES.indexOf(vibe) === -1) vibe = 'steady';
-    var b = clone(a), crew = crewOf(b), start = planStart(b, opts), end = D.season.dettyEnd;
-    var L = walletLevel(Math.max(0, toNaira(b.wallet, b.currency)));
-    var V = { calm: 0, steady: 1, detty: 2, odogwu: 3 }[vibe];
-    var busy = {};
-    var free = function (d) { return d >= start && d <= end && !busy[d]; };
-
-    // shows: the big names first, at a ticket the wallet can stand
-    var nShows = [1, 2, 4, 6][V], cap = [40000, 60000, 120000, Infinity, Infinity][L];
-    var events = D.events.map(function (e, i) { return { e: e, i: i, d: openDate(e, start) }; })
-      .filter(function (x) { return x.d && x.e.tiers[0][1] <= cap; })
-      .sort(function (x, y) { return showScore(y.e, L) - showScore(x.e, L) || x.i - y.i; });
-    b.picks = {};
-    events.forEach(function (x) {
-      if (Object.keys(b.picks).length >= nShows || !free(x.d)) return;
-      b.picks[x.e.id] = { tier: vibeTier(x.e, vibe, L), qty: crew.plusOne ? 2 : 1, free: !!crew.invited };
-      busy[x.d] = true;
-    });
-    b.noShows = !Object.keys(b.picks).length;
-
-    // club nights on the big nights, never on top of a show
-    b.clubs = {};
-    var nights = VIBE_NIGHTS; // New Year's Eve stays free for crossover night
-    VIBE_CLUBS[vibe][L].forEach(function (s) {
-      var c = CLUBS[s[0]]; if (!c) return;
-      var dates = [];
-      nights.forEach(function (d) { if (dates.length < s[1] && free(d)) { dates.push(d); busy[d] = true; } });
-      if (!dates.length) return;
-      var pay = crew.invited ? 'settings' : s[2];
-      b.clubs[c.id] = { dates: dates.sort(), n: dates.length, table: Math.min(s[4] || 0, c.tables.length - 1), pay: pay,
-        split: Math.max(s[3] || 4, crew.squad || 0), drinks: 0, parade: !!s[7] && pay !== 'settings', mint: crew.invited ? 0 : s[5] || 0, bundles: s[6] || 1 };
-    });
-
-    // beach days on Sundays and holidays
-    var beachDays = D.calendar.beach.filter(function (d) { return d >= start && d <= end; });
-    var takeBeach = function () { for (var i = 0; i < beachDays.length; i++) if (free(beachDays[i])) { busy[beachDays[i]] = true; return beachDays[i]; } return null; };
-    var bp = { tarkwa: 0, tarkwaDates: [], tarkwaLevel: [0, L >= 2 ? 1 : 0, L ? 1 : 0, 2][V], ilashe: 0, ilasheDates: [], ilasheRole: L >= 4 ? 'baller' : 'split', ilasheGroup: 10,
-      bclub: 0, bclubDates: [], bclubVenue: 'nautica', bclubMode: vibe === 'odogwu' && L >= 3 ? 'daybed' : 'entry', bclubSplit: 4 };
-    var want = vibe === 'calm' ? ['tarkwa'] : vibe === 'steady' ? [L >= 2 ? 'bclub' : 'tarkwa'] : vibe === 'detty' ? (L ? ['tarkwa', 'bclub'] : ['tarkwa', 'tarkwa']) : ['ilashe', 'bclub'];
-    want.forEach(function (k) { var d = takeBeach(); if (d) { bp[k + 'Dates'].push(d); bp[k + 'Dates'].sort(); bp[k] = bp[k + 'Dates'].length; } });
-    b.beachPlan = bp;
-
-    // a boat cruise for the big vibes
-    var boat = vibe === 'detty' ? [['ticket', 1], ['ticket', 1], ['allin', 1], ['private', 6], ['private', 6]][L]
-      : vibe === 'odogwu' ? [['allin', 1], ['allin', 1], ['private', 10], ['private', 6], ['private', 4]][L] : null;
-    b.boatKind = boat ? boat[0] : null; b.boatTrips = boat ? 1 : null; b.boatSplit = boat && boat[0] === 'private' ? boat[1] : null;
-
-    delete b.owambeDates; delete b.jamDates; delete b.boatDates; // a new vibe lays everything out fresh
-    b.jams = [0, 1, 2, 2][V]; b.jamDrink = vibe === 'odogwu' ? 'buy' : 'byob';
-    b.owambes = [1, 2, 2, 4][V]; b.owambeStyle = vibe === 'odogwu' ? (L >= 2 ? 'glam' : 'asoebi') : V && L >= 2 ? 'asoebi' : 'mine';
-    b.impromptu = [0, 1, 2.5, 5][V]; b.lateFood = ['never', 'sometimes', L >= 2 ? 'always' : 'sometimes', 'always'][V]; b.boredRuns = [0, 0, 1, 2][V];
-
-    // the Odogwu with real money takes a shortlet for the big weekend
-    b.slNights = [];
-    if (vibe === 'odogwu' && L >= 3 && !travelling(b)) {
-      b.slNights = ['2026-12-18', '2026-12-19'].filter(function (d) { return d >= start && d < end; });
-      b.slBeds = 2; b.slArea = L >= 4 ? 'vi' : 'lekki'; b.slShare = L >= 4 ? 1 : 2;
-    }
-
+    var b = clone(a), L = walletLevel(Math.max(0, toNaira(b.wallet, b.currency))), V = VIBES.indexOf(vibe);
     if (!travelling(b)) b.stay = L === 0 ? 'family' : 'home';
     else b.stay = b.stay || 'family';
     var home = b.stay === 'family' ? 'family' : (!travelling(b) || b.stay === 'home') ? 'home' : 'away';
@@ -1168,15 +1097,21 @@
     b.fits = ['repeat', L >= 2 ? 'big' : 'repeat', L >= 3 ? 'every' : L ? 'big' : 'repeat', L ? 'every' : 'big'][V];
     b.glam = ['none', 'fresh', L >= 3 ? 'full' : 'fresh', L >= 2 ? 'full' : 'fresh'][V];
     b.family = ['parents', L ? 'siblings' : 'parents', 'siblings', 'village'][V];
-    b.crossover = ['service', L >= 2 ? 'party' : L ? 'beach' : 'service', L ? 'party' : 'beach', 'party'][V];
     b.friend = vibe === 'odogwu' || (vibe === 'detty' && L >= 3) ? 'pay' : 'split';
     b.partnerGift = b.crew === 'couple' || b.crew === 'sponsored'
       ? ['vibes', L ? 'perfume' : 'vibes', L >= 2 ? 'staycation' : 'perfume', L >= 3 ? 'iphone' : L >= 2 ? 'staycation' : 'perfume'][V] : null;
-
-    var nBeach = bp.tarkwa + bp.ilashe + bp.bclub;
-    b.plans = { shows: !b.noShows, clubs: Object.keys(b.clubs).length > 0, beach: nBeach > 0, boat: !!boat, jams: b.jams > 0, owambe: b.owambes > 0, shortlet: b.slNights.length > 0 };
+    b.impromptu = [0, 1, 2.5, 5][V]; b.lateFood = ['never', 'sometimes', L >= 2 ? 'always' : 'sometimes', 'always'][V]; b.boredRuns = [0, 0, 1, 2][V];
     b.vibe = vibe;
     return b;
+  }
+  // What the plans themselves add up to, in the vibe's own words: "You said Detty. Your plans say Calm."
+  function plansVibe(r) {
+    var c = r.counts, t = r.totals, outings = c.shows + c.clubs + c.owambe + c.beach + c.boat + c.jams;
+    var spend = ['shows', 'clubs', 'mint', 'beach', 'boat', 'jams', 'owambe', 'crossover'].reduce(function (s, k) { return s + (t[k] || 0); }, 0);
+    if (r.clubTitle === 'odogwu' || c.mintBundles > 0 || spend >= 2500000) return 'odogwu';
+    if (outings >= 6 || spend >= 800000) return 'detty';
+    if (outings >= 3 || spend >= 200000) return 'steady';
+    return 'calm';
   }
 
   // ---------- the road map: a December you can read, week by week ----------
@@ -1212,8 +1147,9 @@
         amount: jan.reduce(function (s, d) { return s + d.spend; }, 0), landfall: !!r.sapaDate && r.sapaDate > dettyEnd } : null
     };
   }
-  // Pin the days the forecast gave owambes, boat cruises and street jams, so changing one plan never reshuffles the others,
-  // and a check-in knows which of them already happened. Pins someone already has are kept.
+  // Pin the days the forecast gave every plan that had no dates (owambes, boat cruises, street jams, and club nights,
+  // beach days and shortlet nights marked "not sure of the dates yet"), so changing one plan never reshuffles the
+  // others, and a check-in knows which of them already happened. Days someone picked are kept as they are.
   function pinDates(a, r) {
     var b = clone(a), got = { owambe: [], jam: [], boat: [] }, key = { owambe: 'owambeDates', jam: 'jamDates', boat: 'boatDates' };
     if (r && r.placed) Object.keys(got).forEach(function (k) { got[k] = (r.placed[k] || []).slice(); });
@@ -1222,6 +1158,16 @@
       var have = pickedDays(b[key[k]]) || [], all = have.concat(got[k].filter(function (d) { return have.indexOf(d) === -1; }));
       if (all.length) b[key[k]] = all.sort();
     });
+    var pl = (r && r.placed) || {};
+    Object.keys(pl.club || {}).forEach(function (id) {
+      var x = b.clubs && b.clubs[id];
+      if (x && !pickedDays(x.dates) && pl.club[id].length) { x.dates = pickedDays(pl.club[id]); x.n = x.dates.length; }
+    });
+    ['ilashe', 'bclub', 'tarkwa'].forEach(function (k) {
+      var bp = b.beachPlan, days = pl.beach && pl.beach[k];
+      if (bp && days && days.length && !pickedDays(bp[k + 'Dates'])) { bp[k + 'Dates'] = pickedDays(days); bp[k] = bp[k + 'Dates'].length; }
+    });
+    if (pl.shortlet && pl.shortlet.length && !Array.isArray(b.slNights)) b.slNights = pl.shortlet.slice().sort();
     return b;
   }
   // Drop one plan from the road map
@@ -1240,9 +1186,13 @@
     } else if (ref.k === 'beach') {
       var bp = b.beachPlan = b.beachPlan || {}, k = ref.b, list = pickedDays(bp[k + 'Dates']);
       if (list) { bp[k + 'Dates'] = list.filter(function (d) { return d !== ref.d; }); bp[k] = bp[k + 'Dates'].length; } else bp[k] = Math.max(0, clampInt(bp[k], 0, 8, 0) - 1);
+      if (!bp[k]) {
+        bp[k + 'On'] = false;
+        if (!['ilashe', 'bclub', 'tarkwa'].some(function (q) { return bp[q + 'On'] || (bp[q + 'On'] == null && beachCount(bp, q) > 0); })) off('beach');
+      }
     } else if (ref.k === 'boat') {
       if (ref.d && b.boatDates) b.boatDates = b.boatDates.filter(function (d) { return d !== ref.d; });
-      b.boatTrips = Math.max(0, clampInt(b.boatTrips, 0, 4, 1) - 1);
+      b.boatTrips = Math.max(0, clampInt(b.boatTrips, 0, 8, 1) - 1);
       if (!b.boatTrips) { b.boatKind = null; b.boatTrips = null; b.boatSplit = null; off('boat'); }
     } else if (ref.k === 'jam') {
       if (ref.d && b.jamDates) b.jamDates = b.jamDates.filter(function (d) { return d !== ref.d; });
@@ -1348,7 +1298,7 @@
     talk: talk, bestFix: bestFix, tickerLine: tickerLine, xPost: xPost,
     pickedDays: pickedDays, clubNightsCount: clubNightsCount, beachCount: beachCount,
     CLUB_RANK: CLUB_RANK, CLUB_TITLES: CLUB_TITLES, TITLE_ORDER: TITLE_ORDER, clubNight: clubNight, clubTable: clubTable, clubDrinks: clubDrinks, paradeCost: paradeCost,
-    VIBES: VIBES, walletLevel: walletLevel, vibePlan: vibePlan, planStart: planStart, refKey: refKey, roadmap: roadmap, roadmapRemove: roadmapRemove, pinDates: pinDates,
+    VIBES: VIBES, VIBE_NAMES: VIBE_NAMES, walletLevel: walletLevel, vibeStyle: vibeStyle, plansVibe: plansVibe, planStart: planStart, refKey: refKey, roadmap: roadmap, roadmapRemove: roadmapRemove, pinDates: pinDates,
     roadmapSwap: roadmapSwap, reaction: reaction, checkinLine: checkinLine
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
