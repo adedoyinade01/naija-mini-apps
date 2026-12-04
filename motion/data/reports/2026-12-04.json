@@ -1,0 +1,157 @@
+{
+ "biggestGain": {
+  "change": 1.5,
+  "driver": {
+   "change": 8.3,
+   "delta": 116742,
+   "fromRelease": null,
+   "kind": "song",
+   "new": false,
+   "title": "Dai Dai"
+  },
+  "from": 40500000,
+  "gained": 600000,
+  "group": "mainstream",
+  "name": "Burna Boy",
+  "to": 41100000
+ },
+ "days": 7,
+ "drops": [],
+ "end": "2026-12-04",
+ "meterMoves": [],
+ "note": null,
+ "songs": [
+  {
+   "artist": "Mavo",
+   "daily": 142104,
+   "feature": true,
+   "gained": 1136832,
+   "group": "UG",
+   "title": "Big Bum Bum"
+  },
+  {
+   "artist": "Burna Boy",
+   "daily": 1525400,
+   "feature": true,
+   "gained": 10927379,
+   "group": "mainstream",
+   "title": "Dai Dai"
+  },
+  {
+   "artist": "Wizkid",
+   "daily": 1536733,
+   "feature": true,
+   "gained": 10240387,
+   "group": "mainstream",
+   "title": "One Dance"
+  }
+ ],
+ "start": "2026-11-27",
+ "thread": [
+  "MOTION REPORT 📈 27 nov – 4 dec\n\nwho moved in naija music this week, measured daily on spotify 🧵",
+  "top movers this week:\n\n1. scottyolorin +18.3% (+130K)\n2. Fimi +7.2% (+2.6K)\n3. Zaylevelten +6.7% (+49K)\n4. Egertton +6.6% (+21K)\n5. Olamide +4.4% (+200K)",
+  "songs of the week 🎵\n\nUG:\n• \"Big Bum Bum\" (Mavo feature): +1.1M plays\n\nmainstream:\n• \"Dai Dai\" (Burna Boy feature): +10.9M plays\n• \"One Dance\" (Wizkid feature): +10.2M plays",
+  "name to watch 👀 Aibrid: on 7 songs with 2 UG acts and nobody's talking about it",
+  "full numbers, every artist, updated every morning 👇"
+ ],
+ "title": "Motion Report · 27 Nov – 4 Dec",
+ "topMovers": [
+  {
+   "change": 18.3,
+   "driver": {
+    "date": "2026-11-20",
+    "kind": "likely",
+    "title": "GLACIER BOY",
+    "type": "album"
+   },
+   "from": 707700,
+   "gained": 129500,
+   "group": "UG",
+   "name": "scottyolorin",
+   "to": 837200
+  },
+  {
+   "change": 7.2,
+   "driver": null,
+   "from": 36100,
+   "gained": 2600,
+   "group": "UG",
+   "name": "Fimi",
+   "to": 38700
+  },
+  {
+   "change": 6.7,
+   "driver": {
+    "date": "2026-11-20",
+    "kind": "likely",
+    "title": "Guap Up",
+    "type": "single"
+   },
+   "from": 738000,
+   "gained": 49100,
+   "group": "UG",
+   "name": "Zaylevelten",
+   "to": 787100
+  },
+  {
+   "change": 6.6,
+   "driver": {
+    "date": "2026-11-19",
+    "kind": "likely",
+    "title": "Big Professor",
+    "type": "single"
+   },
+   "from": 325000,
+   "gained": 21300,
+   "group": "UG",
+   "name": "Egertton",
+   "to": 346300
+  },
+  {
+   "change": 4.4,
+   "driver": {
+    "date": "2026-11-16",
+    "kind": "likely",
+    "title": "Time and Space",
+    "type": "album"
+   },
+   "from": 4500000,
+   "gained": 200000,
+   "group": "mainstream",
+   "name": "Olamide",
+   "to": 4700000
+  }
+ ],
+ "watch": [
+  {
+   "id": "6eGNSDjuuUepYdy32k1zXS",
+   "latest": "2026-10-28",
+   "name": "Aibrid",
+   "tracks": 7,
+   "with": [
+    "Kobilou",
+    "scottyolorin"
+   ]
+  },
+  {
+   "id": "5CSSzEHLGMcRVwq340BpHl",
+   "latest": "2026-10-21",
+   "name": "Zen Univrse",
+   "tracks": 7,
+   "with": [
+    "DaveTheOracle",
+    "scottyolorin"
+   ]
+  },
+  {
+   "id": "15GgEOJiFyjQm4tZ4D7qih",
+   "latest": "2026-11-05",
+   "name": "Cruel Santino",
+   "tracks": 6,
+   "with": [
+    "Mavo",
+    "Zaylevelten"
+   ]
+  }
+ ]
+}
