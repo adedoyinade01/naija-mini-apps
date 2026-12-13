@@ -2,7 +2,7 @@
  "artists": [
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "Dai Dai - SPINALL Remix",
@@ -102,22 +102,17 @@
     }
    ],
    "comparison": "#1 of 29 artists we track",
-   "dailyChange": 6.0,
-   "dailyStreams": 6216302,
+   "dailyChange": -8.7,
+   "dailyStreams": 6636292,
    "debate": null,
-   "driver": {
-    "date": "2026-11-19",
-    "kind": "likely",
-    "title": "Bigger (from GTAVI: The Album)",
-    "type": "single"
-   },
-   "gainedPerDay": 71429,
+   "driver": null,
+   "gainedPerDay": -28571,
    "group": "mainstream",
    "id": "3wcj11K77LjEY1PkEazffa",
    "image": "https://i.scdn.co/image/ab6761610000e5ebb4e44d0f4e3e47af2cf06f3f",
-   "listeners": 40900000,
-   "listenersChange": 1.2,
-   "listenersGained": 500000,
+   "listeners": 41100000,
+   "listenersChange": -0.5,
+   "listenersGained": -200000,
    "meter": null,
    "name": "Burna Boy",
    "series": [
@@ -170,40 +165,95 @@
      "2026-12-02",
      40900000,
      6216302
+    ],
+    [
+     "2026-12-03",
+     41000000,
+     6577323
+    ],
+    [
+     "2026-12-04",
+     41100000,
+     6912625
+    ],
+    [
+     "2026-12-05",
+     41200000,
+     7156416
+    ],
+    [
+     "2026-12-06",
+     41300000,
+     7264714
+    ],
+    [
+     "2026-12-07",
+     41300000,
+     7132576
+    ],
+    [
+     "2026-12-08",
+     41300000,
+     7132576
+    ],
+    [
+     "2026-12-09",
+     41200000,
+     6551997
+    ],
+    [
+     "2026-12-10",
+     41200000,
+     6551997
+    ],
+    [
+     "2026-12-11",
+     41200000,
+     6490967
+    ],
+    [
+     "2026-12-12",
+     41100000,
+     6547352
+    ],
+    [
+     "2026-12-13",
+     41100000,
+     6636292
     ]
    ],
    "songs": {
     "charting": true,
     "features": [
      {
-      "change": -1.5,
-      "daily": 142037,
+      "change": -1.3,
+      "daily": 177462,
       "feature": true,
-      "gained": 1134872,
+      "gained": 1038194,
       "id": "6KFWubocLBhrLs31RpEdR9",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Location (feat. Burna Boy)",
-      "total": 749688214
+      "total": 751579490
      },
      {
-      "change": -3.2,
-      "daily": 1509230,
+      "change": -19.0,
+      "daily": 1390223,
       "feature": true,
-      "gained": 11050745,
+      "gained": 8853064,
       "id": "0kosUz0jePvjiz4ctmR6wL",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Dai Dai",
-      "total": 602741156
+      "total": 619288446
      },
      {
-      "change": -3.1,
-      "daily": 73267,
+      "change": 0.0,
+      "daily": 65848,
       "feature": true,
-      "gained": 512872,
+      "gained": 0,
       "id": "4QPEwDdOMhY7rNS05mTyMR",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Own It (feat. Ed Sheeran & Burna Boy)",
-      "total": 419879247
+      "total": 420340183
      }
     ],
     "latest": {
@@ -218,69 +268,69 @@
     },
     "top": [
      {
-      "change": 2.1,
-      "daily": 192893,
+      "change": -10.9,
+      "daily": 217749,
       "feature": false,
-      "gained": 1507095,
+      "gained": 1315181,
       "id": "4LPNkxES0zCGn6S2Y1vmJN",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Last Last",
-      "total": 627204290
+      "total": 629638502
      },
      {
-      "change": 2.7,
-      "daily": 200918,
+      "change": 2.5,
+      "daily": 249434,
       "feature": false,
-      "gained": 1567186,
+      "gained": 1338564,
       "id": "1zIk8RJEKGvoH4FioFnGyJ",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "On the Low",
-      "total": 445674361
+      "total": 448141436
      },
      {
-      "change": -6.9,
-      "daily": 87019,
+      "change": -6.5,
+      "daily": 104445,
       "feature": false,
-      "gained": 713839,
+      "gained": 611854,
       "id": "4N7AXHRMQYh9GHQd5hE6NP",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "For My Hand (feat. Ed Sheeran)",
-      "total": 391247230
+      "total": 392380387
      },
      {
-      "change": -0.0,
-      "daily": 140384,
+      "change": -12.8,
+      "daily": 149277,
       "feature": false,
-      "gained": 1084390,
+      "gained": 923902,
       "id": "2lEl1iNGpz9r2B7R5BqXSD",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Ye",
-      "total": 347283642
+      "total": 348991722
      },
      {
-      "change": -13.2,
-      "daily": 100185,
+      "change": -5.9,
+      "daily": 122689,
       "feature": false,
-      "gained": 830321,
+      "gained": 733625,
       "id": "4RoKNqyZ9622tcAeNPNv5k",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "City Boys",
-      "total": 298559224
+      "total": 299891198
      }
     ]
    },
    "status": {
-    "icon": "▲",
-    "key": "growing",
-    "label": "Moving",
-    "text": "moving"
+    "icon": "▼",
+    "key": "dipping",
+    "label": "Slowing",
+    "text": "slowing slightly"
    },
-   "summary": "40.9M monthly listeners · #1 of 29 artists we track · up 1.2% since 25 Nov (+500K listeners)",
-   "totalStreams": 11346511932
+   "summary": "41.1M monthly listeners · #1 of 29 artists we track · down 0.5% since 6 Dec (-200K listeners)",
+   "totalStreams": 11425833740
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "Hold Me",
@@ -380,22 +430,24 @@
     }
    ],
    "comparison": "#2 of 29 artists we track",
-   "dailyChange": -7.8,
-   "dailyStreams": 4677111,
+   "dailyChange": -8.3,
+   "dailyStreams": 5103049,
    "debate": null,
    "driver": {
-    "date": "2026-11-20",
-    "kind": "likely",
-    "title": "E-Mortal Boy",
-    "type": "single"
+    "change": 13.0,
+    "delta": 60049,
+    "fromRelease": null,
+    "kind": "song",
+    "new": false,
+    "title": "Calm Down (with Selena Gomez)"
    },
-   "gainedPerDay": 71429,
+   "gainedPerDay": 28571,
    "group": "mainstream",
    "id": "46pWGuE3dSwY3bMMXGBvVS",
    "image": "https://i.scdn.co/image/ab6761610000e5ebd3c02a2a399fade619a9ae5c",
-   "listeners": 27300000,
-   "listenersChange": 1.9,
-   "listenersGained": 500000,
+   "listeners": 27800000,
+   "listenersChange": 0.7,
+   "listenersGained": 200000,
    "meter": null,
    "name": "Rema",
    "series": [
@@ -448,40 +500,95 @@
      "2026-12-02",
      27300000,
      4677111
+    ],
+    [
+     "2026-12-03",
+     27300000,
+     5142719
+    ],
+    [
+     "2026-12-04",
+     27400000,
+     5417698
+    ],
+    [
+     "2026-12-05",
+     27500000,
+     5518569
+    ],
+    [
+     "2026-12-06",
+     27600000,
+     5567106
+    ],
+    [
+     "2026-12-07",
+     27800000,
+     5370515
+    ],
+    [
+     "2026-12-08",
+     27800000,
+     5370515
+    ],
+    [
+     "2026-12-09",
+     27900000,
+     5073924
+    ],
+    [
+     "2026-12-10",
+     27900000,
+     5073924
+    ],
+    [
+     "2026-12-11",
+     27800000,
+     4994511
+    ],
+    [
+     "2026-12-12",
+     27800000,
+     4948705
+    ],
+    [
+     "2026-12-13",
+     27800000,
+     5103049
     ]
    ],
    "songs": {
     "charting": true,
     "features": [
      {
-      "change": -4.7,
-      "daily": 161225,
+      "change": -11.6,
+      "daily": 175398,
       "feature": true,
-      "gained": 1155872,
+      "gained": 1066767,
       "id": "1lZI1Dt20u4EsIwLmwiTII",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Soweto - Sped Up",
-      "total": 304849214
+      "total": 306846371
      },
      {
-      "change": -27.2,
-      "daily": 65219,
+      "change": -13.7,
+      "daily": 71477,
       "feature": true,
-      "gained": 482738,
+      "gained": 420925,
       "id": "62xla8336vUnmxTWNzCfRt",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "BUBALU",
-      "total": 268374133
+      "total": 269181242
      },
      {
-      "change": -22.6,
-      "daily": 560038,
+      "change": -9.7,
+      "daily": 779813,
       "feature": true,
-      "gained": 3866632,
+      "gained": 4619927,
       "id": "4Z5KKoBGxpJo8YbDcGQXd5",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Secondhand (feat. Rema)",
-      "total": 219026269
+      "total": 227497688
      }
     ],
     "latest": {
@@ -496,54 +603,54 @@
     },
     "top": [
      {
-      "change": -11.7,
-      "daily": 442232,
+      "change": -1.4,
+      "daily": 523223,
       "feature": false,
-      "gained": 3051208,
+      "gained": 2826277,
       "id": "1s7oOCT8vauUh01PbJD6ps",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Calm Down (with Selena Gomez)",
-      "total": 1997122485
+      "total": 2002497501
      },
      {
-      "change": -1.7,
-      "daily": 159275,
+      "change": -6.4,
+      "daily": 185172,
       "feature": false,
-      "gained": 1088922,
+      "gained": 1051396,
       "id": "64B8ewx0cEcn6UHwDm33Gm",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Calm Down",
-      "total": 770519836
+      "total": 772497246
      },
      {
-      "change": -4.9,
-      "daily": 109727,
+      "change": -4.5,
+      "daily": 127712,
       "feature": false,
-      "gained": 729755,
+      "gained": 729705,
       "id": "0h1bZv4IoNi4Fx7zu6XM7b",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Soundgasm",
-      "total": 250779306
+      "total": 252137555
      },
      {
-      "change": -11.6,
-      "daily": 97487,
+      "change": 4.5,
+      "daily": 124090,
       "feature": false,
-      "gained": 660744,
+      "gained": 676170,
       "id": "1iBWjQ9af9NnUd5xnQDB3k",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Charm",
-      "total": 219957395
+      "total": 221193378
      },
      {
-      "change": -12.4,
-      "daily": 61836,
+      "change": -7.2,
+      "daily": 72530,
       "feature": false,
-      "gained": 414148,
+      "gained": 422941,
       "id": "0SjQBdIddPvKSWxr8vk6QX",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Dumebi",
-      "total": 203123160
+      "total": 203908374
      }
     ]
    },
@@ -553,12 +660,12 @@
     "label": "Moving",
     "text": "moving"
    },
-   "summary": "27.3M monthly listeners · #2 of 29 artists we track · up 1.9% since 25 Nov (+500K listeners)",
-   "totalStreams": 6950115872
+   "summary": "27.8M monthly listeners · #2 of 29 artists we track · up 0.7% since 6 Dec (+200K listeners)",
+   "totalStreams": 7006976794
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "Santa",
@@ -658,17 +765,17 @@
     }
    ],
    "comparison": "#3 of 29 artists we track",
-   "dailyChange": -2.9,
-   "dailyStreams": 2842514,
+   "dailyChange": 0.2,
+   "dailyStreams": 2812010,
    "debate": null,
    "driver": null,
-   "gainedPerDay": -14286,
+   "gainedPerDay": -100000,
    "group": "mainstream",
    "id": "3ZpEKRjHaHANcpk10u6Ntq",
    "image": "https://i.scdn.co/image/ab6761610000e5ebc2074e9ac0e35662936cde67",
-   "listeners": 18500000,
-   "listenersChange": -0.5,
-   "listenersGained": -100000,
+   "listeners": 17600000,
+   "listenersChange": -3.8,
+   "listenersGained": -700000,
    "meter": null,
    "name": "Ayra Starr",
    "series": [
@@ -721,40 +828,95 @@
      "2026-12-02",
      18500000,
      2842514
+    ],
+    [
+     "2026-12-03",
+     18500000,
+     2842514
+    ],
+    [
+     "2026-12-04",
+     18500000,
+     2575474
+    ],
+    [
+     "2026-12-05",
+     18500000,
+     2805802
+    ],
+    [
+     "2026-12-06",
+     18300000,
+     2805802
+    ],
+    [
+     "2026-12-07",
+     18200000,
+     2838171
+    ],
+    [
+     "2026-12-08",
+     18100000,
+     2838171
+    ],
+    [
+     "2026-12-09",
+     17900000,
+     2584356
+    ],
+    [
+     "2026-12-10",
+     17900000,
+     2584356
+    ],
+    [
+     "2026-12-11",
+     17800000,
+     2584356
+    ],
+    [
+     "2026-12-12",
+     17700000,
+     2812010
+    ],
+    [
+     "2026-12-13",
+     17600000,
+     2812010
     ]
    ],
    "songs": {
     "charting": true,
     "features": [
      {
-      "change": -5.4,
-      "daily": 350272,
+      "change": 5.0,
+      "daily": 300141,
       "feature": true,
-      "gained": 2192333,
+      "gained": 1704828,
       "id": "6a9Z1jUms915w4O7N1PxjY",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Santa",
-      "total": 966725503
+      "total": 969898902
      },
      {
-      "change": -0.8,
-      "daily": 78414,
+      "change": 12.4,
+      "daily": 89542,
       "feature": true,
-      "gained": 467135,
+      "gained": 491611,
       "id": "4AxG1T6UJJ4xCX4Wz6JDLG",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "People (feat. Ayra Starr & Omah Lay)",
-      "total": 177445806
+      "total": 178318484
      },
      {
-      "change": -3.9,
-      "daily": 293261,
+      "change": -2.3,
+      "daily": 290922,
       "feature": true,
-      "gained": 1697532,
+      "gained": 1770103,
       "id": "1SgQOAxmkXQOboaBqaOjjZ",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "BOOMPALA (feat. Ayra Starr)",
-      "total": 110995547
+      "total": 114196173
      }
     ],
     "latest": {
@@ -769,69 +931,69 @@
     },
     "top": [
      {
-      "change": 0.2,
-      "daily": 228002,
+      "change": 2.3,
+      "daily": 233144,
       "feature": false,
-      "gained": 1357982,
+      "gained": 1363663,
       "id": "1xs8bOvm3IzEYmcLJVOc34",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Rush",
-      "total": 598671008
+      "total": 601104136
      },
      {
-      "change": -3.6,
-      "daily": 110474,
+      "change": 0.7,
+      "daily": 117794,
       "feature": false,
-      "gained": 661030,
+      "gained": 694809,
       "id": "4GXW3Ne1jzdORKHvHjK31V",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Commas",
-      "total": 189798225
+      "total": 191029911
      },
      {
-      "change": 7.0,
-      "daily": 81786,
+      "change": 7.5,
+      "daily": 94008,
       "feature": false,
-      "gained": 495175,
+      "gained": 517723,
       "id": "1A1ifX8sWzelNpkL5PxcHT",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Last Heartbreak Song (feat. Giveon)",
-      "total": 128543639
+      "total": 129464103
      },
      {
-      "change": -14.3,
-      "daily": 38657,
+      "change": 30.6,
+      "daily": 51031,
       "feature": false,
-      "gained": 243805,
+      "gained": 259241,
       "id": "6RALexvW509Dy9kppmNiKT",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Bloody Samaritan",
-      "total": 126013179
+      "total": 126452461
      },
      {
-      "change": -10.8,
-      "daily": 43580,
+      "change": -7.9,
+      "daily": 40856,
       "feature": false,
-      "gained": 282310,
+      "gained": 253740,
       "id": "6VX4hVDmDMfClxp6EwDNQP",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Bad Vibes (feat. Seyi Vibez)",
-      "total": 84788637
+      "total": 85243401
      }
     ]
    },
    "status": {
     "icon": "▼",
-    "key": "dipping",
+    "key": "falling",
     "label": "Slowing",
-    "text": "slowing slightly"
+    "text": "slowing down"
    },
-   "summary": "18.5M monthly listeners · #3 of 29 artists we track · down 0.5% since 25 Nov (-100K listeners)",
-   "totalStreams": 4198674804
+   "summary": "17.6M monthly listeners · #3 of 29 artists we track · down 3.8% since 6 Dec (-700K listeners)",
+   "totalStreams": 4238728954
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "Jahs Love is True (feat. Wizkid)",
@@ -931,17 +1093,24 @@
     }
    ],
    "comparison": "#4 of 29 artists we track",
-   "dailyChange": -11.1,
-   "dailyStreams": 5292239,
+   "dailyChange": 1.3,
+   "dailyStreams": 6340883,
    "debate": null,
-   "driver": null,
-   "gainedPerDay": -14286,
+   "driver": {
+    "change": 4.0,
+    "delta": 75008,
+    "fromRelease": null,
+    "kind": "song",
+    "new": false,
+    "title": "One Dance"
+   },
+   "gainedPerDay": 14286,
    "group": "mainstream",
    "id": "3tVQdUvClmAT7URs9V3rsp",
    "image": "https://i.scdn.co/image/ab6761610000e5ebe6ef803356b45ee5a9fa7a8a",
-   "listeners": 15200000,
-   "listenersChange": -0.7,
-   "listenersGained": -100000,
+   "listeners": 15500000,
+   "listenersChange": 0.6,
+   "listenersGained": 100000,
    "meter": null,
    "name": "Wizkid",
    "series": [
@@ -994,40 +1163,95 @@
      "2026-12-02",
      15200000,
      5292239
+    ],
+    [
+     "2026-12-03",
+     15200000,
+     5482454
+    ],
+    [
+     "2026-12-04",
+     15300000,
+     5897170
+    ],
+    [
+     "2026-12-05",
+     15300000,
+     6192456
+    ],
+    [
+     "2026-12-06",
+     15400000,
+     6256745
+    ],
+    [
+     "2026-12-07",
+     15400000,
+     6065086
+    ],
+    [
+     "2026-12-08",
+     15400000,
+     6065086
+    ],
+    [
+     "2026-12-09",
+     15500000,
+     5967757
+    ],
+    [
+     "2026-12-10",
+     15500000,
+     5967757
+    ],
+    [
+     "2026-12-11",
+     15600000,
+     6227413
+    ],
+    [
+     "2026-12-12",
+     15500000,
+     6181102
+    ],
+    [
+     "2026-12-13",
+     15500000,
+     6340883
     ]
    ],
    "songs": {
     "charting": true,
     "features": [
      {
-      "change": -0.2,
-      "daily": 1452611,
+      "change": 13.8,
+      "daily": 1946071,
       "feature": true,
-      "gained": 8822714,
+      "gained": 10645156,
       "id": "1zi7xx7UVEFkmKfv06H8x0",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "One Dance",
-      "total": 4590866230
+      "total": 4609291371
      },
      {
-      "change": -6.0,
-      "daily": 56429,
+      "change": 2.5,
+      "daily": 71072,
       "feature": true,
-      "gained": 380755,
+      "gained": 410401,
       "id": "1B5I5yqLpVI5EosZS6bJFs",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Call Me Every Day (feat. Wizkid)",
-      "total": 217391095
+      "total": 218127904
      },
      {
-      "change": -25.7,
-      "daily": 14388,
+      "change": 90.0,
+      "daily": 36759,
       "feature": true,
-      "gained": 109495,
+      "gained": 164360,
       "id": "054Z6a1OBWAtXMlSs96P53",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Boom (feat. MOTi, Ty Dolla $ign, Wizkid & Kranium)",
-      "total": 182345982
+      "total": 182603665
      }
     ],
     "latest": {
@@ -1042,69 +1266,69 @@
     },
     "top": [
      {
-      "change": -14.3,
-      "daily": 143720,
+      "change": 0.3,
+      "daily": 178338,
       "feature": false,
-      "gained": 956264,
+      "gained": 1019357,
       "id": "5FG7Tl93LdH117jEKYl3Cm",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Essence (feat. Tems)",
-      "total": 413979252
+      "total": 415836849
      },
      {
-      "change": -25.7,
-      "daily": 78457,
+      "change": -6.3,
+      "daily": 90350,
       "feature": false,
-      "gained": 545062,
+      "gained": 535171,
       "id": "2zYs4BonN2ydkbrRk333SN",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Come Closer (feat. Drake)",
-      "total": 194935112
+      "total": 195932991
      },
      {
-      "change": -30.0,
-      "daily": 35699,
+      "change": 5.4,
+      "daily": 47895,
       "feature": false,
-      "gained": 263459,
+      "gained": 265815,
       "id": "1MZtr7IH5qtjIkqrXj8WOJ",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Essence (feat. Justin Bieber & Tems)",
-      "total": 193043558
+      "total": 193528332
      },
      {
-      "change": -4.9,
-      "daily": 112405,
+      "change": -9.4,
+      "daily": 118798,
       "feature": false,
-      "gained": 740307,
+      "gained": 710017,
       "id": "3Yt1ovsh3v3VEzRuhI1TL5",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Joro",
-      "total": 181691480
+      "total": 183022350
      },
      {
-      "change": -10.7,
-      "daily": 50651,
+      "change": 13.1,
+      "daily": 62761,
       "feature": false,
-      "gained": 332508,
+      "gained": 338366,
       "id": "51mLQ3w7yR7vjdSTFLWaY5",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Ginger (feat. Burna Boy)",
-      "total": 141784163
+      "total": 142397842
      }
     ]
    },
    "status": {
-    "icon": "▼",
-    "key": "dipping",
-    "label": "Slowing",
-    "text": "slowing slightly"
+    "icon": "▲",
+    "key": "growing",
+    "label": "Moving",
+    "text": "moving"
    },
-   "summary": "15.2M monthly listeners · #4 of 29 artists we track · down 0.7% since 25 Nov (-100K listeners)",
-   "totalStreams": 11613990390
+   "summary": "15.5M monthly listeners · #4 of 29 artists we track · up 0.6% since 6 Dec (+100K listeners)",
+   "totalStreams": 11679000730
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "Galorizzy",
@@ -1124,17 +1348,24 @@
     }
    ],
    "comparison": "#5 of 29 artists we track",
-   "dailyChange": -7.5,
-   "dailyStreams": 2314707,
+   "dailyChange": -3.6,
+   "dailyStreams": 2625153,
    "debate": null,
-   "driver": null,
-   "gainedPerDay": 0,
+   "driver": {
+    "change": null,
+    "delta": 39271,
+    "fromRelease": null,
+    "kind": "song",
+    "new": true,
+    "title": "NO COMPETITION (feat. Asake)"
+   },
+   "gainedPerDay": 14286,
    "group": "mainstream",
    "id": "0Y3agQaa6g2r0YmHPOO9rh",
    "image": "https://i.scdn.co/image/ab6761610000e5eb2bf250c3e92f9e7542efd95c",
-   "listeners": 10100000,
-   "listenersChange": 0.0,
-   "listenersGained": 0,
+   "listeners": 10200000,
+   "listenersChange": 1.0,
+   "listenersGained": 100000,
    "meter": null,
    "name": "Davido",
    "series": [
@@ -1187,108 +1418,163 @@
      "2026-12-02",
      10100000,
      2314707
+    ],
+    [
+     "2026-12-03",
+     10100000,
+     2314707
+    ],
+    [
+     "2026-12-04",
+     10100000,
+     2561313
+    ],
+    [
+     "2026-12-05",
+     10100000,
+     2700483
+    ],
+    [
+     "2026-12-06",
+     10100000,
+     2724450
+    ],
+    [
+     "2026-12-07",
+     10100000,
+     2690833
+    ],
+    [
+     "2026-12-08",
+     10100000,
+     2690833
+    ],
+    [
+     "2026-12-09",
+     10200000,
+     2502810
+    ],
+    [
+     "2026-12-10",
+     10200000,
+     2502810
+    ],
+    [
+     "2026-12-11",
+     10200000,
+     2586901
+    ],
+    [
+     "2026-12-12",
+     10200000,
+     2587645
+    ],
+    [
+     "2026-12-13",
+     10200000,
+     2625153
     ]
    ],
    "songs": {
     "charting": true,
     "features": [
      {
-      "change": -9.3,
-      "daily": 48265,
+      "change": -8.1,
+      "daily": 57555,
       "feature": true,
-      "gained": 341688,
+      "gained": 335044,
       "id": "4JQIGTLXz4oULctglUDpw6",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Sensational (feat. Davido & Lojay)",
-      "total": 165646368
+      "total": 166271463
      },
      {
-      "change": -33.7,
-      "daily": 25302,
+      "change": 8.0,
+      "daily": 36665,
       "feature": true,
-      "gained": 184102,
+      "gained": 212280,
       "id": "04QTmCTsaVjcGaoxj8rSjE",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Know Your Worth (feat. Davido & Tems)",
-      "total": 98729866
+      "total": 99099223
      },
      {
-      "change": -33.0,
-      "daily": 26869,
+      "change": 23.5,
+      "daily": 43251,
       "feature": true,
-      "gained": 206847,
+      "gained": 239036,
       "id": "4G11wDzAKuCFqApL4g3ixC",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "High",
-      "total": 72480981
+      "total": 72898211
      }
     ],
     "latest": null,
     "top": [
      {
-      "change": 5.3,
-      "daily": 67888,
+      "change": -13.7,
+      "daily": 68440,
       "feature": false,
-      "gained": 444101,
+      "gained": 418589,
       "id": "2kaH2Z8ezDUKf6fNw250rZ",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "UNAVAILABLE (feat. Musa Keys)",
-      "total": 251184968
+      "total": 251972728
      },
      {
-      "change": -15.4,
-      "daily": 123471,
+      "change": 15.0,
+      "daily": 185759,
       "feature": false,
-      "gained": 845621,
+      "gained": 1011141,
       "id": "7vKXc90NT5WBm3UTT4iTVG",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "KANTE (feat. Fave)",
-      "total": 199845287
+      "total": 201587457
      },
      {
-      "change": 12.3,
-      "daily": 60348,
+      "change": -20.6,
+      "daily": 56489,
       "feature": false,
-      "gained": 382907,
+      "gained": 361840,
       "id": "1hEXElwyPez2z7m5dZ56Mc",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Fall",
-      "total": 148481409
+      "total": 149169781
      },
      {
-      "change": -5.2,
-      "daily": 94888,
+      "change": -7.1,
+      "daily": 109291,
       "feature": false,
-      "gained": 618023,
+      "gained": 627953,
       "id": "5GyaXqMfcIGHfmTUITFacS",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "With You (feat. Omah Lay)",
-      "total": 142019149
+      "total": 143175595
      },
      {
-      "change": -17.8,
-      "daily": 43130,
+      "change": -11.8,
+      "daily": 52094,
       "feature": false,
-      "gained": 314258,
+      "gained": 330805,
       "id": "1mk8ZC9OeTZMr8Wy31LqRj",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "FEEL",
-      "total": 122994594
+      "total": 123588465
      }
     ]
    },
    "status": {
-    "icon": "●",
-    "key": "steady",
-    "label": "Still",
-    "text": "holding still"
+    "icon": "▲",
+    "key": "growing",
+    "label": "Moving",
+    "text": "moving"
    },
-   "summary": "10.1M monthly listeners · #5 of 29 artists we track · holding steady since 25 Nov",
-   "totalStreams": 3949876515
+   "summary": "10.2M monthly listeners · #5 of 29 artists we track · up 1.0% since 6 Dec (+100K listeners)",
+   "totalStreams": 3977763313
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "Omo Ope (feat. Olamide)",
@@ -1332,17 +1618,17 @@
     }
    ],
    "comparison": "#6 of 29 artists we track",
-   "dailyChange": -2.6,
-   "dailyStreams": 4782430,
+   "dailyChange": -4.6,
+   "dailyStreams": 5590749,
    "debate": null,
    "driver": null,
-   "gainedPerDay": 14286,
+   "gainedPerDay": -14286,
    "group": "mainstream",
    "id": "3a1tBryiczPAZpgoZN9Rzg",
    "image": "https://i.scdn.co/image/ab6761610000e5ebff54cbafa23b728b49954587",
-   "listeners": 9400000,
-   "listenersChange": 1.1,
-   "listenersGained": 100000,
+   "listeners": 9300000,
+   "listenersChange": -1.1,
+   "listenersGained": -100000,
    "meter": null,
    "name": "Asake",
    "series": [
@@ -1395,108 +1681,163 @@
      "2026-12-02",
      9400000,
      4782430
+    ],
+    [
+     "2026-12-03",
+     9400000,
+     5247038
+    ],
+    [
+     "2026-12-04",
+     9400000,
+     5570591
+    ],
+    [
+     "2026-12-05",
+     9500000,
+     6021933
+    ],
+    [
+     "2026-12-06",
+     9400000,
+     5860716
+    ],
+    [
+     "2026-12-07",
+     9300000,
+     5722157
+    ],
+    [
+     "2026-12-08",
+     9300000,
+     5722157
+    ],
+    [
+     "2026-12-09",
+     9300000,
+     5444149
+    ],
+    [
+     "2026-12-10",
+     9300000,
+     5444149
+    ],
+    [
+     "2026-12-11",
+     9300000,
+     5556387
+    ],
+    [
+     "2026-12-12",
+     9300000,
+     5587105
+    ],
+    [
+     "2026-12-13",
+     9300000,
+     5590749
     ]
    ],
    "songs": {
     "charting": true,
     "features": [
      {
-      "change": 15.3,
-      "daily": 113656,
+      "change": -12.9,
+      "daily": 110538,
       "feature": true,
-      "gained": 707387,
+      "gained": 732487,
       "id": "2qWwuCVeMjF9mUT0S5Iqvl",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Bandana",
-      "total": 230187627
+      "total": 231539786
      },
      {
-      "change": -13.6,
-      "daily": 62383,
+      "change": 9.7,
+      "daily": 90571,
       "feature": true,
-      "gained": 425873,
+      "gained": 489372,
       "id": "3Y1hrPPs0FFtXodEE7HkrN",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Happiness ​(f​eat​. Asake, Gunna​)",
-      "total": 111888712
+      "total": 112764691
      },
      {
-      "change": -0.5,
-      "daily": 116240,
+      "change": -7.1,
+      "daily": 165723,
       "feature": true,
-      "gained": 739784,
+      "gained": 914564,
       "id": "6eb4SF4GKYU1AQdyFuxZg1",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Jogodo",
-      "total": 89451521
+      "total": 91099678
      }
     ],
     "latest": null,
     "top": [
      {
-      "change": 17.7,
-      "daily": 118884,
+      "change": -11.2,
+      "daily": 122243,
       "feature": false,
-      "gained": 743780,
+      "gained": 725902,
       "id": "5ZtK8XAVnoaGdBXZWCEVCY",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Lonely At The Top",
-      "total": 209367552
+      "total": 210726034
      },
      {
-      "change": -2.5,
-      "daily": 83277,
+      "change": -1.3,
+      "daily": 91472,
       "feature": false,
-      "gained": 522094,
+      "gained": 537265,
       "id": "5ycsqezujKrwviU3VFhci1",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Terminator",
-      "total": 157996231
+      "total": 159001273
      },
      {
-      "change": 10.8,
-      "daily": 153979,
+      "change": -8.5,
+      "daily": 166151,
       "feature": false,
-      "gained": 918134,
+      "gained": 1015781,
       "id": "0Q1bMs3xLQiDEeaneehdxv",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Remember",
-      "total": 146830602
+      "total": 148714633
      },
      {
-      "change": -19.2,
-      "daily": 37717,
+      "change": -1.6,
+      "daily": 50464,
       "feature": false,
-      "gained": 266700,
+      "gained": 283613,
       "id": "1YgIvHDTvi1vosins1jyAC",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Amapiano",
-      "total": 131081522
+      "total": 131602576
      },
      {
-      "change": -4.8,
-      "daily": 33026,
+      "change": 5.0,
+      "daily": 103733,
       "feature": false,
-      "gained": 213778,
-      "id": "46gfN72BxmLvACx6Pve4XU",
-      "since": "2026-11-25",
-      "title": "Dull",
-      "total": 115179895
+      "gained": 561896,
+      "id": "13VXuHw3O8Yt7VwRIDqSo4",
+      "since": "2026-12-06",
+      "title": "MMS",
+      "total": 116173742
      }
     ]
    },
    "status": {
-    "icon": "▲",
-    "key": "growing",
-    "label": "Moving",
-    "text": "moving"
+    "icon": "▼",
+    "key": "dipping",
+    "label": "Slowing",
+    "text": "slowing slightly"
    },
-   "summary": "9.4M monthly listeners · #6 of 29 artists we track · up 1.1% since 25 Nov (+100K listeners)",
-   "totalStreams": 4758865992
+   "summary": "9.3M monthly listeners · #6 of 29 artists we track · down 1.1% since 6 Dec (-100K listeners)",
+   "totalStreams": 4819339102
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "Omo Ope (feat. Olamide)",
@@ -1596,22 +1937,17 @@
     }
    ],
    "comparison": "#7 of 29 artists we track",
-   "dailyChange": 77.0,
-   "dailyStreams": 1813977,
+   "dailyChange": -7.4,
+   "dailyStreams": 1670376,
    "debate": null,
-   "driver": {
-    "date": "2026-11-16",
-    "kind": "likely",
-    "title": "Time and Space",
-    "type": "album"
-   },
-   "gainedPerDay": 14286,
+   "driver": null,
+   "gainedPerDay": 28571,
    "group": "mainstream",
    "id": "4ovtyvs7j1jSmwhkBGHqSr",
    "image": "https://i.scdn.co/image/ab6761610000e5eb690d9ec39523c7159ada0426",
-   "listeners": 4600000,
-   "listenersChange": 2.2,
-   "listenersGained": 100000,
+   "listeners": 4900000,
+   "listenersChange": 4.3,
+   "listenersGained": 200000,
    "meter": null,
    "name": "Olamide",
    "series": [
@@ -1664,40 +2000,95 @@
      "2026-12-02",
      4600000,
      1813977
+    ],
+    [
+     "2026-12-03",
+     4700000,
+     1813977
+    ],
+    [
+     "2026-12-04",
+     4700000,
+     1813977
+    ],
+    [
+     "2026-12-05",
+     4700000,
+     1803728
+    ],
+    [
+     "2026-12-06",
+     4700000,
+     1803728
+    ],
+    [
+     "2026-12-07",
+     4800000,
+     1803728
+    ],
+    [
+     "2026-12-08",
+     4800000,
+     1803728
+    ],
+    [
+     "2026-12-09",
+     4800000,
+     1670376
+    ],
+    [
+     "2026-12-10",
+     4800000,
+     1670376
+    ],
+    [
+     "2026-12-11",
+     4800000,
+     1670376
+    ],
+    [
+     "2026-12-12",
+     4900000,
+     1670376
+    ],
+    [
+     "2026-12-13",
+     4900000,
+     1670376
     ]
    ],
    "songs": {
     "charting": true,
     "features": [
      {
-      "change": -13.7,
-      "daily": 44767,
+      "change": 0.3,
+      "daily": 46664,
       "feature": true,
-      "gained": 313369,
+      "gained": 186659,
       "id": "1YgIvHDTvi1vosins1jyAC",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Amapiano",
-      "total": 131081522
+      "total": 131454313
      },
      {
-      "change": 34.2,
-      "daily": 60523,
+      "change": -6.2,
+      "daily": 63561,
       "feature": true,
-      "gained": 403458,
+      "gained": 250915,
       "id": "7gTMfanHTRr80Tulx1lDzQ",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Omo Ope (feat. Olamide)",
-      "total": 74640465
+      "total": 75146714
      },
      {
-      "change": 6.0,
-      "daily": 34515,
+      "change": -0.7,
+      "daily": 35837,
       "feature": true,
-      "gained": 241608,
+      "gained": 143350,
       "id": "0bkq8SCKDRY1RBFKIADCQK",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "WAHALA (feat. Olamide)",
-      "total": 67384555
+      "total": 67672289
      }
     ],
     "latest": {
@@ -1712,54 +2103,54 @@
     },
     "top": [
      {
-      "change": -6.5,
-      "daily": 37443,
+      "change": 5.5,
+      "daily": 39150,
       "feature": false,
-      "gained": 262101,
+      "gained": 156603,
       "id": "5DS9LiyEdw2zY8bM6kjjgM",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Infinity (feat. Omah Lay)",
-      "total": 193147389
+      "total": 193452362
      },
      {
-      "change": -10.3,
-      "daily": 59695,
+      "change": 8.5,
+      "daily": 65336,
       "feature": false,
-      "gained": 417869,
+      "gained": 261344,
       "id": "4sm7xhaW2PT4iLuTtXaKa1",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "99 (feat. Daecolm)",
-      "total": 67086928
+      "total": 67589155
      },
      {
-      "change": -7.4,
-      "daily": 9202,
+      "change": 52.5,
+      "daily": 9069,
       "feature": false,
-      "gained": 64419,
+      "gained": 36277,
       "id": "558ULLj8yY2vT8XGtgY0q9",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Loading",
-      "total": 53632592
+      "total": 53692654
      },
      {
-      "change": -31.4,
-      "daily": 13119,
+      "change": 0.5,
+      "daily": 13122,
       "feature": false,
-      "gained": 91836,
+      "gained": 52491,
       "id": "5dVJTSZhL2n81ZkT4PZu0x",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Jinja",
-      "total": 53439671
+      "total": 53544391
      },
      {
-      "change": 5.4,
-      "daily": 31742,
+      "change": -0.9,
+      "daily": 32268,
       "feature": false,
-      "gained": 222197,
+      "gained": 129074,
       "id": "3uTe5oVxtAO1cnsJm4uFCJ",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "KANA",
-      "total": 41432924
+      "total": 41692186
      }
     ]
    },
@@ -1769,12 +2160,12 @@
     "label": "In Motion",
     "text": "in motion"
    },
-   "summary": "4.6M monthly listeners · #7 of 29 artists we track · up 2.2% since 25 Nov (+100K listeners)",
-   "totalStreams": 1593656236
+   "summary": "4.9M monthly listeners · #7 of 29 artists we track · up 4.3% since 6 Dec (+200K listeners)",
+   "totalStreams": 1607577711
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "Free",
@@ -1874,8 +2265,8 @@
     }
    ],
    "comparison": "#8 of 29 artists we track",
-   "dailyChange": 1.0,
-   "dailyStreams": 2861941,
+   "dailyChange": 7.5,
+   "dailyStreams": 2980031,
    "debate": null,
    "driver": null,
    "gainedPerDay": 0,
@@ -1937,40 +2328,95 @@
      "2026-12-02",
      4300000,
      2861941
+    ],
+    [
+     "2026-12-03",
+     4300000,
+     2861941
+    ],
+    [
+     "2026-12-04",
+     4300000,
+     2772429
+    ],
+    [
+     "2026-12-05",
+     4300000,
+     2772429
+    ],
+    [
+     "2026-12-06",
+     4300000,
+     2772429
+    ],
+    [
+     "2026-12-07",
+     4300000,
+     3030633
+    ],
+    [
+     "2026-12-08",
+     4300000,
+     3030633
+    ],
+    [
+     "2026-12-09",
+     4300000,
+     3030633
+    ],
+    [
+     "2026-12-10",
+     4300000,
+     3030633
+    ],
+    [
+     "2026-12-11",
+     4300000,
+     3030633
+    ],
+    [
+     "2026-12-12",
+     4300000,
+     2980031
+    ],
+    [
+     "2026-12-13",
+     4300000,
+     2980031
     ]
    ],
    "songs": {
     "charting": true,
     "features": [
      {
-      "change": 2.1,
-      "daily": 55292,
+      "change": -0.2,
+      "daily": 58386,
       "feature": true,
-      "gained": 221171,
+      "gained": 493063,
       "id": "0YeUYYOh25Cn57DKTC8uS4",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "GWAGWALADA",
-      "total": 109882895
+      "total": 110609868
      },
      {
-      "change": -15.7,
-      "daily": 45403,
+      "change": 3.2,
+      "daily": 39400,
       "feature": true,
-      "gained": 181615,
+      "gained": 342485,
       "id": "6VX4hVDmDMfClxp6EwDNQP",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Bad Vibes (feat. Seyi Vibez)",
-      "total": 84748241
+      "total": 85243401
      },
      {
-      "change": -7.2,
-      "daily": 60829,
+      "change": 25.3,
+      "daily": 67999,
       "feature": true,
-      "gained": 243317,
+      "gained": 537335,
       "id": "4sm7xhaW2PT4iLuTtXaKa1",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "99 (feat. Daecolm)",
-      "total": 66979776
+      "total": 67734264
      }
     ],
     "latest": {
@@ -1985,54 +2431,54 @@
     },
     "top": [
      {
-      "change": -12.2,
-      "daily": 68283,
+      "change": 12.5,
+      "daily": 72059,
       "feature": false,
-      "gained": 273134,
+      "gained": 555343,
       "id": "5hphSVebVxTpDfrk09W0hS",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Doha",
-      "total": 77012744
+      "total": 77824337
      },
      {
-      "change": 10.0,
-      "daily": 30324,
+      "change": 4.2,
+      "daily": 29789,
       "feature": false,
-      "gained": 121298,
+      "gained": 239830,
       "id": "46oyXrPbCSbk0TLJ1f7w6K",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Different Pattern",
-      "total": 64846372
+      "total": 65200525
      },
      {
-      "change": 5.7,
-      "daily": 34628,
+      "change": 31.9,
+      "daily": 41889,
       "feature": false,
-      "gained": 138514,
+      "gained": 343317,
       "id": "4ddpHR6drcPRGPL5jYFluh",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "MARIO KART",
-      "total": 54502662
+      "total": 54973016
      },
      {
-      "change": 12.9,
-      "daily": 32589,
+      "change": 15.8,
+      "daily": 35460,
       "feature": false,
-      "gained": 130358,
+      "gained": 288994,
       "id": "0yLPupVmWzIthRHesuR5Wt",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Pressure",
-      "total": 53531970
+      "total": 53943440
      },
      {
-      "change": 3.9,
-      "daily": 37844,
+      "change": 3.8,
+      "daily": 38741,
       "feature": false,
-      "gained": 151378,
+      "gained": 315502,
       "id": "6iHVLqSeDVj70pcVULZzGj",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Cana",
-      "total": 52976004
+      "total": 53440804
      }
     ]
    },
@@ -2042,31 +2488,23 @@
     "label": "Still",
     "text": "holding still"
    },
-   "summary": "4.3M monthly listeners · #8 of 29 artists we track · holding steady since 25 Nov",
-   "totalStreams": 2181262178
+   "summary": "4.3M monthly listeners · #8 of 29 artists we track · holding steady since 6 Dec",
+   "totalStreams": 2216076351
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
-     "example": "Escaladizzy II",
-     "first": "2025-09-26",
-     "group": "mainstream",
-     "id": "3ZpEKRjHaHANcpk10u6Ntq",
-     "name": "Ayra Starr",
-     "songs": 1
-    },
-    {
-     "example": "Escaladizzy II",
-     "first": "2025-09-26",
+     "example": "Idansk1 tw0",
+     "first": "2025-11-28",
      "group": "UG",
-     "id": "1VBjib1ykqXxss9Tw5YuR9",
-     "name": "Mavo",
-     "songs": 1
+     "id": "6eEW31SqGa8zKe3ibfTCdH",
+     "name": "Zaylevelten",
+     "songs": 2
     },
     {
-     "example": "BENIN BOYS",
+     "example": "WAR MACHINE",
      "first": "2024-07-10",
      "group": "mainstream",
      "id": "46pWGuE3dSwY3bMMXGBvVS",
@@ -2075,171 +2513,226 @@
     }
    ],
    "comparison": "#9 of 29 artists we track",
-   "dailyChange": 0.0,
-   "dailyStreams": 680853,
+   "dailyChange": 8.2,
+   "dailyStreams": 1269889,
    "debate": null,
    "driver": null,
-   "gainedPerDay": 0,
+   "gainedPerDay": 28571,
    "group": "mainstream",
-   "id": "4TKhxSkqClXrdtUWgKqHVU",
-   "image": "https://i.scdn.co/image/ab6761610000e5eb22810feeeab2be7a87df8dac",
-   "listeners": 4000000,
-   "listenersChange": 0.0,
-   "listenersGained": 0,
+   "id": "3LOm0AZjpwVQebvkyanjDy",
+   "image": "https://i.scdn.co/image/ab6761610000e5ebc5220e1882a3fd5e34203b97",
+   "listeners": 4200000,
+   "listenersChange": 5.0,
+   "listenersGained": 200000,
    "meter": null,
-   "name": "Shallipopi",
+   "name": "ODUMODUBLVCK",
    "series": [
     [
      "2026-11-23",
-     4000000,
-     750384
+     3800000,
+     1137906
     ],
     [
      "2026-11-24",
-     4000000,
-     750384
+     3800000,
+     1137906
     ],
     [
      "2026-11-25",
-     4000000,
-     680853
+     3800000,
+     1137906
     ],
     [
      "2026-11-26",
-     4000000,
-     680853
+     3800000,
+     1137906
     ],
     [
      "2026-11-27",
-     4000000,
-     680853
+     3800000,
+     1036327
     ],
     [
      "2026-11-28",
-     4000000,
-     680853
+     3800000,
+     1036327
     ],
     [
      "2026-11-29",
-     4000000,
-     680853
+     3800000,
+     1036327
     ],
     [
      "2026-11-30",
-     4000000,
-     680853
+     3800000,
+     1036327
     ],
     [
      "2026-12-01",
-     4000000,
-     680853
+     3800000,
+     1036327
     ],
     [
      "2026-12-02",
+     3800000,
+     1036327
+    ],
+    [
+     "2026-12-03",
+     3800000,
+     1036327
+    ],
+    [
+     "2026-12-04",
+     3900000,
+     1174042
+    ],
+    [
+     "2026-12-05",
+     3900000,
+     1174042
+    ],
+    [
+     "2026-12-06",
      4000000,
-     680853
+     1174042
+    ],
+    [
+     "2026-12-07",
+     4100000,
+     1174042
+    ],
+    [
+     "2026-12-08",
+     4100000,
+     1174042
+    ],
+    [
+     "2026-12-09",
+     4100000,
+     1174042
+    ],
+    [
+     "2026-12-10",
+     4100000,
+     1174042
+    ],
+    [
+     "2026-12-11",
+     4200000,
+     1174042
+    ],
+    [
+     "2026-12-12",
+     4200000,
+     1269889
+    ],
+    [
+     "2026-12-13",
+     4200000,
+     1269889
     ]
    ],
    "songs": {
     "charting": true,
     "features": [
      {
-      "change": 0.0,
-      "daily": 17187,
+      "change": 5.4,
+      "daily": 39282,
       "feature": true,
-      "gained": 0,
-      "id": "6XBIOtdSL47qn201KKNCA0",
-      "since": "2026-11-25",
-      "title": "JUJU (feat. Shallipopi)",
-      "total": 68916590
+      "gained": 274975,
+      "id": "7LZkMeX1k8PXQJ0SVYn1A5",
+      "since": "2026-12-06",
+      "title": "Funds (feat. ODUMODUBLVCK & Chike)",
+      "total": 87632509
      },
      {
-      "change": 0.0,
-      "daily": 30563,
+      "change": 15.9,
+      "daily": 33622,
       "feature": true,
-      "gained": 0,
-      "id": "3s4WNh0WnfhwvIlrp6RTBj",
-      "since": "2026-11-25",
-      "title": "ZAAZAA",
-      "total": 65580880
+      "gained": 336227,
+      "id": "6BWgLorAwF17ofyu8361HM",
+      "since": "2026-12-06",
+      "title": "Cast",
+      "total": 77755996
      },
      {
-      "change": 0.0,
-      "daily": 32628,
+      "change": -3.9,
+      "daily": 35604,
       "feature": true,
-      "gained": 0,
-      "id": "1gc2RyrBm1PYdSnG65yuAl",
-      "since": "2026-11-25",
-      "title": "BENIN BOYS",
-      "total": 65251054
+      "gained": 249228,
+      "id": "3gvi43dx7YWnQX0Tb5T2NV",
+      "since": "2026-12-06",
+      "title": "EASY WITH ME",
+      "total": 31991287
      }
     ],
     "latest": null,
     "top": [
      {
-      "change": 0.0,
-      "daily": 68831,
+      "change": 2.7,
+      "daily": 55624,
       "feature": false,
-      "gained": 0,
-      "id": "4rkqxE9ddoatZOtbYKwJBb",
-      "since": "2026-11-25",
-      "title": "Laho",
-      "total": 106409534
+      "gained": 389368,
+      "id": "2LP8KwtvzUx1onvXKQCoKR",
+      "since": "2026-12-06",
+      "title": "WOTOWOTO SEASONING (feat. Black Sherif)",
+      "total": 91632522
      },
      {
-      "change": 0.0,
-      "daily": 29018,
+      "change": 9.4,
+      "daily": 48124,
       "feature": false,
-      "gained": 0,
-      "id": "6BWgLorAwF17ofyu8361HM",
-      "since": "2026-11-25",
-      "title": "Cast",
-      "total": 77419769
+      "gained": 336873,
+      "id": "668HhzscVthVZSXi7cjhOt",
+      "since": "2026-12-06",
+      "title": "BLOOD ON THE DANCE FLOOR (feat. Bloody Civilian and Wale)",
+      "total": 73794174
      },
      {
-      "change": 0.0,
-      "daily": 56430,
+      "change": 1.2,
+      "daily": 19310,
       "feature": false,
-      "gained": 0,
-      "id": "4UAHJM3uKVHRyMOe5O8EhF",
-      "since": "2026-11-25",
-      "title": "Laho II",
-      "total": 71570230
+      "gained": 135171,
+      "id": "4OnCrs3h948Ee4yLLTcaRx",
+      "since": "2026-12-06",
+      "title": "JUJU (with Smur Lee & Shallipopi)",
+      "total": 69223453
      },
      {
-      "change": 0.0,
-      "daily": 17953,
+      "change": 4.3,
+      "daily": 67542,
       "feature": false,
-      "gained": 0,
-      "id": "5O7fTE396BVFRTkQv5ENSo",
-      "since": "2026-11-25",
-      "title": "Ex Convict",
-      "total": 34434449
+      "gained": 472796,
+      "id": "3RMr94P81nO3GtW9MfqNp5",
+      "since": "2026-12-06",
+      "title": "PITY THIS BOY (with Victony)",
+      "total": 67000912
      },
      {
-      "change": 0.0,
-      "daily": 24150,
+      "change": 15.8,
+      "daily": 48726,
       "feature": false,
-      "gained": 0,
-      "id": "3tEzyNbV0BS9AS0HRSsy3Q",
-      "since": "2026-11-25",
-      "title": "High Tension",
-      "total": 32688950
+      "gained": 341083,
+      "id": "3vr9oX942YBLxEtG0pwofN",
+      "since": "2026-12-06",
+      "title": "DOG EAT DOG II (feat. Cruel Santino and Bella Shmurda)",
+      "total": 58724858
      }
     ]
    },
    "status": {
-    "icon": "●",
-    "key": "steady",
-    "label": "Still",
-    "text": "holding still"
+    "icon": "🚀",
+    "key": "rising",
+    "label": "In Motion",
+    "text": "in motion"
    },
-   "summary": "4M monthly listeners · #9 of 29 artists we track · holding steady since 25 Nov",
-   "totalStreams": 1004522218
+   "summary": "4.2M monthly listeners · #9 of 29 artists we track · up 5.0% since 6 Dec (+200K listeners)",
+   "totalStreams": 1454494337
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "Nonstop",
@@ -2338,12 +2831,12 @@
      "songs": 1
     }
    ],
-   "comparison": "about as many listeners as ODUMODUBLVCK",
-   "dailyChange": 0.0,
-   "dailyStreams": 1556945,
+   "comparison": "about as many listeners as Shallipopi",
+   "dailyChange": 10.3,
+   "dailyStreams": 1643567,
    "debate": {
     "graduated": [
-     "3.8M monthly listeners, about as many listeners as ODUMODUBLVCK",
+     "4M monthly listeners, about as many listeners as Shallipopi",
      "Has songs with Ayra Starr, Davido, Shallipopi, Wizkid",
      "About 1.6M Spotify streams a day"
     ],
@@ -2354,16 +2847,16 @@
     ]
    },
    "driver": null,
-   "gainedPerDay": 0,
+   "gainedPerDay": 28571,
    "group": "UG",
    "id": "1VBjib1ykqXxss9Tw5YuR9",
    "image": "https://i.scdn.co/image/ab6761610000e5eb0589fb53142908a7b80392d5",
-   "listeners": 3800000,
-   "listenersChange": 0.0,
-   "listenersGained": 0,
+   "listeners": 4000000,
+   "listenersChange": 5.3,
+   "listenersGained": 200000,
    "meter": {
     "evidence": [
-     "Reach: 3.8M listeners, 100% of the smallest mainstream act we track",
+     "Reach: 4M listeners, 100% of the smallest mainstream act we track",
      "Features with mainstream stars: Ayra Starr, Davido, Shallipopi, Wizkid",
      "On Spotify's daily stream charts (kworb)"
     ],
@@ -2426,40 +2919,95 @@
      "2026-12-02",
      3800000,
      1556945
+    ],
+    [
+     "2026-12-03",
+     3800000,
+     1556945
+    ],
+    [
+     "2026-12-04",
+     3800000,
+     1489610
+    ],
+    [
+     "2026-12-05",
+     3800000,
+     1489610
+    ],
+    [
+     "2026-12-06",
+     3800000,
+     1489610
+    ],
+    [
+     "2026-12-07",
+     3900000,
+     1489610
+    ],
+    [
+     "2026-12-08",
+     3900000,
+     1489610
+    ],
+    [
+     "2026-12-09",
+     3900000,
+     1489610
+    ],
+    [
+     "2026-12-10",
+     3900000,
+     1489610
+    ],
+    [
+     "2026-12-11",
+     3900000,
+     1643567
+    ],
+    [
+     "2026-12-12",
+     3900000,
+     1643567
+    ],
+    [
+     "2026-12-13",
+     4000000,
+     1643567
     ]
    ],
    "songs": {
     "charting": true,
     "features": [
      {
-      "change": 0.0,
-      "daily": 122775,
+      "change": 8.3,
+      "daily": 131839,
       "feature": true,
-      "gained": 0,
+      "gained": 922876,
       "id": "12jMMRyPNMTNp3CRmdWMve",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "MONEY CONSTANT",
-      "total": 77916948
+      "total": 79813958
      },
      {
-      "change": 0.0,
-      "daily": 69248,
+      "change": 10.4,
+      "daily": 72350,
       "feature": true,
-      "gained": 0,
+      "gained": 506453,
       "id": "51WcemyU0PlssXhhsspBYh",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "BODY (danz)",
-      "total": 72098057
+      "total": 73128791
      },
      {
-      "change": 0.0,
-      "daily": 138107,
+      "change": 33.2,
+      "daily": 189316,
       "feature": true,
-      "gained": 0,
+      "gained": 1325216,
       "id": "1heVYYJgIbEmeEQ8ye0YFX",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Big Bum Bum",
-      "total": 59360830
+      "total": 61822878
      }
     ],
     "latest": {
@@ -2474,80 +3022,88 @@
     },
     "top": [
      {
-      "change": 0.0,
-      "daily": 72560,
+      "change": 19.2,
+      "daily": 84951,
       "feature": false,
-      "gained": 0,
+      "gained": 594661,
       "id": "5eVQcRihBkD938y0zfnbJ4",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Tumo Weto",
-      "total": 64736337
+      "total": 65901368
      },
      {
-      "change": 0.0,
-      "daily": 31487,
+      "change": 6.4,
+      "daily": 36828,
       "feature": false,
-      "gained": 0,
+      "gained": 257800,
       "id": "2h1aaSSMUspQfHKDl5uISY",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Escaladizzy II",
-      "total": 41531078
+      "total": 42065858
      },
      {
-      "change": 0.0,
-      "daily": 88250,
+      "change": 13.4,
+      "daily": 102001,
       "feature": false,
-      "gained": 0,
+      "gained": 714008,
       "id": "3JN8aItsGqTWapuekI8vxM",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Aura Salad",
-      "total": 40025444
+      "total": 41459033
      },
      {
-      "change": 0.0,
-      "daily": 48850,
+      "change": 17.4,
+      "daily": 57816,
       "feature": false,
-      "gained": 0,
+      "gained": 404716,
       "id": "1w8lSGDuMUgRh7rygMp7VB",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Mofe",
-      "total": 33821380
+      "total": 34620160
      },
      {
-      "change": 0.0,
-      "daily": 25928,
+      "change": 10.1,
+      "daily": 24761,
       "feature": false,
-      "gained": 0,
+      "gained": 173331,
       "id": "1Yf58S4QQwxqYSJZm5JxmA",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Shakabulizzy",
-      "total": 30700837
+      "total": 31054077
      }
     ]
    },
    "status": {
-    "icon": "●",
-    "key": "steady",
-    "label": "Still",
-    "text": "holding still"
+    "icon": "🚀",
+    "key": "rising",
+    "label": "In Motion",
+    "text": "in motion"
    },
-   "summary": "3.8M monthly listeners · about as many listeners as ODUMODUBLVCK · holding steady since 25 Nov",
-   "totalStreams": 863849991
+   "summary": "4M monthly listeners · about as many listeners as Shallipopi · up 5.3% since 6 Dec (+200K listeners)",
+   "totalStreams": 887277719
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
-     "example": "Idansk1 tw0",
-     "first": "2025-11-28",
-     "group": "UG",
-     "id": "6eEW31SqGa8zKe3ibfTCdH",
-     "name": "Zaylevelten",
-     "songs": 2
+     "example": "Escaladizzy II",
+     "first": "2025-09-26",
+     "group": "mainstream",
+     "id": "3ZpEKRjHaHANcpk10u6Ntq",
+     "name": "Ayra Starr",
+     "songs": 1
     },
     {
-     "example": "WAR MACHINE",
+     "example": "Escaladizzy II",
+     "first": "2025-09-26",
+     "group": "UG",
+     "id": "1VBjib1ykqXxss9Tw5YuR9",
+     "name": "Mavo",
+     "songs": 1
+    },
+    {
+     "example": "BENIN BOYS",
      "first": "2024-07-10",
      "group": "mainstream",
      "id": "46pWGuE3dSwY3bMMXGBvVS",
@@ -2556,156 +3112,211 @@
     }
    ],
    "comparison": "#11 of 29 artists we track",
-   "dailyChange": -8.9,
-   "dailyStreams": 1036327,
+   "dailyChange": 0.0,
+   "dailyStreams": 675971,
    "debate": null,
    "driver": null,
    "gainedPerDay": 0,
    "group": "mainstream",
-   "id": "3LOm0AZjpwVQebvkyanjDy",
-   "image": "https://i.scdn.co/image/ab6761610000e5ebc5220e1882a3fd5e34203b97",
-   "listeners": 3800000,
+   "id": "4TKhxSkqClXrdtUWgKqHVU",
+   "image": "https://i.scdn.co/image/ab6761610000e5eb22810feeeab2be7a87df8dac",
+   "listeners": 4000000,
    "listenersChange": 0.0,
    "listenersGained": 0,
    "meter": null,
-   "name": "ODUMODUBLVCK",
+   "name": "Shallipopi",
    "series": [
     [
      "2026-11-23",
-     3800000,
-     1137906
+     4000000,
+     750384
     ],
     [
      "2026-11-24",
-     3800000,
-     1137906
+     4000000,
+     750384
     ],
     [
      "2026-11-25",
-     3800000,
-     1137906
+     4000000,
+     680853
     ],
     [
      "2026-11-26",
-     3800000,
-     1137906
+     4000000,
+     680853
     ],
     [
      "2026-11-27",
-     3800000,
-     1036327
+     4000000,
+     680853
     ],
     [
      "2026-11-28",
-     3800000,
-     1036327
+     4000000,
+     680853
     ],
     [
      "2026-11-29",
-     3800000,
-     1036327
+     4000000,
+     680853
     ],
     [
      "2026-11-30",
-     3800000,
-     1036327
+     4000000,
+     680853
     ],
     [
      "2026-12-01",
-     3800000,
-     1036327
+     4000000,
+     680853
     ],
     [
      "2026-12-02",
-     3800000,
-     1036327
+     4000000,
+     680853
+    ],
+    [
+     "2026-12-03",
+     4000000,
+     680853
+    ],
+    [
+     "2026-12-04",
+     4000000,
+     680853
+    ],
+    [
+     "2026-12-05",
+     4000000,
+     675971
+    ],
+    [
+     "2026-12-06",
+     4000000,
+     675971
+    ],
+    [
+     "2026-12-07",
+     4000000,
+     675971
+    ],
+    [
+     "2026-12-08",
+     4000000,
+     675971
+    ],
+    [
+     "2026-12-09",
+     4000000,
+     675971
+    ],
+    [
+     "2026-12-10",
+     4000000,
+     675971
+    ],
+    [
+     "2026-12-11",
+     4000000,
+     675971
+    ],
+    [
+     "2026-12-12",
+     4000000,
+     675971
+    ],
+    [
+     "2026-12-13",
+     4000000,
+     675971
     ]
    ],
    "songs": {
     "charting": true,
     "features": [
      {
-      "change": -10.0,
-      "daily": 33070,
+      "change": 0.0,
+      "daily": 19400,
       "feature": true,
-      "gained": 231492,
-      "id": "7LZkMeX1k8PXQJ0SVYn1A5",
-      "since": "2026-11-25",
-      "title": "Funds (feat. ODUMODUBLVCK & Chike)",
-      "total": 87096548
+      "gained": 0,
+      "id": "6XBIOtdSL47qn201KKNCA0",
+      "since": "2026-12-06",
+      "title": "JUJU (feat. Shallipopi)",
+      "total": 69110599
      },
      {
-      "change": -15.9,
-      "daily": 29018,
+      "change": 0.0,
+      "daily": 32126,
       "feature": true,
-      "gained": 290180,
-      "id": "6BWgLorAwF17ofyu8361HM",
-      "since": "2026-11-25",
-      "title": "Cast",
-      "total": 77419769
+      "gained": 0,
+      "id": "3s4WNh0WnfhwvIlrp6RTBj",
+      "since": "2026-12-06",
+      "title": "ZAAZAA",
+      "total": 65902142
      },
      {
-      "change": -19.0,
-      "daily": 31519,
+      "change": 0.0,
+      "daily": 32618,
       "feature": true,
-      "gained": 220634,
-      "id": "3gvi43dx7YWnQX0Tb5T2NV",
-      "since": "2026-11-25",
-      "title": "EASY WITH ME",
-      "total": 31482774
+      "gained": 0,
+      "id": "1gc2RyrBm1PYdSnG65yuAl",
+      "since": "2026-12-06",
+      "title": "BENIN BOYS",
+      "total": 65577240
      }
     ],
     "latest": null,
     "top": [
      {
-      "change": -5.6,
-      "daily": 55251,
+      "change": 0.0,
+      "daily": 79787,
       "feature": false,
-      "gained": 386762,
-      "id": "2LP8KwtvzUx1onvXKQCoKR",
-      "since": "2026-11-25",
-      "title": "WOTOWOTO SEASONING (feat. Black Sherif)",
-      "total": 90864166
+      "gained": 0,
+      "id": "4rkqxE9ddoatZOtbYKwJBb",
+      "since": "2026-12-06",
+      "title": "Laho",
+      "total": 107207407
      },
      {
-      "change": 8.9,
-      "daily": 48651,
+      "change": 0.0,
+      "daily": 33622,
       "feature": false,
-      "gained": 340562,
-      "id": "668HhzscVthVZSXi7cjhOt",
-      "since": "2026-11-25",
-      "title": "BLOOD ON THE DANCE FLOOR (feat. Bloody Civilian and Wale)",
-      "total": 73149270
+      "gained": 0,
+      "id": "6BWgLorAwF17ofyu8361HM",
+      "since": "2026-12-06",
+      "title": "Cast",
+      "total": 77755996
      },
      {
-      "change": 4.8,
-      "daily": 17970,
+      "change": 0.0,
+      "daily": 63872,
       "feature": false,
-      "gained": 125792,
-      "id": "4OnCrs3h948Ee4yLLTcaRx",
-      "since": "2026-11-25",
-      "title": "JUJU (with Smur Lee & Shallipopi)",
-      "total": 68954662
+      "gained": 0,
+      "id": "4UAHJM3uKVHRyMOe5O8EhF",
+      "since": "2026-12-06",
+      "title": "Laho II",
+      "total": 72208953
      },
      {
-      "change": 1.3,
-      "daily": 54631,
+      "change": 0.0,
+      "daily": 18739,
       "feature": false,
-      "gained": 382417,
-      "id": "3RMr94P81nO3GtW9MfqNp5",
-      "since": "2026-11-25",
-      "title": "PITY THIS BOY (with Victony)",
-      "total": 66074853
+      "gained": 0,
+      "id": "5O7fTE396BVFRTkQv5ENSo",
+      "since": "2026-12-06",
+      "title": "Ex Convict",
+      "total": 34621848
      },
      {
-      "change": -14.7,
-      "daily": 42086,
+      "change": 0.0,
+      "daily": 21314,
       "feature": false,
-      "gained": 294608,
-      "id": "3vr9oX942YBLxEtG0pwofN",
-      "since": "2026-11-25",
-      "title": "DOG EAT DOG II (feat. Cruel Santino and Bella Shmurda)",
-      "total": 58089252
+      "gained": 0,
+      "id": "3tEzyNbV0BS9AS0HRSsy3Q",
+      "since": "2026-12-06",
+      "title": "High Tension",
+      "total": 32902094
      }
     ]
    },
@@ -2715,175 +3326,12 @@
     "label": "Still",
     "text": "holding still"
    },
-   "summary": "3.8M monthly listeners · #11 of 29 artists we track · holding steady since 25 Nov",
-   "totalStreams": 1433125873
-  },
-  {
-   "changeDays": 1,
-   "changeSince": "2026-12-01",
-   "collaborators": [
-    {
-     "example": "Kwanta",
-     "first": "2025-09-02",
-     "group": "UG",
-     "id": "6eEW31SqGa8zKe3ibfTCdH",
-     "name": "Zaylevelten",
-     "songs": 2
-    },
-    {
-     "example": "WHATS POPPING?¿",
-     "first": "2026-08-14",
-     "group": "UG",
-     "id": "5KbCVC6DvprtEp30AA093z",
-     "name": "DaveTheOracle",
-     "songs": 1
-    },
-    {
-     "example": "Abj City Vibrations",
-     "first": "2025-09-19",
-     "group": "UG",
-     "id": "2DL38TZNK8x8hxvnxNkQB5",
-     "name": "Kobilou",
-     "songs": 1
-    },
-    {
-     "example": "WHATS POPPING?¿",
-     "first": "2026-08-14",
-     "group": "UG",
-     "id": "3CyKLwlqtYmQxNt4cWflKx",
-     "name": "scottyolorin",
-     "songs": 1
-    }
-   ],
-   "comparison": "about 1/5 of ODUMODUBLVCK's audience",
-   "dailyChange": null,
-   "dailyStreams": 132051,
-   "debate": null,
-   "driver": null,
-   "gainedPerDay": 1800,
-   "group": "UG",
-   "id": "5L1Xcdtf6MxLmEvpGMw3g4",
-   "image": null,
-   "listeners": 801000,
-   "listenersChange": 0.2,
-   "listenersGained": 1800,
-   "meter": {
-    "evidence": [
-     "Reach: 801K listeners, 21% of the smallest mainstream act we track",
-     "No features with mainstream stars yet",
-     "On Spotify's daily stream charts (kworb)"
-    ],
-    "label": "Underground",
-    "parts": {
-     "charts": 20,
-     "features": 0,
-     "reach": 11
-    },
-    "score": 31
-   },
-   "name": "Ayjay bobo",
-   "series": [
-    [
-     "2026-12-01",
-     799200,
-     132051
-    ],
-    [
-     "2026-12-02",
-     801000,
-     132051
-    ]
-   ],
-   "songs": {
-    "charting": true,
-    "features": [
-     {
-      "change": null,
-      "daily": 88755,
-      "feature": true,
-      "gained": null,
-      "id": "0LtlZUDZ016cvT9Dp7J21j",
-      "since": null,
-      "title": "HOW FAR",
-      "total": 20423230
-     },
-     {
-      "change": null,
-      "daily": 24939,
-      "feature": true,
-      "gained": null,
-      "id": "4X4cghVmisiTbcu59iLLZ8",
-      "since": null,
-      "title": "HOW FAR - Remix",
-      "total": 3817601
-     },
-     {
-      "change": null,
-      "daily": 3815,
-      "feature": true,
-      "gained": null,
-      "id": "0HtsDfad2sECRUyIeSIjC3",
-      "since": null,
-      "title": "SHIMA II",
-      "total": 852083
-     }
-    ],
-    "latest": null,
-    "top": [
-     {
-      "change": null,
-      "daily": 7808,
-      "feature": false,
-      "gained": null,
-      "id": "0aEoCfJ7sVrrdfgYBsa5gB",
-      "since": null,
-      "title": "SoBoBo",
-      "total": 708813
-     },
-     {
-      "change": null,
-      "daily": 5402,
-      "feature": false,
-      "gained": null,
-      "id": "4mpntMk3Jh1aZ9K6AQ4TDd",
-      "since": null,
-      "title": "2seconds (Ewo)",
-      "total": 554182
-     },
-     {
-      "change": null,
-      "daily": 1332,
-      "feature": false,
-      "gained": null,
-      "id": "3gfTuerTH4jSNk5XQ1Gr2u",
-      "since": null,
-      "title": "Kwanta",
-      "total": 183926
-     },
-     {
-      "change": null,
-      "daily": 0,
-      "feature": false,
-      "gained": null,
-      "id": "77nhrCpmznqk5XdY9PKBKY",
-      "since": null,
-      "title": "Oromasisi",
-      "total": 151764
-     }
-    ]
-   },
-   "status": {
-    "icon": "▲",
-    "key": "growing",
-    "label": "Moving",
-    "text": "moving"
-   },
-   "summary": "801K monthly listeners · about 1/5 of ODUMODUBLVCK's audience · up 0.2% since 1 Dec (+1.8K listeners)",
-   "totalStreams": 26691599
+   "summary": "4M monthly listeners · #11 of 29 artists we track · holding steady since 6 Dec",
+   "totalStreams": 1011304935
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "FAAJI",
@@ -2982,26 +3430,21 @@
      "songs": 1
     }
    ],
-   "comparison": "about 1/5 of ODUMODUBLVCK's audience",
+   "comparison": "about 1/4 of Shallipopi's audience",
    "dailyChange": null,
    "dailyStreams": null,
    "debate": null,
-   "driver": {
-    "date": "2026-11-20",
-    "kind": "likely",
-    "title": "GLACIER BOY",
-    "type": "album"
-   },
-   "gainedPerDay": 14757,
+   "driver": null,
+   "gainedPerDay": 16900,
    "group": "UG",
    "id": "3CyKLwlqtYmQxNt4cWflKx",
    "image": "https://i.scdn.co/image/ab6761610000e5ebd2f15ec28e3f9abe7933da50",
-   "listeners": 789300,
-   "listenersChange": 15.1,
-   "listenersGained": 103300,
+   "listeners": 1000000,
+   "listenersChange": 13.4,
+   "listenersGained": 118300,
    "meter": {
     "evidence": [
-     "Reach: 789K listeners, 21% of the smallest mainstream act we track",
+     "Reach: 1M listeners, 25% of the smallest mainstream act we track",
      "No features with mainstream stars yet",
      "Not on the daily stream charts yet"
     ],
@@ -3009,9 +3452,9 @@
     "parts": {
      "charts": 0,
      "features": 0,
-     "reach": 10
+     "reach": 12
     },
-    "score": 10
+    "score": 12
    },
    "name": "scottyolorin",
    "series": [
@@ -3064,6 +3507,61 @@
      "2026-12-02",
      789300,
      null
+    ],
+    [
+     "2026-12-03",
+     810600,
+     null
+    ],
+    [
+     "2026-12-04",
+     837200,
+     null
+    ],
+    [
+     "2026-12-05",
+     null,
+     null
+    ],
+    [
+     "2026-12-06",
+     881700,
+     null
+    ],
+    [
+     "2026-12-07",
+     917000,
+     null
+    ],
+    [
+     "2026-12-08",
+     917000,
+     null
+    ],
+    [
+     "2026-12-09",
+     951500,
+     null
+    ],
+    [
+     "2026-12-10",
+     951500,
+     null
+    ],
+    [
+     "2026-12-11",
+     974500,
+     null
+    ],
+    [
+     "2026-12-12",
+     995200,
+     null
+    ],
+    [
+     "2026-12-13",
+     1000000,
+     null
     ]
    ],
    "songs": {
@@ -3087,12 +3585,230 @@
     "label": "In Motion",
     "text": "in motion"
    },
-   "summary": "789K monthly listeners · about 1/5 of ODUMODUBLVCK's audience · up 15.1% since 25 Nov (+103K listeners)",
+   "summary": "1M monthly listeners · about 1/4 of Shallipopi's audience · up 13.4% since 6 Dec (+118K listeners)",
    "totalStreams": null
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
+   "collaborators": [
+    {
+     "example": "Kwanta",
+     "first": "2025-09-02",
+     "group": "UG",
+     "id": "6eEW31SqGa8zKe3ibfTCdH",
+     "name": "Zaylevelten",
+     "songs": 2
+    },
+    {
+     "example": "WHATS POPPING?¿",
+     "first": "2026-08-14",
+     "group": "UG",
+     "id": "5KbCVC6DvprtEp30AA093z",
+     "name": "DaveTheOracle",
+     "songs": 1
+    },
+    {
+     "example": "Abj City Vibrations",
+     "first": "2025-09-19",
+     "group": "UG",
+     "id": "2DL38TZNK8x8hxvnxNkQB5",
+     "name": "Kobilou",
+     "songs": 1
+    },
+    {
+     "example": "WHATS POPPING?¿",
+     "first": "2026-08-14",
+     "group": "UG",
+     "id": "3CyKLwlqtYmQxNt4cWflKx",
+     "name": "scottyolorin",
+     "songs": 1
+    }
+   ],
+   "comparison": "about 1/4 of Shallipopi's audience",
+   "dailyChange": 0.0,
+   "dailyStreams": 132051,
+   "debate": null,
+   "driver": null,
+   "gainedPerDay": 12971,
+   "group": "UG",
+   "id": "5L1Xcdtf6MxLmEvpGMw3g4",
+   "image": null,
+   "listeners": 925000,
+   "listenersChange": 10.9,
+   "listenersGained": 90800,
+   "meter": {
+    "evidence": [
+     "Reach: 925K listeners, 23% of the smallest mainstream act we track",
+     "No features with mainstream stars yet",
+     "On Spotify's daily stream charts (kworb)"
+    ],
+    "label": "Underground",
+    "parts": {
+     "charts": 20,
+     "features": 0,
+     "reach": 12
+    },
+    "score": 32
+   },
+   "name": "Ayjay bobo",
+   "series": [
+    [
+     "2026-12-01",
+     799200,
+     132051
+    ],
+    [
+     "2026-12-02",
+     801000,
+     132051
+    ],
+    [
+     "2026-12-03",
+     804300,
+     132051
+    ],
+    [
+     "2026-12-04",
+     812800,
+     132051
+    ],
+    [
+     "2026-12-05",
+     825000,
+     132051
+    ],
+    [
+     "2026-12-06",
+     834200,
+     132051
+    ],
+    [
+     "2026-12-07",
+     847400,
+     132051
+    ],
+    [
+     "2026-12-08",
+     847400,
+     132051
+    ],
+    [
+     "2026-12-09",
+     887400,
+     132051
+    ],
+    [
+     "2026-12-10",
+     887400,
+     132051
+    ],
+    [
+     "2026-12-11",
+     913100,
+     132051
+    ],
+    [
+     "2026-12-12",
+     919400,
+     132051
+    ],
+    [
+     "2026-12-13",
+     925000,
+     132051
+    ]
+   ],
+   "songs": {
+    "charting": true,
+    "features": [
+     {
+      "change": 0.0,
+      "daily": 88755,
+      "feature": true,
+      "gained": 0,
+      "id": "0LtlZUDZ016cvT9Dp7J21j",
+      "since": "2026-12-06",
+      "title": "HOW FAR",
+      "total": 20423230
+     },
+     {
+      "change": 0.0,
+      "daily": 24939,
+      "feature": true,
+      "gained": 0,
+      "id": "4X4cghVmisiTbcu59iLLZ8",
+      "since": "2026-12-06",
+      "title": "HOW FAR - Remix",
+      "total": 3817601
+     },
+     {
+      "change": 0.0,
+      "daily": 3815,
+      "feature": true,
+      "gained": 0,
+      "id": "0HtsDfad2sECRUyIeSIjC3",
+      "since": "2026-12-06",
+      "title": "SHIMA II",
+      "total": 852083
+     }
+    ],
+    "latest": null,
+    "top": [
+     {
+      "change": 0.0,
+      "daily": 7808,
+      "feature": false,
+      "gained": 0,
+      "id": "0aEoCfJ7sVrrdfgYBsa5gB",
+      "since": "2026-12-06",
+      "title": "SoBoBo",
+      "total": 708813
+     },
+     {
+      "change": 0.0,
+      "daily": 5402,
+      "feature": false,
+      "gained": 0,
+      "id": "4mpntMk3Jh1aZ9K6AQ4TDd",
+      "since": "2026-12-06",
+      "title": "2seconds (Ewo)",
+      "total": 554182
+     },
+     {
+      "change": 0.0,
+      "daily": 1332,
+      "feature": false,
+      "gained": 0,
+      "id": "3gfTuerTH4jSNk5XQ1Gr2u",
+      "since": "2026-12-06",
+      "title": "Kwanta",
+      "total": 183926
+     },
+     {
+      "change": null,
+      "daily": 0,
+      "feature": false,
+      "gained": 0,
+      "id": "77nhrCpmznqk5XdY9PKBKY",
+      "since": "2026-12-06",
+      "title": "Oromasisi",
+      "total": 151764
+     }
+    ]
+   },
+   "status": {
+    "icon": "🚀",
+    "key": "rising",
+    "label": "In Motion",
+    "text": "in motion"
+   },
+   "summary": "925K monthly listeners · about 1/4 of Shallipopi's audience · up 10.9% since 6 Dec (+91K listeners)",
+   "totalStreams": 26691599
+  },
+  {
+   "changeDays": 7,
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "j rice",
@@ -3191,26 +3907,21 @@
      "songs": 1
     }
    ],
-   "comparison": "about 1/5 of ODUMODUBLVCK's audience",
-   "dailyChange": 10.3,
-   "dailyStreams": 356614,
+   "comparison": "about 1/5 of Shallipopi's audience",
+   "dailyChange": 0.0,
+   "dailyStreams": 519193,
    "debate": null,
-   "driver": {
-    "date": "2026-11-20",
-    "kind": "likely",
-    "title": "Guap Up",
-    "type": "single"
-   },
-   "gainedPerDay": 4529,
+   "driver": null,
+   "gainedPerDay": 8700,
    "group": "UG",
    "id": "6eEW31SqGa8zKe3ibfTCdH",
    "image": "https://i.scdn.co/image/ab6761610000e5eb8cb6f41a7b13a707841505ba",
-   "listeners": 769900,
-   "listenersChange": 4.3,
-   "listenersGained": 31700,
+   "listeners": 874600,
+   "listenersChange": 7.5,
+   "listenersGained": 60900,
    "meter": {
     "evidence": [
-     "Reach: 770K listeners, 20% of the smallest mainstream act we track",
+     "Reach: 875K listeners, 22% of the smallest mainstream act we track",
      "Features with mainstream stars: ODUMODUBLVCK",
      "On Spotify's daily stream charts (kworb)"
     ],
@@ -3218,9 +3929,9 @@
     "parts": {
      "charts": 20,
      "features": 10,
-     "reach": 10
+     "reach": 11
     },
-    "score": 40
+    "score": 41
    },
    "name": "Zaylevelten",
    "series": [
@@ -3273,40 +3984,95 @@
      "2026-12-02",
      769900,
      356614
+    ],
+    [
+     "2026-12-03",
+     778500,
+     356614
+    ],
+    [
+     "2026-12-04",
+     787100,
+     356614
+    ],
+    [
+     "2026-12-05",
+     795700,
+     356614
+    ],
+    [
+     "2026-12-06",
+     813700,
+     519193
+    ],
+    [
+     "2026-12-07",
+     831400,
+     519193
+    ],
+    [
+     "2026-12-08",
+     831400,
+     519193
+    ],
+    [
+     "2026-12-09",
+     846300,
+     519193
+    ],
+    [
+     "2026-12-10",
+     846300,
+     519193
+    ],
+    [
+     "2026-12-11",
+     853800,
+     519193
+    ],
+    [
+     "2026-12-12",
+     863200,
+     519193
+    ],
+    [
+     "2026-12-13",
+     874600,
+     519193
     ]
    ],
    "songs": {
     "charting": true,
     "features": [
      {
-      "change": 4.6,
-      "daily": 16022,
+      "change": 0.0,
+      "daily": 17980,
       "feature": true,
-      "gained": 176242,
+      "gained": 0,
       "id": "3WFHfn4CPnm1uNnDYJ0KzG",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Chose Me",
-      "total": 7125611
+      "total": 7305416
      },
      {
-      "change": 18.6,
-      "daily": 26726,
+      "change": 0.0,
+      "daily": 26917,
       "feature": true,
-      "gained": 293986,
+      "gained": 0,
       "id": "48RKc1nauDnXRBMOuvjxFy",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Shoki (feat. Zaylevelten)",
-      "total": 4290000
+      "total": 4559170
      },
      {
-      "change": 1.2,
-      "daily": 17912,
+      "change": 0.0,
+      "daily": 17674,
       "feature": true,
-      "gained": 197040,
+      "gained": 0,
       "id": "5IVdYdrTLndg67bZMcwF7c",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Lalakula",
-      "total": 1863023
+      "total": 2039765
      }
     ],
     "latest": {
@@ -3321,54 +4087,54 @@
     },
     "top": [
      {
-      "change": 14.8,
-      "daily": 25784,
+      "change": 0.0,
+      "daily": 29179,
       "feature": false,
-      "gained": 283634,
+      "gained": 0,
       "id": "7ntMsrnoWAyqGBsNvNBEoo",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Wuse Tu",
-      "total": 17440478
+      "total": 17732276
      },
      {
-      "change": 13.0,
-      "daily": 20986,
+      "change": 0.0,
+      "daily": 24733,
       "feature": false,
-      "gained": 230846,
+      "gained": 0,
       "id": "6Jq0NgtIcahnry0fejYsLn",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Guide Pass",
-      "total": 11063916
+      "total": 11311250
      },
      {
-      "change": 5.7,
-      "daily": 41994,
+      "change": 0.0,
+      "daily": 45564,
       "feature": false,
-      "gained": 461942,
+      "gained": 0,
       "id": "0irepDRnu3PA8EoLY9Lq8M",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Tease Me",
-      "total": 8448217
+      "total": 8903859
      },
      {
-      "change": 21.1,
-      "daily": 21827,
+      "change": 0.0,
+      "daily": 31635,
       "feature": false,
-      "gained": 240103,
+      "gained": 0,
       "id": "7Dh41uXgydFUlQjwmPAOlE",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Muzz",
-      "total": 8281507
+      "total": 8597857
      },
      {
-      "change": 35.3,
-      "daily": 15225,
+      "change": 0.0,
+      "daily": 16665,
       "feature": false,
-      "gained": 167476,
+      "gained": 0,
       "id": "3CSgUow1Xf19P5qqDJcnie",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Bali",
-      "total": 7080523
+      "total": 7247177
      }
     ]
    },
@@ -3378,288 +4144,12 @@
     "label": "In Motion",
     "text": "in motion"
    },
-   "summary": "770K monthly listeners · about 1/5 of ODUMODUBLVCK's audience · up 4.3% since 25 Nov (+32K listeners)",
-   "totalStreams": 138763176
+   "summary": "875K monthly listeners · about 1/5 of Shallipopi's audience · up 7.5% since 6 Dec (+61K listeners)",
+   "totalStreams": 144848496
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
-   "collaborators": [
-    {
-     "example": "Funeral Disco",
-     "first": "2024-03-19",
-     "group": "UG",
-     "id": "5toMJY8OHE9np3f4Hh0wCy",
-     "name": "Ravington",
-     "songs": 4
-    },
-    {
-     "example": "ar1gato 2 you",
-     "first": "2026-03-30",
-     "group": "UG",
-     "id": "3hXlGRJuBMCg9xJ41BSWkf",
-     "name": "ARTSALGHUL",
-     "songs": 3
-    },
-    {
-     "example": "Prayers Up (feat. KindlyNxsh & Wave$tar)",
-     "first": "2025-10-18",
-     "group": "other",
-     "id": "12kjvw4e3gLp6qVHO65n7W",
-     "name": "Blaqbonez",
-     "songs": 3
-    },
-    {
-     "example": "amatem. (feat. ARTSALGHUL, WAVE$TAR & Bkay)",
-     "first": "2026-11-16",
-     "group": "other",
-     "id": "7urO0i2T8Ta9E9xAuOD1d6",
-     "name": "10Ten",
-     "songs": 2
-    },
-    {
-     "example": "Prayers Up (feat. KindlyNxsh & Wave$tar)",
-     "first": "2025-10-18",
-     "group": "other",
-     "id": "10G2iWM2FoafpNGqXZ9QMR",
-     "name": "KindlyNxsh",
-     "songs": 2
-    },
-    {
-     "example": "Escaladizzy",
-     "first": "2025-06-06",
-     "group": "UG",
-     "id": "1VBjib1ykqXxss9Tw5YuR9",
-     "name": "Mavo",
-     "songs": 2
-    },
-    {
-     "example": "Swear!",
-     "first": "2024-07-01",
-     "group": "other",
-     "id": "3YZW6xRMNPj57dx36Eb2Yd",
-     "name": "Buff Lou",
-     "songs": 1
-    },
-    {
-     "example": "Top Swag",
-     "first": "2026-10-16",
-     "group": "UG",
-     "id": "5KbCVC6DvprtEp30AA093z",
-     "name": "DaveTheOracle",
-     "songs": 1
-    },
-    {
-     "example": "Swear!",
-     "first": "2024-07-01",
-     "group": "other",
-     "id": "4vqK18ff2fID1b43nhIKK6",
-     "name": "Favour Dre",
-     "songs": 1
-    },
-    {
-     "example": "Swear!",
-     "first": "2024-07-01",
-     "group": "other",
-     "id": "6SL6GEDCDVZFEvo3ewugni",
-     "name": "Madisin!",
-     "songs": 1
-    },
-    {
-     "example": "Swear!",
-     "first": "2024-07-01",
-     "group": "other",
-     "id": "2w34rjWGumCU3vOiCVd3J6",
-     "name": "R33NZO",
-     "songs": 1
-    },
-    {
-     "example": "CANACETAMOL",
-     "first": "2025-11-26",
-     "group": "UG",
-     "id": "4mCGYkTmNnEsnTrIr3atNB",
-     "name": "Straffitti",
-     "songs": 1
-    }
-   ],
-   "comparison": "about 1/5 of ODUMODUBLVCK's audience",
-   "dailyChange": 0.0,
-   "dailyStreams": 68313,
-   "debate": null,
-   "driver": null,
-   "gainedPerDay": -1414,
-   "group": "UG",
-   "id": "35l6bXa97M4hhvQ3e058PZ",
-   "image": "https://i.scdn.co/image/ab6761610000e5eb7d34e50e32f6894e29414e4f",
-   "listeners": 729600,
-   "listenersChange": -1.3,
-   "listenersGained": -9900,
-   "meter": {
-    "evidence": [
-     "Reach: 730K listeners, 19% of the smallest mainstream act we track",
-     "No features with mainstream stars yet",
-     "On Spotify's daily stream charts (kworb)"
-    ],
-    "label": "Underground",
-    "parts": {
-     "charts": 20,
-     "features": 0,
-     "reach": 10
-    },
-    "score": 30
-   },
-   "name": "Wave$tar",
-   "series": [
-    [
-     "2026-11-23",
-     735200,
-     68313
-    ],
-    [
-     "2026-11-24",
-     740500,
-     68313
-    ],
-    [
-     "2026-11-25",
-     739500,
-     68313
-    ],
-    [
-     "2026-11-26",
-     737400,
-     68313
-    ],
-    [
-     "2026-11-27",
-     737200,
-     68313
-    ],
-    [
-     "2026-11-28",
-     736800,
-     68313
-    ],
-    [
-     "2026-11-29",
-     733800,
-     68313
-    ],
-    [
-     "2026-11-30",
-     731000,
-     68313
-    ],
-    [
-     "2026-12-01",
-     731000,
-     68313
-    ],
-    [
-     "2026-12-02",
-     729600,
-     68313
-    ]
-   ],
-   "songs": {
-    "charting": true,
-    "features": [
-     {
-      "change": 0.0,
-      "daily": 44231,
-      "feature": true,
-      "gained": 0,
-      "id": "78lEwmE6xpWtwHhS8D9Fw2",
-      "since": "2026-11-25",
-      "title": "Escaladizzy",
-      "total": 19591134
-     },
-     {
-      "change": 0.0,
-      "daily": 1654,
-      "feature": true,
-      "gained": 0,
-      "id": "3MheCufPQMaThbWLxsQMgl",
-      "since": "2026-11-25",
-      "title": "Prayers Up (feat. KindlyNxsh & Wave$tar)",
-      "total": 732730
-     }
-    ],
-    "latest": {
-     "charting": false,
-     "daily": null,
-     "date": "2026-10-16",
-     "id": "7kmtp8xQRcKiHEdNWelgCW",
-     "name": "Top Swag",
-     "total": null,
-     "tracks": [],
-     "type": "single"
-    },
-    "top": [
-     {
-      "change": 0.0,
-      "daily": 4852,
-      "feature": false,
-      "gained": 0,
-      "id": "0a5op0YPLCk6VkU65mOq8w",
-      "since": "2026-11-25",
-      "title": "CANACETAMOL",
-      "total": 2007529
-     },
-     {
-      "change": 0.0,
-      "daily": 7267,
-      "feature": false,
-      "gained": 0,
-      "id": "6W6BpsZf0JiSI77kSz1E0K",
-      "since": "2026-11-25",
-      "title": "PRADA BBY",
-      "total": 1491104
-     },
-     {
-      "change": 0.0,
-      "daily": 2593,
-      "feature": false,
-      "gained": 0,
-      "id": "6nwdfUPfaj2zZIEdZYA1IW",
-      "since": "2026-11-25",
-      "title": "TALES OF A YAHOO BOY .",
-      "total": 762994
-     },
-     {
-      "change": 0.0,
-      "daily": 2365,
-      "feature": false,
-      "gained": 0,
-      "id": "2ANLXD0iDLX9V98weJhx9M",
-      "since": "2026-11-25",
-      "title": "TRAP",
-      "total": 557473
-     },
-     {
-      "change": 0.0,
-      "daily": 1542,
-      "feature": false,
-      "gained": 0,
-      "id": "2n70ZM256fz7eLbpgMORC4",
-      "since": "2026-11-25",
-      "title": "FAST LIFE FREE$TYLE.",
-      "total": 410230
-     }
-    ]
-   },
-   "status": {
-    "icon": "▼",
-    "key": "dipping",
-    "label": "Slowing",
-    "text": "slowing slightly"
-   },
-   "summary": "730K monthly listeners · about 1/5 of ODUMODUBLVCK's audience · down 1.3% since 25 Nov (-9.9K listeners)",
-   "totalStreams": 26809207
-  },
-  {
-   "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "Soldier",
@@ -3758,26 +4248,21 @@
      "songs": 2
     }
    ],
-   "comparison": "about 1/5 of ODUMODUBLVCK's audience",
+   "comparison": "about 1/5 of Shallipopi's audience",
    "dailyChange": 0.0,
    "dailyStreams": 83499,
    "debate": null,
-   "driver": {
-    "date": "2026-11-13",
-    "kind": "likely",
-    "title": "Offline",
-    "type": "single"
-   },
-   "gainedPerDay": 2814,
+   "driver": null,
+   "gainedPerDay": 5257,
    "group": "UG",
    "id": "4Z3LLYwCpB9OKKaSttnapP",
    "image": "https://i.scdn.co/image/ab6761610000e5ebb536aa4594353ea47262195e",
-   "listeners": 708800,
-   "listenersChange": 2.9,
-   "listenersGained": 19700,
+   "listeners": 760900,
+   "listenersChange": 5.1,
+   "listenersGained": 36800,
    "meter": {
     "evidence": [
-     "Reach: 709K listeners, 19% of the smallest mainstream act we track",
+     "Reach: 761K listeners, 19% of the smallest mainstream act we track",
      "No features with mainstream stars yet",
      "On Spotify's daily stream charts (kworb)"
     ],
@@ -3785,9 +4270,9 @@
     "parts": {
      "charts": 20,
      "features": 0,
-     "reach": 9
+     "reach": 10
     },
-    "score": 29
+    "score": 30
    },
    "name": "Priesst",
    "series": [
@@ -3840,6 +4325,61 @@
      "2026-12-02",
      708800,
      83499
+    ],
+    [
+     "2026-12-03",
+     710800,
+     83499
+    ],
+    [
+     "2026-12-04",
+     713500,
+     83499
+    ],
+    [
+     "2026-12-05",
+     720300,
+     83499
+    ],
+    [
+     "2026-12-06",
+     724100,
+     83499
+    ],
+    [
+     "2026-12-07",
+     727500,
+     83499
+    ],
+    [
+     "2026-12-08",
+     734400,
+     83499
+    ],
+    [
+     "2026-12-09",
+     749800,
+     83499
+    ],
+    [
+     "2026-12-10",
+     749800,
+     83499
+    ],
+    [
+     "2026-12-11",
+     754200,
+     83499
+    ],
+    [
+     "2026-12-12",
+     762300,
+     83499
+    ],
+    [
+     "2026-12-13",
+     760900,
+     83499
     ]
    ],
    "songs": {
@@ -3851,7 +4391,7 @@
       "feature": true,
       "gained": 0,
       "id": "7ujipZpOFtgT0EZb0WkYoB",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Soldier",
       "total": 3778544
      },
@@ -3861,7 +4401,7 @@
       "feature": true,
       "gained": 0,
       "id": "09hUR99bHXGi7MQAeUWxQ5",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Tomorrow - Kurima Version",
       "total": 1492026
      },
@@ -3871,7 +4411,7 @@
       "feature": true,
       "gained": 0,
       "id": "0rr63wJFZJNILXcdpHTrD0",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "AMIRI",
       "total": 1185641
      }
@@ -3893,7 +4433,7 @@
       "feature": false,
       "gained": 0,
       "id": "0MZxm2o1pedxNPD0ORiwgg",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Akonuche",
       "total": 10514111
      },
@@ -3903,7 +4443,7 @@
       "feature": false,
       "gained": 0,
       "id": "2uuGsYiBB32ZRMqL6SXvGm",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Akonuche - Remix",
       "total": 5126143
      },
@@ -3913,7 +4453,7 @@
       "feature": false,
       "gained": 0,
       "id": "2JePyTyj5nmjDe2ovgCChq",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "Omo",
       "total": 3631256
      },
@@ -3923,7 +4463,7 @@
       "feature": false,
       "gained": 0,
       "id": "65aQ76660Dd6rn40UwQVgM",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "FAMILY",
       "total": 3237972
      },
@@ -3933,7 +4473,7 @@
       "feature": false,
       "gained": 0,
       "id": "55X9Uv3sgptw3HmgU5LKr0",
-      "since": "2026-11-25",
+      "since": "2026-12-06",
       "title": "11:11",
       "total": 2367680
      }
@@ -3945,12 +4485,343 @@
     "label": "In Motion",
     "text": "in motion"
    },
-   "summary": "709K monthly listeners · about 1/5 of ODUMODUBLVCK's audience · up 2.9% since 25 Nov (+20K listeners)",
+   "summary": "761K monthly listeners · about 1/5 of Shallipopi's audience · up 5.1% since 6 Dec (+37K listeners)",
    "totalStreams": 41868378
   },
   {
-   "changeDays": 1,
-   "changeSince": "2026-12-01",
+   "changeDays": 7,
+   "changeSince": "2026-12-06",
+   "collaborators": [
+    {
+     "example": "Funeral Disco",
+     "first": "2024-03-19",
+     "group": "UG",
+     "id": "5toMJY8OHE9np3f4Hh0wCy",
+     "name": "Ravington",
+     "songs": 4
+    },
+    {
+     "example": "ar1gato 2 you",
+     "first": "2026-03-30",
+     "group": "UG",
+     "id": "3hXlGRJuBMCg9xJ41BSWkf",
+     "name": "ARTSALGHUL",
+     "songs": 3
+    },
+    {
+     "example": "Prayers Up (feat. KindlyNxsh & Wave$tar)",
+     "first": "2025-10-18",
+     "group": "other",
+     "id": "12kjvw4e3gLp6qVHO65n7W",
+     "name": "Blaqbonez",
+     "songs": 3
+    },
+    {
+     "example": "amatem. (feat. ARTSALGHUL, WAVE$TAR & Bkay)",
+     "first": "2026-11-16",
+     "group": "other",
+     "id": "7urO0i2T8Ta9E9xAuOD1d6",
+     "name": "10Ten",
+     "songs": 2
+    },
+    {
+     "example": "Prayers Up (feat. KindlyNxsh & Wave$tar)",
+     "first": "2025-10-18",
+     "group": "other",
+     "id": "10G2iWM2FoafpNGqXZ9QMR",
+     "name": "KindlyNxsh",
+     "songs": 2
+    },
+    {
+     "example": "Escaladizzy",
+     "first": "2025-06-06",
+     "group": "UG",
+     "id": "1VBjib1ykqXxss9Tw5YuR9",
+     "name": "Mavo",
+     "songs": 2
+    },
+    {
+     "example": "Swear!",
+     "first": "2024-07-01",
+     "group": "other",
+     "id": "3YZW6xRMNPj57dx36Eb2Yd",
+     "name": "Buff Lou",
+     "songs": 1
+    },
+    {
+     "example": "Top Swag",
+     "first": "2026-10-16",
+     "group": "UG",
+     "id": "5KbCVC6DvprtEp30AA093z",
+     "name": "DaveTheOracle",
+     "songs": 1
+    },
+    {
+     "example": "Swear!",
+     "first": "2024-07-01",
+     "group": "other",
+     "id": "4vqK18ff2fID1b43nhIKK6",
+     "name": "Favour Dre",
+     "songs": 1
+    },
+    {
+     "example": "Swear!",
+     "first": "2024-07-01",
+     "group": "other",
+     "id": "6SL6GEDCDVZFEvo3ewugni",
+     "name": "Madisin!",
+     "songs": 1
+    },
+    {
+     "example": "Swear!",
+     "first": "2024-07-01",
+     "group": "other",
+     "id": "2w34rjWGumCU3vOiCVd3J6",
+     "name": "R33NZO",
+     "songs": 1
+    },
+    {
+     "example": "CANACETAMOL",
+     "first": "2025-11-26",
+     "group": "UG",
+     "id": "4mCGYkTmNnEsnTrIr3atNB",
+     "name": "Straffitti",
+     "songs": 1
+    }
+   ],
+   "comparison": "about 1/5 of Shallipopi's audience",
+   "dailyChange": 0.0,
+   "dailyStreams": 68313,
+   "debate": null,
+   "driver": null,
+   "gainedPerDay": 2214,
+   "group": "UG",
+   "id": "35l6bXa97M4hhvQ3e058PZ",
+   "image": "https://i.scdn.co/image/ab6761610000e5eb7d34e50e32f6894e29414e4f",
+   "listeners": 748600,
+   "listenersChange": 2.1,
+   "listenersGained": 15500,
+   "meter": {
+    "evidence": [
+     "Reach: 749K listeners, 19% of the smallest mainstream act we track",
+     "No features with mainstream stars yet",
+     "On Spotify's daily stream charts (kworb)"
+    ],
+    "label": "Underground",
+    "parts": {
+     "charts": 20,
+     "features": 0,
+     "reach": 9
+    },
+    "score": 29
+   },
+   "name": "Wave$tar",
+   "series": [
+    [
+     "2026-11-23",
+     735200,
+     68313
+    ],
+    [
+     "2026-11-24",
+     740500,
+     68313
+    ],
+    [
+     "2026-11-25",
+     739500,
+     68313
+    ],
+    [
+     "2026-11-26",
+     737400,
+     68313
+    ],
+    [
+     "2026-11-27",
+     737200,
+     68313
+    ],
+    [
+     "2026-11-28",
+     736800,
+     68313
+    ],
+    [
+     "2026-11-29",
+     733800,
+     68313
+    ],
+    [
+     "2026-11-30",
+     731000,
+     68313
+    ],
+    [
+     "2026-12-01",
+     731000,
+     68313
+    ],
+    [
+     "2026-12-02",
+     729600,
+     68313
+    ],
+    [
+     "2026-12-03",
+     730600,
+     68313
+    ],
+    [
+     "2026-12-04",
+     730800,
+     68313
+    ],
+    [
+     "2026-12-05",
+     731000,
+     68313
+    ],
+    [
+     "2026-12-06",
+     733100,
+     68313
+    ],
+    [
+     "2026-12-07",
+     730700,
+     68313
+    ],
+    [
+     "2026-12-08",
+     730700,
+     68313
+    ],
+    [
+     "2026-12-09",
+     728000,
+     68313
+    ],
+    [
+     "2026-12-10",
+     728000,
+     68313
+    ],
+    [
+     "2026-12-11",
+     725600,
+     68313
+    ],
+    [
+     "2026-12-12",
+     726800,
+     68313
+    ],
+    [
+     "2026-12-13",
+     748600,
+     68313
+    ]
+   ],
+   "songs": {
+    "charting": true,
+    "features": [
+     {
+      "change": 0.0,
+      "daily": 44231,
+      "feature": true,
+      "gained": 0,
+      "id": "78lEwmE6xpWtwHhS8D9Fw2",
+      "since": "2026-12-06",
+      "title": "Escaladizzy",
+      "total": 19591134
+     },
+     {
+      "change": 0.0,
+      "daily": 1654,
+      "feature": true,
+      "gained": 0,
+      "id": "3MheCufPQMaThbWLxsQMgl",
+      "since": "2026-12-06",
+      "title": "Prayers Up (feat. KindlyNxsh & Wave$tar)",
+      "total": 732730
+     }
+    ],
+    "latest": {
+     "charting": false,
+     "daily": null,
+     "date": "2026-10-16",
+     "id": "7kmtp8xQRcKiHEdNWelgCW",
+     "name": "Top Swag",
+     "total": null,
+     "tracks": [],
+     "type": "single"
+    },
+    "top": [
+     {
+      "change": 0.0,
+      "daily": 4852,
+      "feature": false,
+      "gained": 0,
+      "id": "0a5op0YPLCk6VkU65mOq8w",
+      "since": "2026-12-06",
+      "title": "CANACETAMOL",
+      "total": 2007529
+     },
+     {
+      "change": 0.0,
+      "daily": 7267,
+      "feature": false,
+      "gained": 0,
+      "id": "6W6BpsZf0JiSI77kSz1E0K",
+      "since": "2026-12-06",
+      "title": "PRADA BBY",
+      "total": 1491104
+     },
+     {
+      "change": 0.0,
+      "daily": 2593,
+      "feature": false,
+      "gained": 0,
+      "id": "6nwdfUPfaj2zZIEdZYA1IW",
+      "since": "2026-12-06",
+      "title": "TALES OF A YAHOO BOY .",
+      "total": 762994
+     },
+     {
+      "change": 0.0,
+      "daily": 2365,
+      "feature": false,
+      "gained": 0,
+      "id": "2ANLXD0iDLX9V98weJhx9M",
+      "since": "2026-12-06",
+      "title": "TRAP",
+      "total": 557473
+     },
+     {
+      "change": 0.0,
+      "daily": 1542,
+      "feature": false,
+      "gained": 0,
+      "id": "2n70ZM256fz7eLbpgMORC4",
+      "since": "2026-12-06",
+      "title": "FAST LIFE FREE$TYLE.",
+      "total": 410230
+     }
+    ]
+   },
+   "status": {
+    "icon": "🚀",
+    "key": "rising",
+    "label": "In Motion",
+    "text": "in motion"
+   },
+   "summary": "749K monthly listeners · about 1/5 of Shallipopi's audience · up 2.1% since 6 Dec (+16K listeners)",
+   "totalStreams": 26809207
+  },
+  {
+   "changeDays": 7,
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "TẸ WO",
@@ -3977,21 +4848,21 @@
      "songs": 1
     }
    ],
-   "comparison": "about 1/5 of ODUMODUBLVCK's audience",
+   "comparison": "about 1/6 of Shallipopi's audience",
    "dailyChange": null,
    "dailyStreams": 0,
    "debate": null,
    "driver": null,
-   "gainedPerDay": -1900,
+   "gainedPerDay": 1114,
    "group": "UG",
    "id": "4mCGYkTmNnEsnTrIr3atNB",
    "image": null,
-   "listeners": 696000,
-   "listenersChange": -0.3,
-   "listenersGained": -1900,
+   "listeners": 706700,
+   "listenersChange": 1.1,
+   "listenersGained": 7800,
    "meter": {
     "evidence": [
-     "Reach: 696K listeners, 18% of the smallest mainstream act we track",
+     "Reach: 707K listeners, 18% of the smallest mainstream act we track",
      "No features with mainstream stars yet",
      "Not on the daily stream charts yet"
     ],
@@ -4014,6 +4885,61 @@
      "2026-12-02",
      696000,
      0
+    ],
+    [
+     "2026-12-03",
+     695000,
+     0
+    ],
+    [
+     "2026-12-04",
+     695300,
+     0
+    ],
+    [
+     "2026-12-05",
+     696600,
+     0
+    ],
+    [
+     "2026-12-06",
+     698900,
+     0
+    ],
+    [
+     "2026-12-07",
+     706700,
+     0
+    ],
+    [
+     "2026-12-08",
+     706700,
+     0
+    ],
+    [
+     "2026-12-09",
+     715100,
+     0
+    ],
+    [
+     "2026-12-10",
+     715100,
+     0
+    ],
+    [
+     "2026-12-11",
+     718500,
+     0
+    ],
+    [
+     "2026-12-12",
+     709600,
+     0
+    ],
+    [
+     "2026-12-13",
+     706700,
+     0
     ]
    ],
    "songs": {
@@ -4023,9 +4949,9 @@
       "change": null,
       "daily": 0,
       "feature": true,
-      "gained": null,
+      "gained": 0,
       "id": "0a5op0YPLCk6VkU65mOq8w",
-      "since": null,
+      "since": "2026-12-06",
       "title": "CANACETAMOL",
       "total": 1430967
      }
@@ -4036,9 +4962,9 @@
       "change": null,
       "daily": 0,
       "feature": false,
-      "gained": null,
+      "gained": 0,
       "id": "5oDrEImLLhf2Gx1sFoqJ24",
-      "since": null,
+      "since": "2026-12-06",
       "title": "CALYPSO RIDDIM (BONUS TRACK)",
       "total": 1390830
      },
@@ -4046,9 +4972,9 @@
       "change": null,
       "daily": 0,
       "feature": false,
-      "gained": null,
+      "gained": 0,
       "id": "3lnsT7I4juAhMR5SHmCOOk",
-      "since": null,
+      "since": "2026-12-06",
       "title": "MARIA",
       "total": 1138459
      },
@@ -4056,9 +4982,9 @@
       "change": null,
       "daily": 0,
       "feature": false,
-      "gained": null,
+      "gained": 0,
       "id": "26Sfe1QTSNynNqLVbt9PfF",
-      "since": null,
+      "since": "2026-12-06",
       "title": "PERSONALLY",
       "total": 968428
      },
@@ -4066,9 +4992,9 @@
       "change": null,
       "daily": 0,
       "feature": false,
-      "gained": null,
+      "gained": 0,
       "id": "4cqEI7xvTKbIz5uccctGBo",
-      "since": null,
+      "since": "2026-12-06",
       "title": "TẸ WO",
       "total": 712045
      },
@@ -4076,26 +5002,26 @@
       "change": null,
       "daily": 0,
       "feature": false,
-      "gained": null,
+      "gained": 0,
       "id": "3HlJZdyv5UXhi97KqFLFJX",
-      "since": null,
+      "since": "2026-12-06",
       "title": "EL MATADOR",
       "total": 627930
      }
     ]
    },
    "status": {
-    "icon": "▼",
-    "key": "dipping",
-    "label": "Slowing",
-    "text": "slowing slightly"
+    "icon": "▲",
+    "key": "growing",
+    "label": "Moving",
+    "text": "moving"
    },
-   "summary": "696K monthly listeners · about 1/5 of ODUMODUBLVCK's audience · down 0.3% since 1 Dec (-1.9K listeners)",
+   "summary": "707K monthly listeners · about 1/6 of Shallipopi's audience · up 1.1% since 6 Dec (+7.8K listeners)",
    "totalStreams": 8463952
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "FAAJI",
@@ -4194,21 +5120,21 @@
      "songs": 1
     }
    ],
-   "comparison": "about 1/6 of ODUMODUBLVCK's audience",
+   "comparison": "119K listeners behind Straffitti",
    "dailyChange": null,
    "dailyStreams": null,
    "debate": null,
    "driver": null,
-   "gainedPerDay": -4871,
+   "gainedPerDay": 671,
    "group": "UG",
    "id": "5KbCVC6DvprtEp30AA093z",
    "image": "https://i.scdn.co/image/ab6761610000e5eb06437ff341bf0a8ccae0f4d4",
-   "listeners": 590000,
-   "listenersChange": -5.5,
-   "listenersGained": -34100,
+   "listeners": 587900,
+   "listenersChange": 0.8,
+   "listenersGained": 4700,
    "meter": {
     "evidence": [
-     "Reach: 590K listeners, 16% of the smallest mainstream act we track",
+     "Reach: 588K listeners, 15% of the smallest mainstream act we track",
      "No features with mainstream stars yet",
      "Not on the daily stream charts yet"
     ],
@@ -4216,9 +5142,9 @@
     "parts": {
      "charts": 0,
      "features": 0,
-     "reach": 8
+     "reach": 7
     },
-    "score": 8
+    "score": 7
    },
    "name": "DaveTheOracle",
    "series": [
@@ -4271,6 +5197,61 @@
      "2026-12-02",
      590000,
      null
+    ],
+    [
+     "2026-12-03",
+     587600,
+     null
+    ],
+    [
+     "2026-12-04",
+     586000,
+     null
+    ],
+    [
+     "2026-12-05",
+     584900,
+     null
+    ],
+    [
+     "2026-12-06",
+     583200,
+     null
+    ],
+    [
+     "2026-12-07",
+     579000,
+     null
+    ],
+    [
+     "2026-12-08",
+     579000,
+     null
+    ],
+    [
+     "2026-12-09",
+     572900,
+     null
+    ],
+    [
+     "2026-12-10",
+     572900,
+     null
+    ],
+    [
+     "2026-12-11",
+     571500,
+     null
+    ],
+    [
+     "2026-12-12",
+     571500,
+     null
+    ],
+    [
+     "2026-12-13",
+     587900,
+     null
     ]
    ],
    "songs": {
@@ -4289,17 +5270,17 @@
     "top": []
    },
    "status": {
-    "icon": "▼",
-    "key": "falling",
-    "label": "Slowing",
-    "text": "slowing down"
+    "icon": "▲",
+    "key": "growing",
+    "label": "Moving",
+    "text": "moving"
    },
-   "summary": "590K monthly listeners · about 1/6 of ODUMODUBLVCK's audience · down 5.5% since 25 Nov (-34K listeners)",
+   "summary": "588K monthly listeners · 119K listeners behind Straffitti · up 0.8% since 6 Dec (+4.7K listeners)",
    "totalStreams": null
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "PA¥ M€",
@@ -4398,21 +5379,21 @@
      "songs": 1
     }
    ],
-   "comparison": "117K listeners behind DaveTheOracle",
+   "comparison": "71K listeners behind DaveTheOracle",
    "dailyChange": null,
    "dailyStreams": null,
    "debate": null,
    "driver": null,
-   "gainedPerDay": -214,
+   "gainedPerDay": 4200,
    "group": "UG",
    "id": "2DL38TZNK8x8hxvnxNkQB5",
    "image": "https://i.scdn.co/image/ab6761610000e5eba5cc4e33e731174780247105",
-   "listeners": 472700,
-   "listenersChange": -0.3,
-   "listenersGained": -1500,
+   "listeners": 516900,
+   "listenersChange": 6.0,
+   "listenersGained": 29400,
    "meter": {
     "evidence": [
-     "Reach: 473K listeners, 12% of the smallest mainstream act we track",
+     "Reach: 517K listeners, 13% of the smallest mainstream act we track",
      "No features with mainstream stars yet",
      "Not on the daily stream charts yet"
     ],
@@ -4475,6 +5456,61 @@
      "2026-12-02",
      472700,
      null
+    ],
+    [
+     "2026-12-03",
+     473900,
+     null
+    ],
+    [
+     "2026-12-04",
+     477100,
+     null
+    ],
+    [
+     "2026-12-05",
+     482800,
+     null
+    ],
+    [
+     "2026-12-06",
+     487500,
+     null
+    ],
+    [
+     "2026-12-07",
+     494900,
+     null
+    ],
+    [
+     "2026-12-08",
+     494900,
+     null
+    ],
+    [
+     "2026-12-09",
+     502100,
+     null
+    ],
+    [
+     "2026-12-10",
+     502100,
+     null
+    ],
+    [
+     "2026-12-11",
+     507400,
+     null
+    ],
+    [
+     "2026-12-12",
+     512200,
+     null
+    ],
+    [
+     "2026-12-13",
+     516900,
+     null
     ]
    ],
    "songs": {
@@ -4493,17 +5529,17 @@
     "top": []
    },
    "status": {
-    "icon": "▼",
-    "key": "dipping",
-    "label": "Slowing",
-    "text": "slowing slightly"
+    "icon": "🚀",
+    "key": "rising",
+    "label": "In Motion",
+    "text": "in motion"
    },
-   "summary": "473K monthly listeners · 117K listeners behind DaveTheOracle · down 0.3% since 25 Nov (-1.5K listeners)",
+   "summary": "517K monthly listeners · 71K listeners behind DaveTheOracle · up 6.0% since 6 Dec (+29K listeners)",
    "totalStreams": null
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "PRESS AM",
@@ -4602,26 +5638,21 @@
      "songs": 1
     }
    ],
-   "comparison": "128K listeners behind Kobilou",
+   "comparison": "176K listeners behind Kobilou",
    "dailyChange": null,
    "dailyStreams": null,
    "debate": null,
-   "driver": {
-    "date": "2026-11-19",
-    "kind": "likely",
-    "title": "Big Professor",
-    "type": "single"
-   },
-   "gainedPerDay": 5186,
+   "driver": null,
+   "gainedPerDay": -714,
    "group": "UG",
    "id": "4Hz1UttsadDCW4xA41XKoV",
    "image": "https://i.scdn.co/image/ab6761610000e5eb18bde92e1943afe5484189cf",
-   "listeners": 344900,
-   "listenersChange": 11.8,
-   "listenersGained": 36300,
+   "listeners": 340600,
+   "listenersChange": -1.4,
+   "listenersGained": -5000,
    "meter": {
     "evidence": [
-     "Reach: 345K listeners, 9% of the smallest mainstream act we track",
+     "Reach: 341K listeners, 9% of the smallest mainstream act we track",
      "No features with mainstream stars yet",
      "Not on the daily stream charts yet"
     ],
@@ -4629,9 +5660,9 @@
     "parts": {
      "charts": 0,
      "features": 0,
-     "reach": 5
+     "reach": 4
     },
-    "score": 5
+    "score": 4
    },
    "name": "Egertton",
    "series": [
@@ -4684,6 +5715,61 @@
      "2026-12-02",
      344900,
      null
+    ],
+    [
+     "2026-12-03",
+     346000,
+     null
+    ],
+    [
+     "2026-12-04",
+     346300,
+     null
+    ],
+    [
+     "2026-12-05",
+     345900,
+     null
+    ],
+    [
+     "2026-12-06",
+     345600,
+     null
+    ],
+    [
+     "2026-12-07",
+     347700,
+     null
+    ],
+    [
+     "2026-12-08",
+     347700,
+     null
+    ],
+    [
+     "2026-12-09",
+     348500,
+     null
+    ],
+    [
+     "2026-12-10",
+     348500,
+     null
+    ],
+    [
+     "2026-12-11",
+     346400,
+     null
+    ],
+    [
+     "2026-12-12",
+     341600,
+     null
+    ],
+    [
+     "2026-12-13",
+     340600,
+     null
     ]
    ],
    "songs": {
@@ -4702,17 +5788,17 @@
     "top": []
    },
    "status": {
-    "icon": "🚀",
-    "key": "rising",
-    "label": "In Motion",
-    "text": "in motion"
+    "icon": "▼",
+    "key": "dipping",
+    "label": "Slowing",
+    "text": "slowing slightly"
    },
-   "summary": "345K monthly listeners · 128K listeners behind Kobilou · up 11.8% since 25 Nov (+36K listeners)",
+   "summary": "341K monthly listeners · 176K listeners behind Kobilou · down 1.4% since 6 Dec (-5K listeners)",
    "totalStreams": null
   },
   {
-   "changeDays": 1,
-   "changeSince": "2026-12-01",
+   "changeDays": 7,
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "ar1gato 2 you",
@@ -4763,21 +5849,21 @@
      "songs": 1
     }
    ],
-   "comparison": "134K listeners behind Egertton",
+   "comparison": "117K listeners behind Egertton",
    "dailyChange": null,
    "dailyStreams": 0,
    "debate": null,
    "driver": null,
-   "gainedPerDay": -600,
+   "gainedPerDay": 1529,
    "group": "UG",
    "id": "3hXlGRJuBMCg9xJ41BSWkf",
    "image": null,
-   "listeners": 210600,
-   "listenersChange": -0.3,
-   "listenersGained": -600,
+   "listeners": 223400,
+   "listenersChange": 5.0,
+   "listenersGained": 10700,
    "meter": {
     "evidence": [
-     "Reach: 211K listeners, 6% of the smallest mainstream act we track",
+     "Reach: 223K listeners, 6% of the smallest mainstream act we track",
      "No features with mainstream stars yet",
      "Not on the daily stream charts yet"
     ],
@@ -4800,6 +5886,61 @@
      "2026-12-02",
      210600,
      0
+    ],
+    [
+     "2026-12-03",
+     210300,
+     0
+    ],
+    [
+     "2026-12-04",
+     210600,
+     0
+    ],
+    [
+     "2026-12-05",
+     211200,
+     0
+    ],
+    [
+     "2026-12-06",
+     212700,
+     0
+    ],
+    [
+     "2026-12-07",
+     214800,
+     0
+    ],
+    [
+     "2026-12-08",
+     216700,
+     0
+    ],
+    [
+     "2026-12-09",
+     220300,
+     0
+    ],
+    [
+     "2026-12-10",
+     220300,
+     0
+    ],
+    [
+     "2026-12-11",
+     222000,
+     0
+    ],
+    [
+     "2026-12-12",
+     223300,
+     0
+    ],
+    [
+     "2026-12-13",
+     223400,
+     0
     ]
    ],
    "songs": {
@@ -4809,9 +5950,9 @@
       "change": null,
       "daily": 0,
       "feature": true,
-      "gained": null,
+      "gained": 0,
       "id": "4xhAl8bc53MYyDvqUGhSsM",
-      "since": null,
+      "since": "2026-12-06",
       "title": "HUSTLE KPA $$$ (feat. ARTSALGHUL)",
       "total": 1088459
      },
@@ -4819,9 +5960,9 @@
       "change": null,
       "daily": 0,
       "feature": true,
-      "gained": null,
+      "gained": 0,
       "id": "1HGAkDrQS4SAjGO1wUUEJ8",
-      "since": null,
+      "since": "2026-12-06",
       "title": "PRESS AM",
       "total": 453943
      },
@@ -4829,9 +5970,9 @@
       "change": null,
       "daily": 0,
       "feature": true,
-      "gained": null,
+      "gained": 0,
       "id": "0OTuo6s6SL9fgF9i9eCjQL",
-      "since": null,
+      "since": "2026-12-06",
       "title": "E don be - Freestyle",
       "total": 160670
      }
@@ -4842,9 +5983,9 @@
       "change": null,
       "daily": 0,
       "feature": false,
-      "gained": null,
+      "gained": 0,
       "id": "5ICrU96wiopYhZhjCjGVXL",
-      "since": null,
+      "since": "2026-12-06",
       "title": "sl1ck",
       "total": 695638
      },
@@ -4852,9 +5993,9 @@
       "change": null,
       "daily": 0,
       "feature": false,
-      "gained": null,
+      "gained": 0,
       "id": "2bmHmGx3T3fxDOC4oawuNh",
-      "since": null,
+      "since": "2026-12-06",
       "title": "amapiano baddie$",
       "total": 606052
      },
@@ -4862,9 +6003,9 @@
       "change": null,
       "daily": 0,
       "feature": false,
-      "gained": null,
+      "gained": 0,
       "id": "0ZUHbz1wLbdOOnl0lVih23",
-      "since": null,
+      "since": "2026-12-06",
       "title": "ghanamu$tgo",
       "total": 380097
      },
@@ -4872,9 +6013,9 @@
       "change": null,
       "daily": 0,
       "feature": false,
-      "gained": null,
+      "gained": 0,
       "id": "4PIkXFWodP4lNkT030gwCY",
-      "since": null,
+      "since": "2026-12-06",
       "title": "2 sl1ck",
       "total": 374696
      },
@@ -4882,26 +6023,26 @@
       "change": null,
       "daily": 0,
       "feature": false,
-      "gained": null,
+      "gained": 0,
       "id": "1P9i2lhZCCDByMLp3XYAB3",
-      "since": null,
+      "since": "2026-12-06",
       "title": "w1zkid",
       "total": 365631
      }
     ]
    },
    "status": {
-    "icon": "▼",
-    "key": "dipping",
-    "label": "Slowing",
-    "text": "slowing slightly"
+    "icon": "🚀",
+    "key": "rising",
+    "label": "In Motion",
+    "text": "in motion"
    },
-   "summary": "211K monthly listeners · 134K listeners behind Egertton · down 0.3% since 1 Dec (-600 listeners)",
+   "summary": "223K monthly listeners · 117K listeners behind Egertton · up 5.0% since 6 Dec (+11K listeners)",
    "totalStreams": 5132631
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "Wake Up and Get Sexy",
@@ -4992,21 +6133,21 @@
      "songs": 1
     }
    ],
-   "comparison": "32K listeners behind ARTSALGHUL",
+   "comparison": "57K listeners behind ARTSALGHUL",
    "dailyChange": null,
    "dailyStreams": null,
    "debate": null,
    "driver": null,
-   "gainedPerDay": -1514,
+   "gainedPerDay": -886,
    "group": "UG",
    "id": "00dT0myy0kbq152QWIzRPI",
    "image": "https://i.scdn.co/image/ab6761610000e5eb5bc9a7b7020e2866ddc2a594",
-   "listeners": 178900,
-   "listenersChange": -5.6,
-   "listenersGained": -10600,
+   "listeners": 166400,
+   "listenersChange": -3.6,
+   "listenersGained": -6200,
    "meter": {
     "evidence": [
-     "Reach: 179K listeners, 5% of the smallest mainstream act we track",
+     "Reach: 166K listeners, 4% of the smallest mainstream act we track",
      "No features with mainstream stars yet",
      "Not on the daily stream charts yet"
     ],
@@ -5069,6 +6210,61 @@
      "2026-12-02",
      178900,
      null
+    ],
+    [
+     "2026-12-03",
+     177300,
+     null
+    ],
+    [
+     "2026-12-04",
+     175800,
+     null
+    ],
+    [
+     "2026-12-05",
+     null,
+     null
+    ],
+    [
+     "2026-12-06",
+     172600,
+     null
+    ],
+    [
+     "2026-12-07",
+     170800,
+     null
+    ],
+    [
+     "2026-12-08",
+     169700,
+     null
+    ],
+    [
+     "2026-12-09",
+     166500,
+     null
+    ],
+    [
+     "2026-12-10",
+     166500,
+     null
+    ],
+    [
+     "2026-12-11",
+     164300,
+     null
+    ],
+    [
+     "2026-12-12",
+     162800,
+     null
+    ],
+    [
+     "2026-12-13",
+     166400,
+     null
     ]
    ],
    "songs": {
@@ -5092,12 +6288,12 @@
     "label": "Slowing",
     "text": "slowing down"
    },
-   "summary": "179K monthly listeners · 32K listeners behind ARTSALGHUL · down 5.6% since 25 Nov (-11K listeners)",
+   "summary": "166K monthly listeners · 57K listeners behind ARTSALGHUL · down 3.6% since 6 Dec (-6.2K listeners)",
    "totalStreams": null
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "GBADUN",
@@ -5188,21 +6384,21 @@
      "songs": 1
     }
    ],
-   "comparison": "116K listeners behind Igwe Aka",
+   "comparison": "105K listeners behind Igwe Aka",
    "dailyChange": null,
    "dailyStreams": null,
    "debate": null,
    "driver": null,
-   "gainedPerDay": -471,
+   "gainedPerDay": -314,
    "group": "UG",
    "id": "3EC3itx7VHQg0KYhuPsp5O",
    "image": "https://i.scdn.co/image/ab6761610000e5ebcc4a82a159a014ba962e5347",
-   "listeners": 62900,
-   "listenersChange": -5.0,
-   "listenersGained": -3300,
+   "listeners": 61200,
+   "listenersChange": -3.5,
+   "listenersGained": -2200,
    "meter": {
     "evidence": [
-     "Reach: 63K listeners, 2% of the smallest mainstream act we track",
+     "Reach: 61K listeners, 2% of the smallest mainstream act we track",
      "No features with mainstream stars yet",
      "Not on the daily stream charts yet"
     ],
@@ -5265,6 +6461,61 @@
      "2026-12-02",
      62900,
      null
+    ],
+    [
+     "2026-12-03",
+     63300,
+     null
+    ],
+    [
+     "2026-12-04",
+     63500,
+     null
+    ],
+    [
+     "2026-12-05",
+     63500,
+     null
+    ],
+    [
+     "2026-12-06",
+     63400,
+     null
+    ],
+    [
+     "2026-12-07",
+     63700,
+     null
+    ],
+    [
+     "2026-12-08",
+     63600,
+     null
+    ],
+    [
+     "2026-12-09",
+     62800,
+     null
+    ],
+    [
+     "2026-12-10",
+     62800,
+     null
+    ],
+    [
+     "2026-12-11",
+     62100,
+     null
+    ],
+    [
+     "2026-12-12",
+     61100,
+     null
+    ],
+    [
+     "2026-12-13",
+     61200,
+     null
     ]
    ],
    "songs": {
@@ -5288,12 +6539,12 @@
     "label": "Slowing",
     "text": "slowing down"
    },
-   "summary": "63K monthly listeners · 116K listeners behind Igwe Aka · down 5.0% since 25 Nov (-3.3K listeners)",
+   "summary": "61K monthly listeners · 105K listeners behind Igwe Aka · down 3.5% since 6 Dec (-2.2K listeners)",
    "totalStreams": null
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "FUK IT UP",
@@ -5392,26 +6643,21 @@
      "songs": 1
     }
    ],
-   "comparison": "8.4K listeners behind Danpapa GTA",
+   "comparison": "4.7K listeners behind Danpapa GTA",
    "dailyChange": null,
    "dailyStreams": null,
    "debate": null,
-   "driver": {
-    "date": "2026-11-13",
-    "kind": "likely",
-    "title": "YoungRiot!",
-    "type": "single"
-   },
-   "gainedPerDay": 157,
+   "driver": null,
+   "gainedPerDay": 143,
    "group": "UG",
    "id": "6CS6NjMmo93ligNiiZ97LZ",
    "image": "https://i.scdn.co/image/ab6761610000e5eb0d66bf6883bb4b0cb1e70647",
-   "listeners": 54500,
-   "listenersChange": 2.1,
-   "listenersGained": 1100,
+   "listeners": 56500,
+   "listenersChange": 1.8,
+   "listenersGained": 1000,
    "meter": {
     "evidence": [
-     "Reach: 54K listeners, 1% of the smallest mainstream act we track",
+     "Reach: 56K listeners, 1% of the smallest mainstream act we track",
      "No features with mainstream stars yet",
      "Not on the daily stream charts yet"
     ],
@@ -5474,6 +6720,61 @@
      "2026-12-02",
      54500,
      null
+    ],
+    [
+     "2026-12-03",
+     54400,
+     null
+    ],
+    [
+     "2026-12-04",
+     54800,
+     null
+    ],
+    [
+     "2026-12-05",
+     55200,
+     null
+    ],
+    [
+     "2026-12-06",
+     55500,
+     null
+    ],
+    [
+     "2026-12-07",
+     55900,
+     null
+    ],
+    [
+     "2026-12-08",
+     55900,
+     null
+    ],
+    [
+     "2026-12-09",
+     56600,
+     null
+    ],
+    [
+     "2026-12-10",
+     56600,
+     null
+    ],
+    [
+     "2026-12-11",
+     56900,
+     null
+    ],
+    [
+     "2026-12-12",
+     56900,
+     null
+    ],
+    [
+     "2026-12-13",
+     56500,
+     null
     ]
    ],
    "songs": {
@@ -5492,17 +6793,17 @@
     "top": []
    },
    "status": {
-    "icon": "🚀",
-    "key": "rising",
-    "label": "In Motion",
-    "text": "in motion"
+    "icon": "▲",
+    "key": "growing",
+    "label": "Moving",
+    "text": "moving"
    },
-   "summary": "54K monthly listeners · 8.4K listeners behind Danpapa GTA · up 2.1% since 25 Nov (+1.1K listeners)",
+   "summary": "56K monthly listeners · 4.7K listeners behind Danpapa GTA · up 1.8% since 6 Dec (+1K listeners)",
    "totalStreams": null
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "Best Rappers in Africa Cypher",
@@ -5570,12 +6871,12 @@
    "group": "UG",
    "id": "4ZnAdq8niwc3MnthK4ujdr",
    "image": "https://i.scdn.co/image/ab6761610000e5eb270302326e1d6d721cda2ccb",
-   "listeners": 37300,
-   "listenersChange": 3.6,
+   "listeners": 39900,
+   "listenersChange": 3.4,
    "listenersGained": 1300,
    "meter": {
     "evidence": [
-     "Reach: 37K listeners, 1% of the smallest mainstream act we track",
+     "Reach: 40K listeners, 1% of the smallest mainstream act we track",
      "No features with mainstream stars yet",
      "Not on the daily stream charts yet"
     ],
@@ -5638,6 +6939,61 @@
      "2026-12-02",
      37300,
      null
+    ],
+    [
+     "2026-12-03",
+     38300,
+     null
+    ],
+    [
+     "2026-12-04",
+     38700,
+     null
+    ],
+    [
+     "2026-12-05",
+     null,
+     null
+    ],
+    [
+     "2026-12-06",
+     38600,
+     null
+    ],
+    [
+     "2026-12-07",
+     38700,
+     null
+    ],
+    [
+     "2026-12-08",
+     38700,
+     null
+    ],
+    [
+     "2026-12-09",
+     39500,
+     null
+    ],
+    [
+     "2026-12-10",
+     39500,
+     null
+    ],
+    [
+     "2026-12-11",
+     39800,
+     null
+    ],
+    [
+     "2026-12-12",
+     39800,
+     null
+    ],
+    [
+     "2026-12-13",
+     39900,
+     null
     ]
    ],
    "songs": {
@@ -5661,28 +7017,28 @@
     "label": "In Motion",
     "text": "in motion"
    },
-   "summary": "37K monthly listeners · 17K listeners behind Luwa.Mp4 · up 3.6% since 25 Nov (+1.3K listeners)",
+   "summary": "40K monthly listeners · 17K listeners behind Luwa.Mp4 · up 3.4% since 6 Dec (+1.3K listeners)",
    "totalStreams": null
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [],
-   "comparison": "16K listeners behind Fimi",
+   "comparison": "21K listeners behind Fimi",
    "dailyChange": null,
    "dailyStreams": null,
    "debate": null,
    "driver": null,
-   "gainedPerDay": -414,
+   "gainedPerDay": -129,
    "group": "UG",
    "id": "3ZA9FgX4nLjbfGgn7dOukU",
    "image": null,
-   "listeners": 20800,
-   "listenersChange": -12.2,
-   "listenersGained": -2900,
+   "listeners": 19000,
+   "listenersChange": -4.5,
+   "listenersGained": -900,
    "meter": {
     "evidence": [
-     "Reach: 21K listeners, 1% of the smallest mainstream act we track",
+     "Reach: 19K listeners, 0% of the smallest mainstream act we track",
      "No features with mainstream stars yet",
      "Not on the daily stream charts yet"
     ],
@@ -5740,6 +7096,61 @@
      "2026-12-02",
      20800,
      null
+    ],
+    [
+     "2026-12-03",
+     20600,
+     null
+    ],
+    [
+     "2026-12-04",
+     20400,
+     null
+    ],
+    [
+     "2026-12-05",
+     20100,
+     null
+    ],
+    [
+     "2026-12-06",
+     19900,
+     null
+    ],
+    [
+     "2026-12-07",
+     19500,
+     null
+    ],
+    [
+     "2026-12-08",
+     19500,
+     null
+    ],
+    [
+     "2026-12-09",
+     19300,
+     null
+    ],
+    [
+     "2026-12-10",
+     19300,
+     null
+    ],
+    [
+     "2026-12-11",
+     19200,
+     null
+    ],
+    [
+     "2026-12-12",
+     19000,
+     null
+    ],
+    [
+     "2026-12-13",
+     19000,
+     null
     ]
    ],
    "songs": {
@@ -5754,12 +7165,12 @@
     "label": "Slowing",
     "text": "slowing down"
    },
-   "summary": "21K monthly listeners · 16K listeners behind Fimi · down 12.2% since 25 Nov (-2.9K listeners)",
+   "summary": "19K monthly listeners · 21K listeners behind Fimi · down 4.5% since 6 Dec (-900 listeners)",
    "totalStreams": null
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "Tears",
@@ -5858,21 +7269,21 @@
      "songs": 2
     }
    ],
-   "comparison": "4.5K listeners behind BLNDE",
+   "comparison": "4.8K listeners behind BLNDE",
    "dailyChange": null,
    "dailyStreams": null,
    "debate": null,
    "driver": null,
-   "gainedPerDay": -57,
+   "gainedPerDay": -257,
    "group": "UG",
    "id": "5toMJY8OHE9np3f4Hh0wCy",
    "image": "https://i.scdn.co/image/ab6761610000e5eb56e73888fad89848c5be7e19",
-   "listeners": 16300,
-   "listenersChange": -2.4,
-   "listenersGained": -400,
+   "listeners": 14200,
+   "listenersChange": -11.2,
+   "listenersGained": -1800,
    "meter": {
     "evidence": [
-     "Reach: 16K listeners, 0% of the smallest mainstream act we track",
+     "Reach: 14K listeners, 0% of the smallest mainstream act we track",
      "No features with mainstream stars yet",
      "Not on the daily stream charts yet"
     ],
@@ -5935,6 +7346,61 @@
      "2026-12-02",
      16300,
      null
+    ],
+    [
+     "2026-12-03",
+     16300,
+     null
+    ],
+    [
+     "2026-12-04",
+     16300,
+     null
+    ],
+    [
+     "2026-12-05",
+     16400,
+     null
+    ],
+    [
+     "2026-12-06",
+     16000,
+     null
+    ],
+    [
+     "2026-12-07",
+     15300,
+     null
+    ],
+    [
+     "2026-12-08",
+     15300,
+     null
+    ],
+    [
+     "2026-12-09",
+     14800,
+     null
+    ],
+    [
+     "2026-12-10",
+     14800,
+     null
+    ],
+    [
+     "2026-12-11",
+     14500,
+     null
+    ],
+    [
+     "2026-12-12",
+     14300,
+     null
+    ],
+    [
+     "2026-12-13",
+     14200,
+     null
     ]
    ],
    "songs": {
@@ -5958,12 +7424,12 @@
     "label": "Slowing",
     "text": "slowing down"
    },
-   "summary": "16K monthly listeners · 4.5K listeners behind BLNDE · down 2.4% since 25 Nov (-400 listeners)",
+   "summary": "14K monthly listeners · 4.8K listeners behind BLNDE · down 11.2% since 6 Dec (-1.8K listeners)",
    "totalStreams": null
   },
   {
-   "changeDays": 1,
-   "changeSince": "2026-12-01",
+   "changeDays": 7,
+   "changeSince": "2026-12-06",
    "collaborators": [
     {
      "example": "PLAYA",
@@ -6006,21 +7472,21 @@
      "songs": 2
     }
    ],
-   "comparison": "5.2K listeners behind Ravington",
+   "comparison": "neck and neck with Ravington",
    "dailyChange": null,
    "dailyStreams": null,
    "debate": null,
    "driver": null,
-   "gainedPerDay": 200,
+   "gainedPerDay": 157,
    "group": "UG",
    "id": "6HsmnOUuab7e2X11UKrZ9Y",
    "image": null,
-   "listeners": 11100,
-   "listenersChange": 1.8,
-   "listenersGained": 200,
+   "listeners": 13200,
+   "listenersChange": 9.1,
+   "listenersGained": 1100,
    "meter": {
     "evidence": [
-     "Reach: 11K listeners, 0% of the smallest mainstream act we track",
+     "Reach: 13K listeners, 0% of the smallest mainstream act we track",
      "No features with mainstream stars yet",
      "Not on the daily stream charts yet"
     ],
@@ -6043,6 +7509,61 @@
      "2026-12-02",
      11100,
      null
+    ],
+    [
+     "2026-12-03",
+     11300,
+     null
+    ],
+    [
+     "2026-12-04",
+     11700,
+     null
+    ],
+    [
+     "2026-12-05",
+     11900,
+     null
+    ],
+    [
+     "2026-12-06",
+     12100,
+     null
+    ],
+    [
+     "2026-12-07",
+     12400,
+     null
+    ],
+    [
+     "2026-12-08",
+     12400,
+     null
+    ],
+    [
+     "2026-12-09",
+     12700,
+     null
+    ],
+    [
+     "2026-12-10",
+     12700,
+     null
+    ],
+    [
+     "2026-12-11",
+     12800,
+     null
+    ],
+    [
+     "2026-12-12",
+     13000,
+     null
+    ],
+    [
+     "2026-12-13",
+     13200,
+     null
     ]
    ],
    "songs": {
@@ -6052,33 +7573,33 @@
     "top": []
    },
    "status": {
-    "icon": "▲",
-    "key": "growing",
-    "label": "Moving",
-    "text": "moving"
+    "icon": "🚀",
+    "key": "rising",
+    "label": "In Motion",
+    "text": "in motion"
    },
-   "summary": "11K monthly listeners · 5.2K listeners behind Ravington · up 1.8% since 1 Dec (+200 listeners)",
+   "summary": "13K monthly listeners · neck and neck with Ravington · up 9.1% since 6 Dec (+1.1K listeners)",
    "totalStreams": null
   },
   {
    "changeDays": 7,
-   "changeSince": "2026-11-25",
+   "changeSince": "2026-12-06",
    "collaborators": [],
-   "comparison": "6.4K listeners behind JoeyXcv",
+   "comparison": "10K listeners behind JoeyXcv",
    "dailyChange": null,
    "dailyStreams": null,
    "debate": null,
    "driver": null,
-   "gainedPerDay": -86,
+   "gainedPerDay": -171,
    "group": "UG",
    "id": "2m2F5XHtELzEyWZLPRkBIc",
    "image": "https://i.scdn.co/image/ab6761610000e5eb240524395e1f099d573ecd44",
-   "listeners": 4700,
-   "listenersChange": -11.3,
-   "listenersGained": -600,
+   "listeners": 3100,
+   "listenersChange": -27.9,
+   "listenersGained": -1200,
    "meter": {
     "evidence": [
-     "Reach: 4.7K listeners, 0% of the smallest mainstream act we track",
+     "Reach: 3.1K listeners, 0% of the smallest mainstream act we track",
      "No features with mainstream stars yet",
      "Not on the daily stream charts yet"
     ],
@@ -6141,6 +7662,61 @@
      "2026-12-02",
      4700,
      null
+    ],
+    [
+     "2026-12-03",
+     4700,
+     null
+    ],
+    [
+     "2026-12-04",
+     4600,
+     null
+    ],
+    [
+     "2026-12-05",
+     null,
+     null
+    ],
+    [
+     "2026-12-06",
+     4300,
+     null
+    ],
+    [
+     "2026-12-07",
+     4100,
+     null
+    ],
+    [
+     "2026-12-08",
+     4100,
+     null
+    ],
+    [
+     "2026-12-09",
+     3800,
+     null
+    ],
+    [
+     "2026-12-10",
+     3800,
+     null
+    ],
+    [
+     "2026-12-11",
+     3600,
+     null
+    ],
+    [
+     "2026-12-12",
+     3400,
+     null
+    ],
+    [
+     "2026-12-13",
+     3100,
+     null
     ]
    ],
    "songs": {
@@ -6164,160 +7740,160 @@
     "label": "Slowing",
     "text": "slowing down"
    },
-   "summary": "4.7K monthly listeners · 6.4K listeners behind JoeyXcv · down 11.3% since 25 Nov (-600 listeners)",
+   "summary": "3.1K monthly listeners · 10K listeners behind JoeyXcv · down 27.9% since 6 Dec (-1.2K listeners)",
    "totalStreams": null
   }
  ],
  "climbers": [
   {
-   "artist": "Olamide",
-   "change": 44.5,
-   "daily": 21118,
+   "artist": "Wizkid",
+   "change": 90.0,
+   "daily": 36759,
    "group": "mainstream",
-   "id": "3N3PWNgtiqsdLY5PQTKw6w",
+   "id": "054Z6a1OBWAtXMlSs96P53",
    "new": false,
-   "total": 26631918,
-   "track": "Rock"
-  },
-  {
-   "artist": "Zaylevelten",
-   "change": 36.5,
-   "daily": 10167,
-   "group": "UG",
-   "id": "03ncQNjALURiOLWuoegAav",
-   "new": false,
-   "total": 3533987,
-   "track": "Lowzy"
-  },
-  {
-   "artist": "Zaylevelten",
-   "change": 35.3,
-   "daily": 15225,
-   "group": "UG",
-   "id": "3CSgUow1Xf19P5qqDJcnie",
-   "new": false,
-   "total": 7080523,
-   "track": "Bali"
+   "total": 182603665,
+   "track": "Boom (feat. MOTi, Ty Dolla $ign, Wizkid & Kranium)"
   },
   {
    "artist": "Olamide",
-   "change": 34.2,
-   "daily": 60523,
+   "change": 52.5,
+   "daily": 9069,
    "group": "mainstream",
-   "id": "7gTMfanHTRr80Tulx1lDzQ",
+   "id": "558ULLj8yY2vT8XGtgY0q9",
    "new": false,
-   "total": 74640465,
-   "track": "Omo Ope (feat. Olamide)"
+   "total": 53692654,
+   "track": "Loading"
   },
   {
-   "artist": "Zaylevelten",
-   "change": 26.8,
-   "daily": 11740,
-   "group": "UG",
-   "id": "0ynKo0MOeuFfutEDSE1f9D",
-   "new": false,
-   "total": 6270925,
-   "track": "1sa l0t"
-  },
-  {
-   "artist": "Zaylevelten",
-   "change": 24.7,
-   "daily": 8997,
-   "group": "UG",
-   "id": "31CVeYXqjY7k3cZay7p1bB",
-   "new": false,
-   "total": 4979812,
-   "track": "Gbona"
-  },
-  {
-   "artist": "Zaylevelten",
-   "change": 23.5,
-   "daily": 5062,
-   "group": "UG",
-   "id": "3ykmEI6t69gFc2e0F7FDG4",
-   "new": false,
-   "total": 4482501,
-   "track": "Maye"
-  },
-  {
-   "artist": "Zaylevelten",
-   "change": 21.9,
-   "daily": 9460,
-   "group": "UG",
-   "id": "6zoLCHH5mKApNOmTsmVYhN",
-   "new": false,
-   "total": 2527925,
-   "track": "Go Again"
-  },
-  {
-   "artist": "Zaylevelten",
-   "change": 21.1,
-   "daily": 21827,
-   "group": "UG",
-   "id": "7Dh41uXgydFUlQjwmPAOlE",
-   "new": false,
-   "total": 8281507,
-   "track": "Muzz"
-  },
-  {
-   "artist": "Zaylevelten",
-   "change": 20.8,
-   "daily": 7966,
-   "group": "UG",
-   "id": "1HKCmYLWGpVHiscD4LxK0s",
-   "new": false,
-   "total": 4856521,
-   "track": "Pawon"
-  },
-  {
-   "artist": "Ayra Starr",
-   "change": 20.7,
-   "daily": 36578,
+   "artist": "Wizkid",
+   "change": 52.3,
+   "daily": 49139,
    "group": "mainstream",
-   "id": "4lVEVXrlQlXPdYWMGTwrFe",
+   "id": "0y8Pu7x5jXgUjOIJvQIF5L",
    "new": false,
-   "total": 85462606,
-   "track": "Overloading (OVERDOSE)"
+   "total": 119634911,
+   "track": "Link Up (Metro Boomin & Don Toliver, Wizkid feat. BEAM & Toian) - Spider-Verse Remix (Spider-Man: A"
   },
   {
-   "artist": "Zaylevelten",
-   "change": 20.3,
-   "daily": 8321,
+   "artist": "Mavo",
+   "change": 33.2,
+   "daily": 189316,
    "group": "UG",
-   "id": "1yRCzIGtgcPmOSv9Uck5cg",
+   "id": "1heVYYJgIbEmeEQ8ye0YFX",
    "new": false,
-   "total": 5696659,
-   "track": "⁠Idanski"
-  },
-  {
-   "artist": "Zaylevelten",
-   "change": 18.6,
-   "daily": 26726,
-   "group": "UG",
-   "id": "48RKc1nauDnXRBMOuvjxFy",
-   "new": false,
-   "total": 4290000,
-   "track": "Shoki (feat. Zaylevelten)"
+   "total": 61822878,
+   "track": "Big Bum Bum"
   },
   {
    "artist": "Seyi Vibez",
-   "change": 18.0,
-   "daily": 25370,
+   "change": 31.9,
+   "daily": 41889,
    "group": "mainstream",
-   "id": "1xKouzvLksC1iYWY0Tob3s",
+   "id": "4ddpHR6drcPRGPL5jYFluh",
    "new": false,
-   "total": 41080279,
-   "track": "SHAOLIN"
+   "total": 54973016,
+   "track": "MARIO KART"
   },
   {
-   "artist": "Asake",
-   "change": 17.7,
-   "daily": 118884,
+   "artist": "Ayra Starr",
+   "change": 30.6,
+   "daily": 51031,
    "group": "mainstream",
-   "id": "5ZtK8XAVnoaGdBXZWCEVCY",
+   "id": "6RALexvW509Dy9kppmNiKT",
    "new": false,
-   "total": 209367552,
-   "track": "Lonely At The Top"
+   "total": 126452461,
+   "track": "Bloody Samaritan"
+  },
+  {
+   "artist": "ODUMODUBLVCK",
+   "change": 25.5,
+   "daily": 64817,
+   "group": "mainstream",
+   "id": "0OWPr4POCQ7iH9BGmTxOZV",
+   "new": false,
+   "total": 45164809,
+   "track": "LEGOLAS"
+  },
+  {
+   "artist": "Seyi Vibez",
+   "change": 25.3,
+   "daily": 67999,
+   "group": "mainstream",
+   "id": "4sm7xhaW2PT4iLuTtXaKa1",
+   "new": false,
+   "total": 67734264,
+   "track": "99 (feat. Daecolm)"
+  },
+  {
+   "artist": "ODUMODUBLVCK",
+   "change": 23.9,
+   "daily": 76960,
+   "group": "mainstream",
+   "id": "4v908d71nMHw4sRRx5YTZQ",
+   "new": false,
+   "total": 2230380,
+   "track": "DRTY"
+  },
+  {
+   "artist": "Ayra Starr",
+   "change": 23.7,
+   "daily": 74761,
+   "group": "mainstream",
+   "id": "7mOQnTNnEGVAjI0OF49GMj",
+   "new": false,
+   "total": 100330734,
+   "track": "Love Don't Cost A Dime - Re-Up"
+  },
+  {
+   "artist": "Davido",
+   "change": 23.5,
+   "daily": 43251,
+   "group": "mainstream",
+   "id": "4G11wDzAKuCFqApL4g3ixC",
+   "new": false,
+   "total": 72898211,
+   "track": "High"
+  },
+  {
+   "artist": "Ayra Starr",
+   "change": 20.4,
+   "daily": 23888,
+   "group": "mainstream",
+   "id": "5V9XFfvCG4WP5ZdISOLvaF",
+   "new": false,
+   "total": 71528185,
+   "track": "Sability"
+  },
+  {
+   "artist": "Mavo",
+   "change": 19.2,
+   "daily": 84951,
+   "group": "UG",
+   "id": "5eVQcRihBkD938y0zfnbJ4",
+   "new": false,
+   "total": 65901368,
+   "track": "Tumo Weto"
+  },
+  {
+   "artist": "Seyi Vibez",
+   "change": 18.9,
+   "daily": 76459,
+   "group": "mainstream",
+   "id": "5vQCX10ssYDGWxTEW6BM2O",
+   "new": false,
+   "total": 9966001,
+   "track": "Akpan Akpari"
+  },
+  {
+   "artist": "Mavo",
+   "change": 17.4,
+   "daily": 57816,
+   "group": "UG",
+   "id": "1w8lSGDuMUgRh7rygMp7VB",
+   "new": false,
+   "total": 34620160,
+   "track": "Mofe"
   }
  ],
  "crossovers": [
@@ -6357,11 +7933,11 @@
    "ug": "Mavo"
   }
  ],
- "days": 10,
+ "days": 21,
  "debates": [
   {
    "graduated": [
-    "3.8M monthly listeners, about as many listeners as ODUMODUBLVCK",
+    "4M monthly listeners, about as many listeners as Shallipopi",
     "Has songs with Ayra Starr, Davido, Shallipopi, Wizkid",
     "About 1.6M Spotify streams a day"
    ],
@@ -6445,13 +8021,90 @@
    "date": "2026-12-02",
    "mainstream": 32518401,
    "mainstreamListeners": 138100000
+  },
+  {
+   "UG": 2197422,
+   "UGListeners": 10333800,
+   "date": "2026-12-03",
+   "mainstream": 33999853,
+   "mainstreamListeners": 138300000
+  },
+  {
+   "UG": 2130087,
+   "UGListeners": 10382500,
+   "date": "2026-12-04",
+   "mainstream": 35376172,
+   "mainstreamListeners": 138700000
+  },
+  {
+   "UG": 2130087,
+   "UGListeners": 9360500,
+   "date": "2026-12-05",
+   "mainstream": 36821829,
+   "mainstreamListeners": 139000000
+  },
+  {
+   "UG": 2292666,
+   "UGListeners": 10497100,
+   "date": "2026-12-06",
+   "mainstream": 36905703,
+   "mainstreamListeners": 139100000
+  },
+  {
+   "UG": 2292666,
+   "UGListeners": 10677500,
+   "date": "2026-12-07",
+   "mainstream": 36503712,
+   "mainstreamListeners": 139300000
+  },
+  {
+   "UG": 2292666,
+   "UGListeners": 10685100,
+   "date": "2026-12-08",
+   "mainstream": 36503712,
+   "mainstreamListeners": 139200000
+  },
+  {
+   "UG": 2292666,
+   "UGListeners": 10797900,
+   "date": "2026-12-09",
+   "mainstream": 34676015,
+   "mainstreamListeners": 139200000
+  },
+  {
+   "UG": 2292666,
+   "UGListeners": 10797900,
+   "date": "2026-12-10",
+   "mainstream": 34676015,
+   "mainstreamListeners": 139200000
+  },
+  {
+   "UG": 2446623,
+   "UGListeners": 10860200,
+   "date": "2026-12-11",
+   "mainstream": 34991557,
+   "mainstreamListeners": 139200000
+  },
+  {
+   "UG": 2446623,
+   "UGListeners": 10895400,
+   "date": "2026-12-12",
+   "mainstream": 35260186,
+   "mainstreamListeners": 139000000
+  },
+  {
+   "UG": 2446623,
+   "UGListeners": 11058100,
+   "date": "2026-12-13",
+   "mainstream": 35704403,
+   "mainstreamListeners": 138900000
   }
  ],
  "groups": [
   "UG",
   "mainstream"
  ],
- "mainstreamFloor": 3800000,
+ "mainstreamFloor": 4000000,
  "namesToWatch": [
   {
    "id": "6eGNSDjuuUepYdy32k1zXS",
@@ -8876,183 +10529,13 @@
   "nodes": [
    {
     "group": "other",
-    "id": "1igmgiNroMhNQQx9Rp4uoI",
-    "name": "Mamuzo"
+    "id": "26kmsdjrNWCC8srvp8NHVp",
+    "name": "Bigg Bobbyy"
    },
    {
     "group": "other",
-    "id": "3M4rkbZStvMavZQt8lElw2",
-    "name": "activ.boizzz"
-   },
-   {
-    "group": "other",
-    "id": "1mcTU81TzQhprhouKaTkpq",
-    "name": "Rauw Alejandro"
-   },
-   {
-    "group": "other",
-    "id": "4sbXXFzEWJY2zsZjelerjX",
-    "name": "Dadju"
-   },
-   {
-    "group": "other",
-    "id": "6acbdy69rtlv8m9EW31MYl",
-    "name": "Phyno"
-   },
-   {
-    "group": "other",
-    "id": "1uNFoZAHBGtllmzznpCI3s",
-    "name": "Justin Bieber"
-   },
-   {
-    "group": "other",
-    "id": "6eGNSDjuuUepYdy32k1zXS",
-    "name": "Aibrid"
-   },
-   {
-    "group": "UG",
-    "id": "00dT0myy0kbq152QWIzRPI",
-    "name": "Igwe Aka"
-   },
-   {
-    "group": "other",
-    "id": "3Y7RZ31TRPVadSFVy1o8os",
-    "name": "H.E.R."
-   },
-   {
-    "group": "other",
-    "id": "1IMQHmBTqSwgqyK6nIYSZ2",
-    "name": "Monttei"
-   },
-   {
-    "group": "other",
-    "id": "1fYVmAFB7sC7eDoF3mJXla",
-    "name": "Wande Coal"
-   },
-   {
-    "group": "other",
-    "id": "0X1sGf1y8XCupQFDUkiPmB",
-    "name": "SAMAD"
-   },
-   {
-    "group": "other",
-    "id": "5pNye0bGTXUivn8zdEBIfj",
-    "name": "Payper Corleone"
-   },
-   {
-    "group": "other",
-    "id": "10G2iWM2FoafpNGqXZ9QMR",
-    "name": "KindlyNxsh"
-   },
-   {
-    "group": "other",
-    "id": "5CSSzEHLGMcRVwq340BpHl",
-    "name": "Zen Univrse"
-   },
-   {
-    "group": "other",
-    "id": "14HBQIzTET0elsL8NO3Xtl",
-    "name": "CloudyNotes"
-   },
-   {
-    "group": "UG",
-    "id": "5L1Xcdtf6MxLmEvpGMw3g4",
-    "name": "Ayjay bobo"
-   },
-   {
-    "group": "other",
-    "id": "2f8rjDwhSy9IDL6sB6BEEE",
-    "name": "YKB"
-   },
-   {
-    "group": "other",
-    "id": "6Ip8FS7vWT1uKkJSweANQK",
-    "name": "Dave"
-   },
-   {
-    "group": "other",
-    "id": "5FkUhnHQ0KC63549LHHtst",
-    "name": "Skillibeng"
-   },
-   {
-    "group": "other",
-    "id": "1yRmB6bRwWKqs5zQnCYYUP",
-    "name": "EMELIE"
-   },
-   {
-    "group": "other",
-    "id": "5yOvAmpIR7hVxiS6Ls5DPO",
-    "name": "OMAH LAY"
-   },
-   {
-    "group": "other",
-    "id": "5TWaKfZVOCCLJN9cKLXjch",
-    "name": "GOODNES$"
-   },
-   {
-    "group": "other",
-    "id": "3YZW6xRMNPj57dx36Eb2Yd",
-    "name": "Buff Lou"
-   },
-   {
-    "group": "other",
-    "id": "7oVgNYLuZ9HffOdNE15wnL",
-    "name": "Rightflow"
-   },
-   {
-    "group": "other",
-    "id": "3vUMXQ9kPnZAQkMkZZ7Hfh",
-    "name": "Tiakola"
-   },
-   {
-    "group": "other",
-    "id": "2aWCLZqio9v0uUZEATR1Rv",
-    "name": "Semzi"
-   },
-   {
-    "group": "other",
-    "id": "3UEwKs997VRicCpjEYTprR",
-    "name": "Id Cabasa"
-   },
-   {
-    "group": "other",
-    "id": "6mS3szHDI9h4lICrQj3ge0",
-    "name": "Makopelly"
-   },
-   {
-    "group": "UG",
-    "id": "3EC3itx7VHQg0KYhuPsp5O",
-    "name": "Danpapa GTA"
-   },
-   {
-    "group": "UG",
-    "id": "4ZnAdq8niwc3MnthK4ujdr",
-    "name": "Fimi"
-   },
-   {
-    "group": "other",
-    "id": "2hs1DM1Lbd7OA9VDQgeEbc",
-    "name": "KRL Soundz"
-   },
-   {
-    "group": "UG",
-    "id": "6CS6NjMmo93ligNiiZ97LZ",
-    "name": "Luwa.Mp4"
-   },
-   {
-    "group": "UG",
-    "id": "6HsmnOUuab7e2X11UKrZ9Y",
-    "name": "JoeyXcv"
-   },
-   {
-    "group": "other",
-    "id": "2DFzMI8SSWPYBBSxVF7b2N",
-    "name": "Projexx"
-   },
-   {
-    "group": "other",
-    "id": "0iqznAW9pzZ7KOjx8aCMWo",
-    "name": "Tay Iwar"
+    "id": "4zlOuiD2KEU4fv1wSBQ3Jn",
+    "name": "Sugarbana"
    },
    {
     "group": "other",
@@ -9061,18 +10544,48 @@
    },
    {
     "group": "other",
-    "id": "12kjvw4e3gLp6qVHO65n7W",
-    "name": "Blaqbonez"
+    "id": "7DxRMFU4AqEIwjILkhSFDk",
+    "name": "Luh Drayco"
    },
    {
     "group": "other",
-    "id": "0jIWKlfmD4Ew7HeVVrq03g",
-    "name": "Elyanna"
+    "id": "67nwj3Y5sZQLl72VNUHEYE",
+    "name": "Wale"
    },
    {
-    "group": "UG",
-    "id": "3CyKLwlqtYmQxNt4cWflKx",
-    "name": "scottyolorin"
+    "group": "other",
+    "id": "1kMPdZQVdUhMDKDWOJM5iK",
+    "name": "Tkay Maidza"
+   },
+   {
+    "group": "other",
+    "id": "3JJ0lsQ5g0DnRsTaCajxJU",
+    "name": "Buckwyla"
+   },
+   {
+    "group": "other",
+    "id": "2LJdSBlf7UdzavnaxOMH9A",
+    "name": "GTS 40k"
+   },
+   {
+    "group": "other",
+    "id": "6Ip8FS7vWT1uKkJSweANQK",
+    "name": "Dave"
+   },
+   {
+    "group": "other",
+    "id": "5ywjxFhmhHGQBsK3DundNf",
+    "name": "Peruzzi"
+   },
+   {
+    "group": "other",
+    "id": "2IK173RXLiCSQ8fhDlAb3s",
+    "name": "Adekunle Gold"
+   },
+   {
+    "group": "other",
+    "id": "2BPwxhCvvcb8xDl8GWIjbh",
+    "name": "Odeal"
    },
    {
     "group": "other",
@@ -9080,9 +10593,24 @@
     "name": "Pepenazi"
    },
    {
-    "group": "mainstream",
-    "id": "3ZpEKRjHaHANcpk10u6Ntq",
-    "name": "Ayra Starr"
+    "group": "other",
+    "id": "12ArazR86wktMkxzm5h9T1",
+    "name": "Vonni"
+   },
+   {
+    "group": "other",
+    "id": "1mcTU81TzQhprhouKaTkpq",
+    "name": "Rauw Alejandro"
+   },
+   {
+    "group": "other",
+    "id": "7pzMp7mAU2KRlAjtYuKoje",
+    "name": "Tobi Nation"
+   },
+   {
+    "group": "other",
+    "id": "1zeUMAJrOoMdWjU0BErMzn",
+    "name": "Tochi Bedford"
    },
    {
     "group": "other",
@@ -9091,13 +10619,263 @@
    },
    {
     "group": "other",
-    "id": "0vyHUIFawbTNM2a7W7JqZe",
-    "name": "MetaBoy"
+    "id": "7urO0i2T8Ta9E9xAuOD1d6",
+    "name": "10Ten"
    },
    {
     "group": "other",
-    "id": "5bUavTrOnEtAvss0JCYAZf",
-    "name": "Dalte"
+    "id": "7c0XG5cIJTrrAgEC3ULPiq",
+    "name": "Ty Dolla $ign"
+   },
+   {
+    "group": "other",
+    "id": "7vXDAI8JwjW531ouMGbfcp",
+    "name": "TINI"
+   },
+   {
+    "group": "other",
+    "id": "5zfc16oDllbQP2L13GQQk4",
+    "name": "Eminasss"
+   },
+   {
+    "group": "other",
+    "id": "4YIOi9aFNviV1jRQeiNZgO",
+    "name": "Reminisce"
+   },
+   {
+    "group": "other",
+    "id": "6Kp3KWPiVgi33DkJqo9T4g",
+    "name": "Zinoleesky"
+   },
+   {
+    "group": "other",
+    "id": "75yvKMzpIeYGyw5ElkoLYw",
+    "name": "Fergiee"
+   },
+   {
+    "group": "other",
+    "id": "6eUKZXaKkcviH0Ku9w2n3V",
+    "name": "Ed Sheeran"
+   },
+   {
+    "group": "other",
+    "id": "3FdLhnmXynPvZkbILPpB6d",
+    "name": "Ladysmith Black Mambazo"
+   },
+   {
+    "group": "other",
+    "id": "3A3QkRXKzYGGowaAdKdo7Y",
+    "name": "IDK Young J."
+   },
+   {
+    "group": "other",
+    "id": "47fErV0VDIx6PmuhtWGTYu",
+    "name": "Dremo"
+   },
+   {
+    "group": "other",
+    "id": "5H1nN1SzW0qNeUEZvuXjAj",
+    "name": "Danny Ocean"
+   },
+   {
+    "group": "other",
+    "id": "1fYVmAFB7sC7eDoF3mJXla",
+    "name": "Wande Coal"
+   },
+   {
+    "group": "other",
+    "id": "5yJLqKU6LRfzliSQIVnJMI",
+    "name": "Kashcoming"
+   },
+   {
+    "group": "other",
+    "id": "3TVXtAsR1Inumwj472S9r4",
+    "name": "Drake"
+   },
+   {
+    "group": "other",
+    "id": "5CSSzEHLGMcRVwq340BpHl",
+    "name": "Zen Univrse"
+   },
+   {
+    "group": "other",
+    "id": "3QJzdZJYIAcoET1GcfpNGi",
+    "name": "Damian Marley"
+   },
+   {
+    "group": "mainstream",
+    "id": "3ZpEKRjHaHANcpk10u6Ntq",
+    "name": "Ayra Starr"
+   },
+   {
+    "group": "other",
+    "id": "4sbXXFzEWJY2zsZjelerjX",
+    "name": "Dadju"
+   },
+   {
+    "group": "other",
+    "id": "7pcVZssnGHrZrzzbQtMpkF",
+    "name": "DaniTheeGreatt"
+   },
+   {
+    "group": "UG",
+    "id": "4ZnAdq8niwc3MnthK4ujdr",
+    "name": "Fimi"
+   },
+   {
+    "group": "other",
+    "id": "1uNFoZAHBGtllmzznpCI3s",
+    "name": "Justin Bieber"
+   },
+   {
+    "group": "other",
+    "id": "2aWCLZqio9v0uUZEATR1Rv",
+    "name": "Semzi"
+   },
+   {
+    "group": "other",
+    "id": "5yOvAmpIR7hVxiS6Ls5DPO",
+    "name": "OMAH LAY"
+   },
+   {
+    "group": "UG",
+    "id": "5L1Xcdtf6MxLmEvpGMw3g4",
+    "name": "Ayjay bobo"
+   },
+   {
+    "group": "other",
+    "id": "5ZETERIwOXfWYCBljWg3Hk",
+    "name": "Majesty Lyn"
+   },
+   {
+    "group": "mainstream",
+    "id": "3wcj11K77LjEY1PkEazffa",
+    "name": "Burna Boy"
+   },
+   {
+    "group": "other",
+    "id": "3vUMXQ9kPnZAQkMkZZ7Hfh",
+    "name": "Tiakola"
+   },
+   {
+    "group": "other",
+    "id": "4piJXSxlFLE9HkuHP0SLD9",
+    "name": "Jackmillz"
+   },
+   {
+    "group": "other",
+    "id": "0iEtIxbK0KxaSlF7G42ZOp",
+    "name": "Metro Boomin"
+   },
+   {
+    "group": "other",
+    "id": "4Xi6LSfFqv26XgP9NKN26U",
+    "name": "AJ Tracey"
+   },
+   {
+    "group": "other",
+    "id": "6mS3szHDI9h4lICrQj3ge0",
+    "name": "Makopelly"
+   },
+   {
+    "group": "other",
+    "id": "1hBSQ3xsR6kfPMi7yLNmnZ",
+    "name": "Aenyi"
+   },
+   {
+    "group": "other",
+    "id": "3ukrG1BmfEiuo0KDj8YTTS",
+    "name": "Teni"
+   },
+   {
+    "group": "other",
+    "id": "687cZJR45JO7jhk1LHIbgq",
+    "name": "Tems"
+   },
+   {
+    "group": "other",
+    "id": "36M1Z5OPFotaTTKNjSIuAX",
+    "name": "Viktoh"
+   },
+   {
+    "group": "other",
+    "id": "2csYbKI9QGufe3Xny3Fkop",
+    "name": "bube"
+   },
+   {
+    "group": "other",
+    "id": "11wVvKdFSo29HDH3JgqTYX",
+    "name": "Somawine"
+   },
+   {
+    "group": "other",
+    "id": "3QZIuDbSkr9lWqNFGsBsb3",
+    "name": "JMB"
+   },
+   {
+    "group": "other",
+    "id": "1URnnhqYAYcrqrcwql10ft",
+    "name": "21 Savage"
+   },
+   {
+    "group": "other",
+    "id": "4XE6eLUu1pp5rcI1cpDpWy",
+    "name": "Paxslim"
+   },
+   {
+    "group": "other",
+    "id": "2mLA48B366zkELXYx7hcDN",
+    "name": "Peggy Gou"
+   },
+   {
+    "group": "other",
+    "id": "5Jv1MsZBh0sqokFq7pU8Xg",
+    "name": "Pheelz"
+   },
+   {
+    "group": "UG",
+    "id": "2DL38TZNK8x8hxvnxNkQB5",
+    "name": "Kobilou"
+   },
+   {
+    "group": "other",
+    "id": "5oOifbswnej7XvdPuZ9ktd",
+    "name": "Teee Dollar"
+   },
+   {
+    "group": "other",
+    "id": "7bXgB6jMjp9ATFy66eO08Z",
+    "name": "Chris Brown"
+   },
+   {
+    "group": "other",
+    "id": "3zaDigUwjHvjOkSn0NDf9x",
+    "name": "BNXN"
+   },
+   {
+    "group": "other",
+    "id": "3XImQNx9nOoiOs1VXqy3RH",
+    "name": "Ona"
+   },
+   {
+    "group": "other",
+    "id": "5TWaKfZVOCCLJN9cKLXjch",
+    "name": "GOODNES$"
+   },
+   {
+    "group": "other",
+    "id": "15GgEOJiFyjQm4tZ4D7qih",
+    "name": "Cruel Santino"
+   },
+   {
+    "group": "other",
+    "id": "5Hgd05xamByQu7SLHxhdSh",
+    "name": "BigbadJozzy"
+   },
+   {
+    "group": "other",
+    "id": "31uzUrQQv5lMCY9h5wTcRK",
+    "name": "BEACHBOIZ"
    },
    {
     "group": "other",
@@ -9106,8 +10884,153 @@
    },
    {
     "group": "other",
-    "id": "75VKfyoBlkmrJFDqo1o2VY",
-    "name": "Fireboy DML"
+    "id": "58JKLeDfIeeOYujvF1UMQS",
+    "name": "Muyeez"
+   },
+   {
+    "group": "other",
+    "id": "68R39izwNAztATrXMOqkJS",
+    "name": "Bad Boy Timz"
+   },
+   {
+    "group": "other",
+    "id": "3rCVow8RScBBIyrdceDOiw",
+    "name": "SSSoundGawd"
+   },
+   {
+    "group": "other",
+    "id": "5RklmjJAxQsqQFyOTi9ih5",
+    "name": "Tammyagain"
+   },
+   {
+    "group": "other",
+    "id": "1yRmB6bRwWKqs5zQnCYYUP",
+    "name": "EMELIE"
+   },
+   {
+    "group": "other",
+    "id": "1c61yiH4iYE7cHtjAYSUu3",
+    "name": "Banky W."
+   },
+   {
+    "group": "other",
+    "id": "10G2iWM2FoafpNGqXZ9QMR",
+    "name": "KindlyNxsh"
+   },
+   {
+    "group": "other",
+    "id": "1GGdQAntXMPS3MoWPgSeCo",
+    "name": "DND 98"
+   },
+   {
+    "group": "other",
+    "id": "62DmErcU7dqZbJaDqwsqzR",
+    "name": "Popcaan"
+   },
+   {
+    "group": "UG",
+    "id": "5toMJY8OHE9np3f4Hh0wCy",
+    "name": "Ravington"
+   },
+   {
+    "group": "other",
+    "id": "3Y7RZ31TRPVadSFVy1o8os",
+    "name": "H.E.R."
+   },
+   {
+    "group": "other",
+    "id": "7oVgNYLuZ9HffOdNE15wnL",
+    "name": "Rightflow"
+   },
+   {
+    "group": "other",
+    "id": "14HBQIzTET0elsL8NO3Xtl",
+    "name": "CloudyNotes"
+   },
+   {
+    "group": "other",
+    "id": "1rxMZxcNgJiXunlNSAq8pY",
+    "name": "S1orDie"
+   },
+   {
+    "group": "other",
+    "id": "1vyhD5VmyZ7KMfW5gqLgo5",
+    "name": "J Balvin"
+   },
+   {
+    "group": "other",
+    "id": "0P8jodpczL0pVKzYMkJKpX",
+    "name": "Tobby BadAss"
+   },
+   {
+    "group": "mainstream",
+    "id": "4zmZ8lVLzGc84S4v2B1rLx",
+    "name": "Seyi Vibez"
+   },
+   {
+    "group": "other",
+    "id": "2wzsad2d81hK0eP1qgcxHK",
+    "name": "FXRE"
+   },
+   {
+    "group": "other",
+    "id": "0EmeFodog0BfCgMzAIvKQp",
+    "name": "Shakira"
+   },
+   {
+    "group": "other",
+    "id": "30SVAanrbFS6o0cIVDZ9ta",
+    "name": "Thisizlondon"
+   },
+   {
+    "group": "other",
+    "id": "1mcBWQVnnsPhMLCUB6iISP",
+    "name": "The Flowolf"
+   },
+   {
+    "group": "other",
+    "id": "5NG1nbdSZhlpLWNHK6idk5",
+    "name": "Southside Saint"
+   },
+   {
+    "group": "other",
+    "id": "6SL6GEDCDVZFEvo3ewugni",
+    "name": "Madisin!"
+   },
+   {
+    "group": "other",
+    "id": "1FX1BFU0DbHRYgKP83pA0d",
+    "name": "JELEEL!"
+   },
+   {
+    "group": "other",
+    "id": "7FNnA9vBm6EKceENgCGRMb",
+    "name": "Anitta"
+   },
+   {
+    "group": "other",
+    "id": "1IFAU4mznUcfPVP9z2c24N",
+    "name": "Daecolm"
+   },
+   {
+    "group": "other",
+    "id": "0rckUWPb0n9j1nRlGFvjHt",
+    "name": "Phenom"
+   },
+   {
+    "group": "UG",
+    "id": "6CS6NjMmo93ligNiiZ97LZ",
+    "name": "Luwa.Mp4"
+   },
+   {
+    "group": "UG",
+    "id": "35l6bXa97M4hhvQ3e058PZ",
+    "name": "WAVE$TAR"
+   },
+   {
+    "group": "UG",
+    "id": "00dT0myy0kbq152QWIzRPI",
+    "name": "Igwe Aka"
    },
    {
     "group": "other",
@@ -9121,388 +11044,13 @@
    },
    {
     "group": "other",
-    "id": "6eUKZXaKkcviH0Ku9w2n3V",
-    "name": "Ed Sheeran"
-   },
-   {
-    "group": "mainstream",
-    "id": "3LOm0AZjpwVQebvkyanjDy",
-    "name": "ODUMODUBLVCK"
-   },
-   {
-    "group": "other",
-    "id": "64oW4P0vsDhlorOxZKQi6a",
-    "name": "DJ Tunez"
-   },
-   {
-    "group": "other",
-    "id": "1vyhD5VmyZ7KMfW5gqLgo5",
-    "name": "J Balvin"
-   },
-   {
-    "group": "other",
-    "id": "0iEtIxbK0KxaSlF7G42ZOp",
-    "name": "Metro Boomin"
-   },
-   {
-    "group": "other",
-    "id": "1GGdQAntXMPS3MoWPgSeCo",
-    "name": "DND 98"
-   },
-   {
-    "group": "other",
-    "id": "2a0uxJgbvvIRI4GX8pYfcr",
-    "name": "J Hus"
-   },
-   {
-    "group": "other",
-    "id": "5Jv1MsZBh0sqokFq7pU8Xg",
-    "name": "Pheelz"
-   },
-   {
-    "group": "other",
-    "id": "4if5dwAkHl7FZNCJTIB5e9",
-    "name": "Musta4a"
-   },
-   {
-    "group": "other",
-    "id": "4JM1zsVj1pt38Q8mhv5teI",
-    "name": "Young Jonn"
-   },
-   {
-    "group": "other",
-    "id": "1X6cBGnXpEpN7CmflLKmLV",
-    "name": "Kizz Daniel"
-   },
-   {
-    "group": "other",
-    "id": "7CsM9AfybVr427qxwYCDVl",
-    "name": "Onx"
-   },
-   {
-    "group": "other",
-    "id": "2BPwxhCvvcb8xDl8GWIjbh",
-    "name": "Odeal"
-   },
-   {
-    "group": "other",
-    "id": "31uzUrQQv5lMCY9h5wTcRK",
-    "name": "BEACHBOIZ"
-   },
-   {
-    "group": "other",
-    "id": "5zfc16oDllbQP2L13GQQk4",
-    "name": "Eminasss"
-   },
-   {
-    "group": "other",
-    "id": "5ywjxFhmhHGQBsK3DundNf",
-    "name": "Peruzzi"
-   },
-   {
-    "group": "other",
-    "id": "4YIOi9aFNviV1jRQeiNZgO",
-    "name": "Reminisce"
-   },
-   {
-    "group": "other",
-    "id": "3QAWvRmq1TMLuNtDKVyRaW",
-    "name": "Odunsi (The Engine)"
-   },
-   {
-    "group": "other",
-    "id": "1hBSQ3xsR6kfPMi7yLNmnZ",
-    "name": "Aenyi"
-   },
-   {
-    "group": "other",
-    "id": "62DmErcU7dqZbJaDqwsqzR",
-    "name": "Popcaan"
-   },
-   {
-    "group": "other",
-    "id": "1rxMZxcNgJiXunlNSAq8pY",
-    "name": "S1orDie"
-   },
-   {
-    "group": "other",
-    "id": "4Ns55iOSe1Im2WU2e1Eym0",
-    "name": "Simi"
+    "id": "6LTAaKONuHKKWR8ljjIbCA",
+    "name": "MAXINO"
    },
    {
     "group": "other",
     "id": "4YISTUJnoZtAy6LjgOpRL7",
     "name": "Ovrkast."
-   },
-   {
-    "group": "other",
-    "id": "7FNnA9vBm6EKceENgCGRMb",
-    "name": "Anitta"
-   },
-   {
-    "group": "other",
-    "id": "1CoZyIx7UvdxT5c8UkMzHd",
-    "name": "Jorja Smith"
-   },
-   {
-    "group": "other",
-    "id": "1fctva4kpRbg2k3v7kwRuS",
-    "name": "Rvssian"
-   },
-   {
-    "group": "other",
-    "id": "3TVXtAsR1Inumwj472S9r4",
-    "name": "Drake"
-   },
-   {
-    "group": "other",
-    "id": "7rGdPKZx6tqAbclJ7llUbs",
-    "name": "Wana Sn"
-   },
-   {
-    "group": "other",
-    "id": "4wAqlYtTaaHELEgyCh9KjG",
-    "name": "FAVE"
-   },
-   {
-    "group": "other",
-    "id": "0rckUWPb0n9j1nRlGFvjHt",
-    "name": "Phenom"
-   },
-   {
-    "group": "other",
-    "id": "048LktY5zMnakWq7PTtFrz",
-    "name": "CKay"
-   },
-   {
-    "group": "other",
-    "id": "6SL6GEDCDVZFEvo3ewugni",
-    "name": "Madisin!"
-   },
-   {
-    "group": "other",
-    "id": "2mLA48B366zkELXYx7hcDN",
-    "name": "Peggy Gou"
-   },
-   {
-    "group": "other",
-    "id": "2p1fiYHYiXz9qi0JJyxBzN",
-    "name": "Skepta"
-   },
-   {
-    "group": "other",
-    "id": "75yvKMzpIeYGyw5ElkoLYw",
-    "name": "Fergiee"
-   },
-   {
-    "group": "other",
-    "id": "7MJaBrtUNMCVWliXOa7mwk",
-    "name": "Jeriq"
-   },
-   {
-    "group": "other",
-    "id": "47fErV0VDIx6PmuhtWGTYu",
-    "name": "Dremo"
-   },
-   {
-    "group": "other",
-    "id": "3FdLhnmXynPvZkbILPpB6d",
-    "name": "Ladysmith Black Mambazo"
-   },
-   {
-    "group": "other",
-    "id": "1MsnDxqUP7LKWW9zEEs1J8",
-    "name": "Queen Izzy"
-   },
-   {
-    "group": "other",
-    "id": "1QsdzIKkTT5gDFj8GB1cIX",
-    "name": "Yseult"
-   },
-   {
-    "group": "other",
-    "id": "2k4BorccGemzBPjIRkT5Pa",
-    "name": "Txmmyily"
-   },
-   {
-    "group": "other",
-    "id": "4zlOuiD2KEU4fv1wSBQ3Jn",
-    "name": "Sugarbana"
-   },
-   {
-    "group": "other",
-    "id": "4vqK18ff2fID1b43nhIKK6",
-    "name": "Favour Dre"
-   },
-   {
-    "group": "other",
-    "id": "2SrSdSvpminqmStGELCSNd",
-    "name": "Stormzy"
-   },
-   {
-    "group": "other",
-    "id": "3zaDigUwjHvjOkSn0NDf9x",
-    "name": "BNXN"
-   },
-   {
-    "group": "other",
-    "id": "11wVvKdFSo29HDH3JgqTYX",
-    "name": "Somawine"
-   },
-   {
-    "group": "other",
-    "id": "5oOifbswnej7XvdPuZ9ktd",
-    "name": "Teee Dollar"
-   },
-   {
-    "group": "other",
-    "id": "1E5hfn5BduN2nnoZCJmUVG",
-    "name": "Victony"
-   },
-   {
-    "group": "other",
-    "id": "3rCVow8RScBBIyrdceDOiw",
-    "name": "SSSoundGawd"
-   },
-   {
-    "group": "other",
-    "id": "3QJzdZJYIAcoET1GcfpNGi",
-    "name": "Damian Marley"
-   },
-   {
-    "group": "other",
-    "id": "1hNaHKp2Za5YdOAG0WnRbc",
-    "name": "Tiwa Savage"
-   },
-   {
-    "group": "UG",
-    "id": "35l6bXa97M4hhvQ3e058PZ",
-    "name": "WAVE$TAR"
-   },
-   {
-    "group": "other",
-    "id": "38XiDu0kK3Z5jdHUDqBzNT",
-    "name": "Lil Kesh"
-   },
-   {
-    "group": "mainstream",
-    "id": "4TKhxSkqClXrdtUWgKqHVU",
-    "name": "Shallipopi"
-   },
-   {
-    "group": "other",
-    "id": "7ebBg3BuRFa2satTcY8whC",
-    "name": "Billy Lemos"
-   },
-   {
-    "group": "other",
-    "id": "5Hgd05xamByQu7SLHxhdSh",
-    "name": "BigbadJozzy"
-   },
-   {
-    "group": "other",
-    "id": "6qCxa9ZvMnoVevYR6cubyW",
-    "name": "Udishigh"
-   },
-   {
-    "group": "other",
-    "id": "6Kp3KWPiVgi33DkJqo9T4g",
-    "name": "Zinoleesky"
-   },
-   {
-    "group": "other",
-    "id": "1zeUMAJrOoMdWjU0BErMzn",
-    "name": "Tochi Bedford"
-   },
-   {
-    "group": "other",
-    "id": "7pcVZssnGHrZrzzbQtMpkF",
-    "name": "DaniTheeGreatt"
-   },
-   {
-    "group": "other",
-    "id": "1FX1BFU0DbHRYgKP83pA0d",
-    "name": "JELEEL!"
-   },
-   {
-    "group": "other",
-    "id": "1ixqGowpDM21RwyJmJ7hpv",
-    "name": "Skales"
-   },
-   {
-    "group": "other",
-    "id": "30SVAanrbFS6o0cIVDZ9ta",
-    "name": "Thisizlondon"
-   },
-   {
-    "group": "other",
-    "id": "58JKLeDfIeeOYujvF1UMQS",
-    "name": "Muyeez"
-   },
-   {
-    "group": "UG",
-    "id": "4mCGYkTmNnEsnTrIr3atNB",
-    "name": "Straffitti"
-   },
-   {
-    "group": "other",
-    "id": "7pzMp7mAU2KRlAjtYuKoje",
-    "name": "Tobi Nation"
-   },
-   {
-    "group": "other",
-    "id": "5jfQBS0O6dR6axaz0BGMgs",
-    "name": "Chinko Ekun"
-   },
-   {
-    "group": "other",
-    "id": "4M5b70A8aORXdyJVjRJ8du",
-    "name": "Fimiguerrero"
-   },
-   {
-    "group": "mainstream",
-    "id": "3tVQdUvClmAT7URs9V3rsp",
-    "name": "Wizkid"
-   },
-   {
-    "group": "other",
-    "id": "3ukrG1BmfEiuo0KDj8YTTS",
-    "name": "Teni"
-   },
-   {
-    "group": "other",
-    "id": "0R0U0reEPZrIBPCu9dp1Jf",
-    "name": "Kpee"
-   },
-   {
-    "group": "UG",
-    "id": "3hXlGRJuBMCg9xJ41BSWkf",
-    "name": "ARTSALGHUL"
-   },
-   {
-    "group": "other",
-    "id": "1kMPdZQVdUhMDKDWOJM5iK",
-    "name": "Tkay Maidza"
-   },
-   {
-    "group": "other",
-    "id": "6trIghKwHRUyxwvm66HLHH",
-    "name": "Fousheé"
-   },
-   {
-    "group": "other",
-    "id": "1mcBWQVnnsPhMLCUB6iISP",
-    "name": "The Flowolf"
-   },
-   {
-    "group": "other",
-    "id": "7urO0i2T8Ta9E9xAuOD1d6",
-    "name": "10Ten"
-   },
-   {
-    "group": "other",
-    "id": "1c61yiH4iYE7cHtjAYSUu3",
-    "name": "Banky W."
    },
    {
     "group": "mainstream",
@@ -9511,63 +11059,18 @@
    },
    {
     "group": "other",
-    "id": "4gzpq5DPGxSnKTe4SA8HAU",
-    "name": "Coldplay"
+    "id": "4mSWNal2Ixxf1zrXSTLoep",
+    "name": "Zlatan"
    },
    {
     "group": "other",
-    "id": "26kmsdjrNWCC8srvp8NHVp",
-    "name": "Bigg Bobbyy"
+    "id": "4if5dwAkHl7FZNCJTIB5e9",
+    "name": "Musta4a"
    },
    {
     "group": "other",
-    "id": "7kK5badbqOjd8WlT2XWMeM",
-    "name": "Bella Shmurda"
-   },
-   {
-    "group": "other",
-    "id": "3DNCUaKdMZcMVJIS7yTskd",
-    "name": "Mayorkun"
-   },
-   {
-    "group": "other",
-    "id": "1IFAU4mznUcfPVP9z2c24N",
-    "name": "Daecolm"
-   },
-   {
-    "group": "other",
-    "id": "68R39izwNAztATrXMOqkJS",
-    "name": "Bad Boy Timz"
-   },
-   {
-    "group": "other",
-    "id": "7c0XG5cIJTrrAgEC3ULPiq",
-    "name": "Ty Dolla $ign"
-   },
-   {
-    "group": "other",
-    "id": "3A3QkRXKzYGGowaAdKdo7Y",
-    "name": "IDK Young J."
-   },
-   {
-    "group": "mainstream",
-    "id": "4zmZ8lVLzGc84S4v2B1rLx",
-    "name": "Seyi Vibez"
-   },
-   {
-    "group": "other",
-    "id": "7DxRMFU4AqEIwjILkhSFDk",
-    "name": "Luh Drayco"
-   },
-   {
-    "group": "other",
-    "id": "7vXDAI8JwjW531ouMGbfcp",
-    "name": "TINI"
-   },
-   {
-    "group": "other",
-    "id": "4Gso3d4CscCijv0lmajZWs",
-    "name": "Don Toliver"
+    "id": "0FK1hXdXst70HD11n5J26z",
+    "name": "FOLA"
    },
    {
     "group": "UG",
@@ -9576,93 +11079,23 @@
    },
    {
     "group": "other",
-    "id": "6Nvwcz7r9589I7Or9aUm0z",
-    "name": "DJ NTY"
-   },
-   {
-    "group": "UG",
-    "id": "4Hz1UttsadDCW4xA41XKoV",
-    "name": "Egertton"
+    "id": "7CsM9AfybVr427qxwYCDVl",
+    "name": "Onx"
    },
    {
     "group": "other",
-    "id": "2w34rjWGumCU3vOiCVd3J6",
-    "name": "R33NZO"
+    "id": "2hs1DM1Lbd7OA9VDQgeEbc",
+    "name": "KRL Soundz"
    },
    {
     "group": "other",
-    "id": "4Xi6LSfFqv26XgP9NKN26U",
-    "name": "AJ Tracey"
-   },
-   {
-    "group": "other",
-    "id": "23R4AtMwVv0pbJYB1joioW",
-    "name": "Shoday"
+    "id": "0R0U0reEPZrIBPCu9dp1Jf",
+    "name": "Kpee"
    },
    {
     "group": "mainstream",
-    "id": "3a1tBryiczPAZpgoZN9Rzg",
-    "name": "Asake"
-   },
-   {
-    "group": "other",
-    "id": "4qYpTEJThZ8FC8KzyFrSWW",
-    "name": "Boj"
-   },
-   {
-    "group": "other",
-    "id": "2wzsad2d81hK0eP1qgcxHK",
-    "name": "FXRE"
-   },
-   {
-    "group": "other",
-    "id": "5CuyARGesDksvuWHiMQdX2",
-    "name": "Monochrome"
-   },
-   {
-    "group": "UG",
-    "id": "5toMJY8OHE9np3f4Hh0wCy",
-    "name": "Ravington"
-   },
-   {
-    "group": "other",
-    "id": "6l3HvQ5sa6mXTsMTB19rO5",
-    "name": "J. Cole"
-   },
-   {
-    "group": "UG",
-    "id": "1VBjib1ykqXxss9Tw5YuR9",
-    "name": "Mavo"
-   },
-   {
-    "group": "other",
-    "id": "15GgEOJiFyjQm4tZ4D7qih",
-    "name": "Cruel Santino"
-   },
-   {
-    "group": "other",
-    "id": "2s187JqHC9kipPLBLWXubl",
-    "name": "Falz"
-   },
-   {
-    "group": "other",
-    "id": "7bXgB6jMjp9ATFy66eO08Z",
-    "name": "Chris Brown"
-   },
-   {
-    "group": "other",
-    "id": "2GfYq2uTYP3vG4QbQkdSPm",
-    "name": "Davee Thompson"
-   },
-   {
-    "group": "mainstream",
-    "id": "46pWGuE3dSwY3bMMXGBvVS",
-    "name": "Rema"
-   },
-   {
-    "group": "other",
-    "id": "63lJOb0iO8hB6Hw0oSglnu",
-    "name": "Nowlee"
+    "id": "4TKhxSkqClXrdtUWgKqHVU",
+    "name": "Shallipopi"
    },
    {
     "group": "other",
@@ -9671,173 +11104,68 @@
    },
    {
     "group": "other",
-    "id": "6aIZIwesnYKR6ZN1fIerPZ",
-    "name": "Mercury"
-   },
-   {
-    "group": "mainstream",
-    "id": "4ovtyvs7j1jSmwhkBGHqSr",
-    "name": "Olamide"
-   },
-   {
-    "group": "other",
-    "id": "36M1Z5OPFotaTTKNjSIuAX",
-    "name": "Viktoh"
-   },
-   {
-    "group": "other",
-    "id": "5H1nN1SzW0qNeUEZvuXjAj",
-    "name": "Danny Ocean"
-   },
-   {
-    "group": "other",
-    "id": "6uc997vTKJPHyK4i66liS4",
-    "name": "Hebron Ola"
-   },
-   {
-    "group": "other",
-    "id": "5yJLqKU6LRfzliSQIVnJMI",
-    "name": "Kashcoming"
-   },
-   {
-    "group": "other",
-    "id": "706XoyHcL5K4V09UY9L2BD",
-    "name": "Queen Moda"
-   },
-   {
-    "group": "other",
-    "id": "687cZJR45JO7jhk1LHIbgq",
-    "name": "Tems"
-   },
-   {
-    "group": "other",
-    "id": "2hlmm7s2ICUX0LVIhVFlZQ",
-    "name": "Gunna"
-   },
-   {
-    "group": "other",
-    "id": "5ZETERIwOXfWYCBljWg3Hk",
-    "name": "Majesty Lyn"
-   },
-   {
-    "group": "other",
-    "id": "0FK1hXdXst70HD11n5J26z",
-    "name": "FOLA"
-   },
-   {
-    "group": "other",
-    "id": "4mSWNal2Ixxf1zrXSTLoep",
-    "name": "Zlatan"
-   },
-   {
-    "group": "other",
-    "id": "6LTAaKONuHKKWR8ljjIbCA",
-    "name": "MAXINO"
-   },
-   {
-    "group": "other",
-    "id": "2NUz5P42WqkxilbI8ocN76",
-    "name": "Vybz Kartel"
-   },
-   {
-    "group": "other",
-    "id": "2IK173RXLiCSQ8fhDlAb3s",
-    "name": "Adekunle Gold"
-   },
-   {
-    "group": "other",
-    "id": "5ZsFI1h6hIdQRw2ti0hz81",
-    "name": "ZAYN"
-   },
-   {
-    "group": "other",
-    "id": "0BQyOgobSOkQ7u4vTG7fPJ",
-    "name": "TiMi"
+    "id": "1IMQHmBTqSwgqyK6nIYSZ2",
+    "name": "Monttei"
    },
    {
     "group": "UG",
-    "id": "2DL38TZNK8x8hxvnxNkQB5",
-    "name": "Kobilou"
+    "id": "3CyKLwlqtYmQxNt4cWflKx",
+    "name": "scottyolorin"
    },
    {
     "group": "other",
-    "id": "3JJ0lsQ5g0DnRsTaCajxJU",
-    "name": "Buckwyla"
+    "id": "2w34rjWGumCU3vOiCVd3J6",
+    "name": "R33NZO"
    },
    {
     "group": "other",
-    "id": "4NXlTtV4GszpwfV6yaw0gk",
-    "name": "Nuel Asii"
+    "id": "1X6cBGnXpEpN7CmflLKmLV",
+    "name": "Kizz Daniel"
+   },
+   {
+    "group": "UG",
+    "id": "4mCGYkTmNnEsnTrIr3atNB",
+    "name": "Straffitti"
    },
    {
     "group": "other",
-    "id": "1URnnhqYAYcrqrcwql10ft",
-    "name": "21 Savage"
+    "id": "7rGdPKZx6tqAbclJ7llUbs",
+    "name": "Wana Sn"
+   },
+   {
+    "group": "UG",
+    "id": "3EC3itx7VHQg0KYhuPsp5O",
+    "name": "Danpapa GTA"
    },
    {
     "group": "other",
-    "id": "2NtQA3PY9chI8l65ejZLTP",
-    "name": "SPINALL"
+    "id": "5bUavTrOnEtAvss0JCYAZf",
+    "name": "Dalte"
+   },
+   {
+    "group": "UG",
+    "id": "1VBjib1ykqXxss9Tw5YuR9",
+    "name": "Mavo"
+   },
+   {
+    "group": "UG",
+    "id": "3hXlGRJuBMCg9xJ41BSWkf",
+    "name": "ARTSALGHUL"
+   },
+   {
+    "group": "mainstream",
+    "id": "46pWGuE3dSwY3bMMXGBvVS",
+    "name": "Rema"
    },
    {
     "group": "other",
-    "id": "4XE6eLUu1pp5rcI1cpDpWy",
-    "name": "Paxslim"
-   },
-   {
-    "group": "other",
-    "id": "1Zj017W6N6SmZRLS4ODpjS",
-    "name": "Phyno"
-   },
-   {
-    "group": "other",
-    "id": "5NG1nbdSZhlpLWNHK6idk5",
-    "name": "Southside Saint"
-   },
-   {
-    "group": "other",
-    "id": "0EmeFodog0BfCgMzAIvKQp",
-    "name": "Shakira"
-   },
-   {
-    "group": "other",
-    "id": "5RklmjJAxQsqQFyOTi9ih5",
-    "name": "Tammyagain"
-   },
-   {
-    "group": "other",
-    "id": "67nwj3Y5sZQLl72VNUHEYE",
-    "name": "Wale"
-   },
-   {
-    "group": "other",
-    "id": "4IVAbR2w4JJNJDDRFP3E83",
-    "name": "6LACK"
-   },
-   {
-    "group": "other",
-    "id": "6Xgp2XMz1fhVYe7i6yNAax",
-    "name": "Trippie Redd"
+    "id": "2p1fiYHYiXz9qi0JJyxBzN",
+    "name": "Skepta"
    },
    {
     "group": "other",
     "id": "3ZwrZQdYpAwdPXlKTictk8",
     "name": "B Banks"
-   },
-   {
-    "group": "other",
-    "id": "5L7X4fW19ZEG2EdkOIPpMg",
-    "name": "Barry lane"
-   },
-   {
-    "group": "other",
-    "id": "12ArazR86wktMkxzm5h9T1",
-    "name": "Vonni"
-   },
-   {
-    "group": "other",
-    "id": "0P8jodpczL0pVKzYMkJKpX",
-    "name": "Tobby BadAss"
    },
    {
     "group": "UG",
@@ -9846,43 +11174,113 @@
    },
    {
     "group": "other",
-    "id": "2LJdSBlf7UdzavnaxOMH9A",
-    "name": "GTS 40k"
+    "id": "1Zj017W6N6SmZRLS4ODpjS",
+    "name": "Phyno"
    },
    {
     "group": "other",
-    "id": "3QZIuDbSkr9lWqNFGsBsb3",
-    "name": "JMB"
+    "id": "2s187JqHC9kipPLBLWXubl",
+    "name": "Falz"
    },
    {
     "group": "other",
-    "id": "2csYbKI9QGufe3Xny3Fkop",
-    "name": "bube"
+    "id": "4Gso3d4CscCijv0lmajZWs",
+    "name": "Don Toliver"
    },
    {
     "group": "other",
-    "id": "3Huh90qZ5dI2w5I4JjaQtF",
-    "name": "Indi"
+    "id": "1igmgiNroMhNQQx9Rp4uoI",
+    "name": "Mamuzo"
    },
    {
     "group": "other",
-    "id": "3XImQNx9nOoiOs1VXqy3RH",
-    "name": "Ona"
+    "id": "0jIWKlfmD4Ew7HeVVrq03g",
+    "name": "Elyanna"
    },
    {
     "group": "other",
-    "id": "6h3iqdnfBKV2jRhUJz0oto",
-    "name": "Terri"
+    "id": "5FkUhnHQ0KC63549LHHtst",
+    "name": "Skillibeng"
    },
    {
     "group": "other",
-    "id": "33KPqwPnEKJY6Tm9WfJQKq",
-    "name": "TAR1Q"
+    "id": "4vqK18ff2fID1b43nhIKK6",
+    "name": "Favour Dre"
    },
    {
     "group": "other",
-    "id": "7HkdQ0gt53LP4zmHsL0nap",
-    "name": "Ella Mai"
+    "id": "1CoZyIx7UvdxT5c8UkMzHd",
+    "name": "Jorja Smith"
+   },
+   {
+    "group": "other",
+    "id": "0vyHUIFawbTNM2a7W7JqZe",
+    "name": "MetaBoy"
+   },
+   {
+    "group": "other",
+    "id": "64oW4P0vsDhlorOxZKQi6a",
+    "name": "DJ Tunez"
+   },
+   {
+    "group": "other",
+    "id": "048LktY5zMnakWq7PTtFrz",
+    "name": "CKay"
+   },
+   {
+    "group": "other",
+    "id": "1hNaHKp2Za5YdOAG0WnRbc",
+    "name": "Tiwa Savage"
+   },
+   {
+    "group": "other",
+    "id": "2hlmm7s2ICUX0LVIhVFlZQ",
+    "name": "Gunna"
+   },
+   {
+    "group": "other",
+    "id": "3UEwKs997VRicCpjEYTprR",
+    "name": "Id Cabasa"
+   },
+   {
+    "group": "mainstream",
+    "id": "3a1tBryiczPAZpgoZN9Rzg",
+    "name": "Asake"
+   },
+   {
+    "group": "other",
+    "id": "6Nvwcz7r9589I7Or9aUm0z",
+    "name": "DJ NTY"
+   },
+   {
+    "group": "other",
+    "id": "1QsdzIKkTT5gDFj8GB1cIX",
+    "name": "Yseult"
+   },
+   {
+    "group": "UG",
+    "id": "4Hz1UttsadDCW4xA41XKoV",
+    "name": "Egertton"
+   },
+   {
+    "group": "other",
+    "id": "6Xgp2XMz1fhVYe7i6yNAax",
+    "name": "Trippie Redd"
+   },
+   {
+    "group": "other",
+    "id": "3M4rkbZStvMavZQt8lElw2",
+    "name": "activ.boizzz"
+   },
+   {
+    "group": "other",
+    "id": "4M5b70A8aORXdyJVjRJ8du",
+    "name": "Fimiguerrero"
+   },
+   {
+    "group": "other",
+    "id": "38XiDu0kK3Z5jdHUDqBzNT",
+    "name": "Lil Kesh"
    },
    {
     "group": "other",
@@ -9891,13 +11289,223 @@
    },
    {
     "group": "other",
-    "id": "4piJXSxlFLE9HkuHP0SLD9",
-    "name": "Jackmillz"
+    "id": "3GvLzHTwSpsLgPcYB9ywgJ",
+    "name": "vvsmygwen"
    },
    {
     "group": "other",
-    "id": "3GvLzHTwSpsLgPcYB9ywgJ",
-    "name": "vvsmygwen"
+    "id": "3QAWvRmq1TMLuNtDKVyRaW",
+    "name": "Odunsi (The Engine)"
+   },
+   {
+    "group": "other",
+    "id": "6eGNSDjuuUepYdy32k1zXS",
+    "name": "Aibrid"
+   },
+   {
+    "group": "mainstream",
+    "id": "3tVQdUvClmAT7URs9V3rsp",
+    "name": "Wizkid"
+   },
+   {
+    "group": "other",
+    "id": "2NtQA3PY9chI8l65ejZLTP",
+    "name": "SPINALL"
+   },
+   {
+    "group": "other",
+    "id": "4wAqlYtTaaHELEgyCh9KjG",
+    "name": "FAVE"
+   },
+   {
+    "group": "other",
+    "id": "2NUz5P42WqkxilbI8ocN76",
+    "name": "Vybz Kartel"
+   },
+   {
+    "group": "other",
+    "id": "3Huh90qZ5dI2w5I4JjaQtF",
+    "name": "Indi"
+   },
+   {
+    "group": "other",
+    "id": "4IVAbR2w4JJNJDDRFP3E83",
+    "name": "6LACK"
+   },
+   {
+    "group": "other",
+    "id": "4JM1zsVj1pt38Q8mhv5teI",
+    "name": "Young Jonn"
+   },
+   {
+    "group": "other",
+    "id": "6acbdy69rtlv8m9EW31MYl",
+    "name": "Phyno"
+   },
+   {
+    "group": "mainstream",
+    "id": "3LOm0AZjpwVQebvkyanjDy",
+    "name": "ODUMODUBLVCK"
+   },
+   {
+    "group": "other",
+    "id": "4Ns55iOSe1Im2WU2e1Eym0",
+    "name": "Simi"
+   },
+   {
+    "group": "other",
+    "id": "23R4AtMwVv0pbJYB1joioW",
+    "name": "Shoday"
+   },
+   {
+    "group": "other",
+    "id": "33KPqwPnEKJY6Tm9WfJQKq",
+    "name": "TAR1Q"
+   },
+   {
+    "group": "other",
+    "id": "3YZW6xRMNPj57dx36Eb2Yd",
+    "name": "Buff Lou"
+   },
+   {
+    "group": "other",
+    "id": "6aIZIwesnYKR6ZN1fIerPZ",
+    "name": "Mercury"
+   },
+   {
+    "group": "other",
+    "id": "6trIghKwHRUyxwvm66HLHH",
+    "name": "Fousheé"
+   },
+   {
+    "group": "other",
+    "id": "7MJaBrtUNMCVWliXOa7mwk",
+    "name": "Jeriq"
+   },
+   {
+    "group": "other",
+    "id": "2k4BorccGemzBPjIRkT5Pa",
+    "name": "Txmmyily"
+   },
+   {
+    "group": "other",
+    "id": "706XoyHcL5K4V09UY9L2BD",
+    "name": "Queen Moda"
+   },
+   {
+    "group": "other",
+    "id": "1MsnDxqUP7LKWW9zEEs1J8",
+    "name": "Queen Izzy"
+   },
+   {
+    "group": "other",
+    "id": "5jfQBS0O6dR6axaz0BGMgs",
+    "name": "Chinko Ekun"
+   },
+   {
+    "group": "other",
+    "id": "7kK5badbqOjd8WlT2XWMeM",
+    "name": "Bella Shmurda"
+   },
+   {
+    "group": "other",
+    "id": "1fctva4kpRbg2k3v7kwRuS",
+    "name": "Rvssian"
+   },
+   {
+    "group": "other",
+    "id": "6l3HvQ5sa6mXTsMTB19rO5",
+    "name": "J. Cole"
+   },
+   {
+    "group": "other",
+    "id": "4gzpq5DPGxSnKTe4SA8HAU",
+    "name": "Coldplay"
+   },
+   {
+    "group": "other",
+    "id": "2a0uxJgbvvIRI4GX8pYfcr",
+    "name": "J Hus"
+   },
+   {
+    "group": "other",
+    "id": "2GfYq2uTYP3vG4QbQkdSPm",
+    "name": "Davee Thompson"
+   },
+   {
+    "group": "other",
+    "id": "5CuyARGesDksvuWHiMQdX2",
+    "name": "Monochrome"
+   },
+   {
+    "group": "other",
+    "id": "0X1sGf1y8XCupQFDUkiPmB",
+    "name": "SAMAD"
+   },
+   {
+    "group": "other",
+    "id": "4NXlTtV4GszpwfV6yaw0gk",
+    "name": "Nuel Asii"
+   },
+   {
+    "group": "other",
+    "id": "5pNye0bGTXUivn8zdEBIfj",
+    "name": "Payper Corleone"
+   },
+   {
+    "group": "other",
+    "id": "0BQyOgobSOkQ7u4vTG7fPJ",
+    "name": "TiMi"
+   },
+   {
+    "group": "other",
+    "id": "2SrSdSvpminqmStGELCSNd",
+    "name": "Stormzy"
+   },
+   {
+    "group": "other",
+    "id": "0iqznAW9pzZ7KOjx8aCMWo",
+    "name": "Tay Iwar"
+   },
+   {
+    "group": "mainstream",
+    "id": "4ovtyvs7j1jSmwhkBGHqSr",
+    "name": "Olamide"
+   },
+   {
+    "group": "other",
+    "id": "75VKfyoBlkmrJFDqo1o2VY",
+    "name": "Fireboy DML"
+   },
+   {
+    "group": "other",
+    "id": "6uc997vTKJPHyK4i66liS4",
+    "name": "Hebron Ola"
+   },
+   {
+    "group": "other",
+    "id": "4qYpTEJThZ8FC8KzyFrSWW",
+    "name": "Boj"
+   },
+   {
+    "group": "other",
+    "id": "7HkdQ0gt53LP4zmHsL0nap",
+    "name": "Ella Mai"
+   },
+   {
+    "group": "other",
+    "id": "2f8rjDwhSy9IDL6sB6BEEE",
+    "name": "YKB"
+   },
+   {
+    "group": "other",
+    "id": "1ixqGowpDM21RwyJmJ7hpv",
+    "name": "Skales"
+   },
+   {
+    "group": "other",
+    "id": "6qCxa9ZvMnoVevYR6cubyW",
+    "name": "Udishigh"
    },
    {
     "group": "UG",
@@ -9905,9 +11513,54 @@
     "name": "Zaylevelten"
    },
    {
-    "group": "mainstream",
-    "id": "3wcj11K77LjEY1PkEazffa",
-    "name": "Burna Boy"
+    "group": "other",
+    "id": "12kjvw4e3gLp6qVHO65n7W",
+    "name": "Blaqbonez"
+   },
+   {
+    "group": "other",
+    "id": "63lJOb0iO8hB6Hw0oSglnu",
+    "name": "Nowlee"
+   },
+   {
+    "group": "other",
+    "id": "5ZsFI1h6hIdQRw2ti0hz81",
+    "name": "ZAYN"
+   },
+   {
+    "group": "UG",
+    "id": "6HsmnOUuab7e2X11UKrZ9Y",
+    "name": "JoeyXcv"
+   },
+   {
+    "group": "other",
+    "id": "3DNCUaKdMZcMVJIS7yTskd",
+    "name": "Mayorkun"
+   },
+   {
+    "group": "other",
+    "id": "2DFzMI8SSWPYBBSxVF7b2N",
+    "name": "Projexx"
+   },
+   {
+    "group": "other",
+    "id": "6h3iqdnfBKV2jRhUJz0oto",
+    "name": "Terri"
+   },
+   {
+    "group": "other",
+    "id": "1E5hfn5BduN2nnoZCJmUVG",
+    "name": "Victony"
+   },
+   {
+    "group": "other",
+    "id": "7ebBg3BuRFa2satTcY8whC",
+    "name": "Billy Lemos"
+   },
+   {
+    "group": "other",
+    "id": "5L7X4fW19ZEG2EdkOIPpMg",
+    "name": "Barry lane"
    }
   ]
  },
@@ -10109,16 +11762,16 @@
   {
    "artist": "scottyolorin",
    "beforeTracking": true,
-   "daysOut": 12,
-   "gainedSinceDrop": 130200,
+   "daysOut": 23,
+   "gainedSinceDrop": 340900,
    "group": "UG",
    "id": "3CyKLwlqtYmQxNt4cWflKx",
    "image": "https://i.scdn.co/image/ab6761610000e5ebd2f15ec28e3f9abe7933da50",
    "lines": [
-    "+130K monthly listeners since we started tracking (659K → 789K)",
+    "+341K monthly listeners since we started tracking (659K → 1M)",
     "Song streams aren't public yet, so we track the listener growth around the drop"
    ],
-   "listenersChange": 15.1,
+   "listenersChange": 13.4,
    "release": {
     "charting": false,
     "daily": null,
@@ -10132,43 +11785,18 @@
    "tracks": []
   },
   {
-   "artist": "Egertton",
-   "beforeTracking": true,
-   "daysOut": 13,
-   "gainedSinceDrop": 51600,
-   "group": "UG",
-   "id": "4Hz1UttsadDCW4xA41XKoV",
-   "image": "https://i.scdn.co/image/ab6761610000e5eb18bde92e1943afe5484189cf",
-   "lines": [
-    "+52K monthly listeners since we started tracking (293K → 345K)",
-    "Song streams aren't public yet, so we track the listener growth around the drop"
-   ],
-   "listenersChange": 11.8,
-   "release": {
-    "charting": false,
-    "daily": null,
-    "date": "2026-11-19",
-    "id": "6fUtrAsmiBGPSQJ6VkxcoK",
-    "name": "Big Professor",
-    "total": null,
-    "type": "single"
-   },
-   "share": null,
-   "tracks": []
-  },
-  {
    "artist": "Zaylevelten",
    "beforeTracking": true,
-   "daysOut": 12,
-   "gainedSinceDrop": 25800,
+   "daysOut": 23,
+   "gainedSinceDrop": 130500,
    "group": "UG",
    "id": "6eEW31SqGa8zKe3ibfTCdH",
    "image": "https://i.scdn.co/image/ab6761610000e5eb8cb6f41a7b13a707841505ba",
    "lines": [
-    "+26K monthly listeners since we started tracking (744K → 770K)",
+    "+130K monthly listeners since we started tracking (744K → 875K)",
     "Song streams aren't public yet, so we track the listener growth around the drop"
    ],
-   "listenersChange": 4.3,
+   "listenersChange": 7.5,
    "release": {
     "charting": false,
     "daily": null,
@@ -10180,136 +11808,136 @@
    },
    "share": null,
    "tracks": []
+  },
+  {
+   "artist": "Mavo",
+   "beforeTracking": true,
+   "daysOut": 23,
+   "gainedSinceDrop": 200000,
+   "group": "UG",
+   "id": "1VBjib1ykqXxss9Tw5YuR9",
+   "image": "https://i.scdn.co/image/ab6761610000e5eb0589fb53142908a7b80392d5",
+   "lines": [
+    "+200K monthly listeners since we started tracking (3.8M → 4M)",
+    "Song streams aren't public yet, so we track the listener growth around the drop"
+   ],
+   "listenersChange": 5.3,
+   "release": {
+    "charting": false,
+    "daily": null,
+    "date": "2026-11-20",
+    "id": "3RZLDACGif814xMj3EbnBB",
+    "name": "inbox",
+    "total": null,
+    "type": "single"
+   },
+   "share": null,
+   "tracks": []
   }
  ],
  "story": [
-  "scottyolorin grew the most since 25 Nov: +15.1% (about 103K new listeners), likely off their new album \"GLACIER BOY\" (out 20 Nov). Egertton was close behind at +11.8%.",
-  "BLNDE dipped the most: -12.2%.",
-  "Mavo is the biggest UG act right now with 3.8M monthly listeners, about as many listeners as ODUMODUBLVCK.",
+  "scottyolorin grew the most since 6 Dec: +13.4% (about 118K new listeners). Ayjay bobo was close behind at +10.9%.",
+  "Ravington dipped the most: -11.2%.",
+  "Mavo is the biggest UG act right now with 4M monthly listeners, about as many listeners as Shallipopi.",
   "By our meter, Mavo has crossed over to mainstream-level numbers, and Zaylevelten is breaking through.",
   "Name to watch: Aibrid keeps popping up on UG songs: 7 tracks with 2 different acts (Kobilou, scottyolorin). We're not tracking them yet, but the scene clearly rates them."
  ],
- "updated": "2026-12-02",
+ "updated": "2026-12-13",
  "week": {
   "biggestGain": {
-   "change": 1.9,
-   "driver": {
-    "date": "2026-11-20",
-    "kind": "likely",
-    "title": "E-Mortal Boy",
-    "type": "single"
-   },
-   "from": 26800000,
-   "gained": 500000,
-   "group": "mainstream",
-   "name": "Rema",
-   "to": 27300000
+   "change": 5.3,
+   "driver": null,
+   "from": 3800000,
+   "gained": 200000,
+   "group": "UG",
+   "name": "Mavo",
+   "to": 4000000
   },
   "days": 7,
   "drops": [],
-  "end": "2026-12-02",
+  "end": "2026-12-13",
   "meterMoves": [],
   "note": null,
   "songs": [
    {
-    "artist": "Zaylevelten",
-    "daily": 41994,
-    "feature": false,
-    "gained": 461942,
-    "group": "UG",
-    "title": "Tease Me"
-   },
-   {
-    "artist": "Burna Boy",
-    "daily": 1509230,
+    "artist": "Mavo",
+    "daily": 189316,
     "feature": true,
-    "gained": 11050745,
-    "group": "mainstream",
-    "title": "Dai Dai"
+    "gained": 1325216,
+    "group": "UG",
+    "title": "Big Bum Bum"
    },
    {
     "artist": "Wizkid",
-    "daily": 1452611,
+    "daily": 1946071,
     "feature": true,
-    "gained": 8822714,
+    "gained": 10645156,
     "group": "mainstream",
     "title": "One Dance"
+   },
+   {
+    "artist": "Burna Boy",
+    "daily": 1390223,
+    "feature": true,
+    "gained": 8853064,
+    "group": "mainstream",
+    "title": "Dai Dai"
    }
   ],
-  "start": "2026-11-25",
+  "start": "2026-12-06",
   "thread": [
-   "MOTION REPORT 📈 25 nov – 2 dec\n\nwho moved in naija music this week, measured daily on spotify 🧵",
-   "top movers this week:\n\n1. scottyolorin +15.1% (+103K)\n2. Egertton +11.8% (+36K)\n3. Zaylevelten +4.3% (+32K)\n4. Fimi +3.6% (+1.3K)\n5. Priesst +2.9% (+20K)",
-   "songs of the week 🎵\n\nUG:\n• \"Tease Me\" by Zaylevelten: +462K plays\n\nmainstream:\n• \"Dai Dai\" (Burna Boy feature): +11.1M plays\n• \"One Dance\" (Wizkid feature): +8.8M plays",
+   "MOTION REPORT 📈 6 dec – 13 dec\n\nwho moved in naija music this week, measured daily on spotify 🧵",
+   "top movers this week:\n\n1. scottyolorin +13.4% (+118K)\n2. Ayjay bobo +10.9% (+91K)\n3. JoeyXcv +9.1% (+1.1K)\n4. Zaylevelten +7.5% (+61K)\n5. Kobilou +6.0% (+29K)",
+   "songs of the week 🎵\n\nUG:\n• \"Big Bum Bum\" (Mavo feature): +1.3M plays\n\nmainstream:\n• \"One Dance\" (Wizkid feature): +10.6M plays\n• \"Dai Dai\" (Burna Boy feature): +8.9M plays",
    "name to watch 👀 Aibrid: on 7 songs with 2 UG acts and nobody's talking about it",
    "full numbers, every artist, updated every morning 👇"
   ],
-  "title": "Motion Report · 25 Nov – 2 Dec",
+  "title": "Motion Report · 6 Dec – 13 Dec",
   "topMovers": [
    {
-    "change": 15.1,
-    "driver": {
-     "date": "2026-11-20",
-     "kind": "likely",
-     "title": "GLACIER BOY",
-     "type": "album"
-    },
-    "from": 686000,
-    "gained": 103300,
+    "change": 13.4,
+    "driver": null,
+    "from": 881700,
+    "gained": 118300,
     "group": "UG",
     "name": "scottyolorin",
-    "to": 789300
+    "to": 1000000
    },
    {
-    "change": 11.8,
-    "driver": {
-     "date": "2026-11-19",
-     "kind": "likely",
-     "title": "Big Professor",
-     "type": "single"
-    },
-    "from": 308600,
-    "gained": 36300,
+    "change": 10.9,
+    "driver": null,
+    "from": 834200,
+    "gained": 90800,
     "group": "UG",
-    "name": "Egertton",
-    "to": 344900
+    "name": "Ayjay bobo",
+    "to": 925000
    },
    {
-    "change": 4.3,
-    "driver": {
-     "date": "2026-11-20",
-     "kind": "likely",
-     "title": "Guap Up",
-     "type": "single"
-    },
-    "from": 738200,
-    "gained": 31700,
+    "change": 9.1,
+    "driver": null,
+    "from": 12100,
+    "gained": 1100,
+    "group": "UG",
+    "name": "JoeyXcv",
+    "to": 13200
+   },
+   {
+    "change": 7.5,
+    "driver": null,
+    "from": 813700,
+    "gained": 60900,
     "group": "UG",
     "name": "Zaylevelten",
-    "to": 769900
+    "to": 874600
    },
    {
-    "change": 3.6,
+    "change": 6.0,
     "driver": null,
-    "from": 36000,
-    "gained": 1300,
+    "from": 487500,
+    "gained": 29400,
     "group": "UG",
-    "name": "Fimi",
-    "to": 37300
-   },
-   {
-    "change": 2.9,
-    "driver": {
-     "date": "2026-11-13",
-     "kind": "likely",
-     "title": "Offline",
-     "type": "single"
-    },
-    "from": 689100,
-    "gained": 19700,
-    "group": "UG",
-    "name": "Priesst",
-    "to": 708800
+    "name": "Kobilou",
+    "to": 516900
    }
   ],
   "watch": [

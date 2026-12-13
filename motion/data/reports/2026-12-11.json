@@ -1,0 +1,155 @@
+{
+ "biggestGain": {
+  "change": 1.5,
+  "driver": {
+   "change": 12.3,
+   "delta": 19768,
+   "fromRelease": null,
+   "kind": "song",
+   "new": false,
+   "title": "FUN"
+  },
+  "from": 27400000,
+  "gained": 400000,
+  "group": "mainstream",
+  "name": "Rema",
+  "to": 27800000
+ },
+ "days": 7,
+ "drops": [],
+ "end": "2026-12-11",
+ "meterMoves": [],
+ "note": null,
+ "songs": [
+  {
+   "artist": "Mavo",
+   "daily": 189316,
+   "feature": true,
+   "gained": 1325216,
+   "group": "UG",
+   "title": "Big Bum Bum"
+  },
+  {
+   "artist": "Zaylevelten",
+   "daily": 45564,
+   "feature": false,
+   "gained": 455642,
+   "group": "UG",
+   "title": "Tease Me"
+  },
+  {
+   "artist": "Wizkid",
+   "daily": 1869075,
+   "feature": true,
+   "gained": 10178065,
+   "group": "mainstream",
+   "title": "One Dance"
+  },
+  {
+   "artist": "Burna Boy",
+   "daily": 1374577,
+   "feature": true,
+   "gained": 9392259,
+   "group": "mainstream",
+   "title": "Dai Dai"
+  }
+ ],
+ "start": "2026-12-04",
+ "thread": [
+  "MOTION REPORT 📈 4 dec – 11 dec\n\nwho moved in naija music this week, measured daily on spotify 🧵",
+  "top movers this week:\n\n1. scottyolorin +16.4% (+137K)\n2. Ayjay bobo +12.3% (+100K)\n3. JoeyXcv +9.4% (+1.1K)\n4. Zaylevelten +8.5% (+67K)\n5. ODUMODUBLVCK +7.7% (+300K)",
+  "songs of the week 🎵\n\nUG:\n• \"Big Bum Bum\" (Mavo feature): +1.3M plays\n• \"Tease Me\" by Zaylevelten: +456K plays\n\nmainstream:\n• \"One Dance\" (Wizkid feature): +10.2M plays\n• \"Dai Dai\" (Burna Boy feature): +9.4M plays",
+  "name to watch 👀 Aibrid: on 7 songs with 2 UG acts and nobody's talking about it",
+  "full numbers, every artist, updated every morning 👇"
+ ],
+ "title": "Motion Report · 4 Dec – 11 Dec",
+ "topMovers": [
+  {
+   "change": 16.4,
+   "driver": {
+    "date": "2026-11-20",
+    "kind": "likely",
+    "title": "GLACIER BOY",
+    "type": "album"
+   },
+   "from": 837200,
+   "gained": 137300,
+   "group": "UG",
+   "name": "scottyolorin",
+   "to": 974500
+  },
+  {
+   "change": 12.3,
+   "driver": null,
+   "from": 812800,
+   "gained": 100300,
+   "group": "UG",
+   "name": "Ayjay bobo",
+   "to": 913100
+  },
+  {
+   "change": 9.4,
+   "driver": null,
+   "from": 11700,
+   "gained": 1100,
+   "group": "UG",
+   "name": "JoeyXcv",
+   "to": 12800
+  },
+  {
+   "change": 8.5,
+   "driver": {
+    "date": "2026-11-20",
+    "kind": "likely",
+    "title": "Guap Up",
+    "type": "single"
+   },
+   "from": 787100,
+   "gained": 66700,
+   "group": "UG",
+   "name": "Zaylevelten",
+   "to": 853800
+  },
+  {
+   "change": 7.7,
+   "driver": null,
+   "from": 3900000,
+   "gained": 300000,
+   "group": "mainstream",
+   "name": "ODUMODUBLVCK",
+   "to": 4200000
+  }
+ ],
+ "watch": [
+  {
+   "id": "6eGNSDjuuUepYdy32k1zXS",
+   "latest": "2026-10-28",
+   "name": "Aibrid",
+   "tracks": 7,
+   "with": [
+    "Kobilou",
+    "scottyolorin"
+   ]
+  },
+  {
+   "id": "5CSSzEHLGMcRVwq340BpHl",
+   "latest": "2026-10-21",
+   "name": "Zen Univrse",
+   "tracks": 7,
+   "with": [
+    "DaveTheOracle",
+    "scottyolorin"
+   ]
+  },
+  {
+   "id": "15GgEOJiFyjQm4tZ4D7qih",
+   "latest": "2026-11-05",
+   "name": "Cruel Santino",
+   "tracks": 6,
+   "with": [
+    "Mavo",
+    "Zaylevelten"
+   ]
+  }
+ ]
+}
