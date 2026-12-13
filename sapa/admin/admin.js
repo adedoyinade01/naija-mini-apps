@@ -89,7 +89,7 @@
       main.innerHTML = '<section class="login"><h1>Not set up yet</h1><p>Add your Supabase project URL and publishable key to <b>sapa/config.js</b>, push, then come back here. The steps are in sapa/README.md.</p></section>';
       return;
     }
-    main.innerHTML = '<form class="login" id="login" novalidate><h1>Sapa admin</h1>' +
+    main.innerHTML = '<form class="login" id="login" novalidate><h1>Detty Forecast admin</h1>' +
       '<label>Email<input class="textfield" id="email" type="email" autocomplete="username" required></label>' +
       '<label>Password<input class="textfield" id="pw" type="password" autocomplete="current-password" required></label>' +
       '<p class="login-err" role="alert">' + esc(msg) + '</p>' +
@@ -118,7 +118,7 @@
     stop();
     state.seen = null;
     main.innerHTML =
-      '<header class="adm-top"><h1 class="adm-title">Sapa admin</h1>' +
+      '<header class="adm-top"><h1 class="adm-title">Detty Forecast admin</h1>' +
         '<p class="adm-status"><span class="adm-dot" id="dot"></span><span id="upd">Loading…</span></p>' +
         '<button class="btn btn-quiet" data-act="csv" type="button">Export CSV</button>' +
         '<button class="btn btn-quiet" data-act="logout" type="button">Log out</button></header>' +
