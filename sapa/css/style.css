@@ -75,6 +75,9 @@ html[data-sky='flush'] :focus-visible, html[data-sky='fair'] :focus-visible { ou
 h2, h3 { margin: 0; }
 
 /* ---------- masthead ---------- */
+.mast-big .wordmark { font-size: clamp(32px, 10.5vw, 64px); white-space: nowrap; display: inline-flex; align-items: center; gap: 12px; }
+.mast-big .wordmark svg { width: 1.05em; height: 1.05em; flex: none; }
+.mast-big + .hero, .mast-big ~ .hero { padding-top: 3vh; }
 .mast { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
 .safe { margin: 18px 0; padding: 18px 20px; border-radius: 20px; background: rgba(255,255,255,.22); border: 2px solid currentColor; }
 .safe .r-label { margin: 0 0 4px; }

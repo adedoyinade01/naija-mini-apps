@@ -242,7 +242,9 @@
     var focus = app.querySelector('[data-focus]');
     if (focus) focus.focus({ preventScroll: true });
   }
-  function masthead(right) { return '<header class="mast"><a class="wordmark" href="./" data-action="home">Detty Forecast</a>' + (right || '') + '</header>'; }
+  function masthead(right, big) {
+    return '<header class="mast' + (big ? ' mast-big' : '') + '"><a class="wordmark" href="./" data-action="home">' + (big ? ART.iconSVG('fair', '') : '') + 'Detty Forecast</a>' + (right || '') + '</header>';
+  }
   function footer() {
     return '<footer class="foot">Built in Lagos by ' + esc(CFG.creator || '') +
       (CFG.handle ? '. Follow <a href="' + esc(CFG.creatorUrl || '#') + '" target="_blank" rel="noopener">' + esc(CFG.handle) + '</a> for the Lagos-wide results.' : '.') +
@@ -338,7 +340,7 @@
   function renderHome() {
     var items = tickerItems(), back = savedPlan();
     state.checkin = null;
-    render(masthead('') + checkinBox() +
+    render(masthead('', true) + checkinBox() +
       '<section class="hero">' +
         '<p class="hero-kicker">Your plans vs your account. We’ll tell you if sapa lands.</p>' +
         '<h1 class="display hero-title">When will December finish your money?</h1>' + groupBox() +
