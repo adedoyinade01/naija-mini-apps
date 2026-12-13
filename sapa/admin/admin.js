@@ -15,7 +15,7 @@
 
   var TITLE = { odogwu: 'Odogwu', big_baller: 'Big Baller', baller: 'Baller', settings: 'Settings', no_clubs: 'No clubs' };
   var VIA = { snap: 'Snapchat', wa: 'WhatsApp', x: 'X', status: 'Status', group: 'Group chat link', link: 'Copied link', direct: 'Typed it or a bookmark', other: 'Other sites' };
-  var SITE_NAME = { github: 'Old GitHub link', pages: 'sapa.detty.workers.dev', netlify: 'Netlify', vercel: 'Vercel', custom: 'Your own domain', local: 'Local testing', other: 'Other' };
+  var SITE_NAME = { github: 'Old GitHub link', pages: 'dettyforecast.pages.dev or the old sapa link', netlify: 'Netlify', vercel: 'Vercel', custom: 'Your own domain', local: 'Local testing', other: 'Other' };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function money(n) { return M.fmtNaira(+n || 0); }

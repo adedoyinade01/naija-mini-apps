@@ -4,7 +4,7 @@
 
 A weather report for your wallet. Three quick questions (who you're rolling with, how much you have, how detty you want your December to be), then every concert, club, beach day, boat cruise, street jam, owambe and shortlet on in Lagos this December, to tap the ones you're going to. Sapa Forecast lays them on the real 2026 calendar, prices each day, runs your wallet forward and tells you the exact date your money runs out ("sapa makes landfall"), whether your December is Detty or Dirty, and how to push the date back. Nothing is ever picked for you.
 
-Live: https://sapa.detty.workers.dev/ (the old GitHub Pages address forwards there)
+Live: https://dettyforecast.pages.dev/ (the old sapa.detty.workers.dev and GitHub Pages addresses forward there)
 
 <img src="img/sample-card.jpg" width="270" alt="Example share card: Certified Odogwu. Sapa makes landfall Thu 31 Dec. 75% Detty, Detty now, Dirty later.">
 
@@ -74,7 +74,11 @@ Tests live with the other JS engine tests in the repo's root `tests/` folder and
 node --test tests/sapa.test.js
 ```
 
-## A second address for networks that can't reach GitHub Pages
+## The main link: Cloudflare Pages
+
+The app lives at https://dettyforecast.pages.dev/, a free Cloudflare Pages project (name `dettyforecast`, build command empty, output directory `sapa`) connected to this repo. It redeploys on every push to `main`. `index.html` sends visitors on the old addresses there.
+
+## The old address: Cloudflare Workers
 
 Some Nigerian mobile networks have trouble reaching certain hosting providers, so the app is also served free on Cloudflare Workers, at a short link: https://sapa.detty.workers.dev/
 

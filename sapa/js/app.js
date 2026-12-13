@@ -10,7 +10,7 @@
   var params = new URLSearchParams(location.search);
   var TODAY = /^\d{4}-\d{2}-\d{2}$/.test(params.get('today') || '') ? params.get('today') : M.todayLagos();
   var NOW = TODAY > D.season.dettyEnd ? D.season.start : TODAY; // after the season it becomes a look back
-  // Share links always use the short link (sapa.detty.workers.dev), wherever the app was opened.
+  // Share links always use the short link (dettyforecast.pages.dev), wherever the app was opened.
   var SITE = CFG.siteUrl || (location.origin + location.pathname.replace(/index\.html$/, ''));
   var DISPLAY = SITE.replace(/^https?:\/\//, '').replace(/\/$/, '');
   var OPTS = { today: NOW };

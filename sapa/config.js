@@ -1,7 +1,7 @@
 // Detty Forecast settings (the app used to be called Sapa Forecast).
 // The backend is optional: paste your Supabase Project URL and publishable key (starts with sb_publishable_)
 // after running supabase/schema.sql. That switches on saved plans, the live ticker, "You vs Lagos" and the
-// admin dashboard at sapa.detty.workers.dev/admin/. Leave them blank and the app works the same, just offline.
+// admin dashboard at dettyforecast.pages.dev/admin/. Leave them blank and the app works the same, just offline.
 // Never put the secret or service_role key here: this file is public.
 window.SAPA_CONFIG = {
   supabaseUrl: 'https://sicjvynyxyaeftburqar.supabase.co',
@@ -9,8 +9,8 @@ window.SAPA_CONFIG = {
 
   // The public link. Share links, cards and previews always use it, and the old GitHub address forwards here,
   // so nobody sees the GitHub username.
-  siteUrl: 'https://sapa.detty.workers.dev/',
-  displayUrl: 'sapa.detty.workers.dev',
+  siteUrl: 'https://dettyforecast.pages.dev/',
+  displayUrl: 'dettyforecast.pages.dev',
   handle: '@Aded0yin_',
   creator: 'Adedoyin',
   creatorUrl: 'https://x.com/Aded0yin_',
