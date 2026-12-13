@@ -1,4 +1,4 @@
-/* Sapa Forecast. A weather report for your Detty December wallet. */
+/* Detty Forecast. A weather report for your Detty December wallet. */
 
 /* ---------- fonts (self-hosted, OFL) ---------- */
 @font-face { font-family: 'Big Shoulders'; font-style: normal; font-weight: 800; font-display: swap;
@@ -76,6 +76,18 @@ h2, h3 { margin: 0; }
 
 /* ---------- masthead ---------- */
 .mast { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.safe { margin: 18px 0; padding: 18px 20px; border-radius: 20px; background: rgba(255,255,255,.22); border: 2px solid currentColor; }
+.safe .r-label { margin: 0 0 4px; }
+.safe-num { font-size: clamp(44px, 12vw, 64px); line-height: 1; margin: 0 0 6px; }
+.safe-num span { font-size: .4em; font-weight: 700; margin-left: 4px; }
+.safe.is-short { border-style: dashed; }
+.sample { margin: 28px auto 8px; max-width: 280px; text-align: center; }
+.sample img { width: 100%; height: auto; border-radius: 22px; box-shadow: 0 18px 40px rgba(20,10,40,.28); display: block; }
+.sample figcaption { font-size: 14px; margin-top: 10px; opacity: .85; }
+.pk-sold { opacity: .55; cursor: default; pointer-events: none; }
+.hero-kicker { font-weight: 700; font-size: 15px; letter-spacing: .01em; margin: 0 0 10px; opacity: .85; }
+.mast-links { display: flex; gap: 18px; align-items: center; }
+.mast-restart { opacity: .7; font-weight: 500; }
 .mast-link { background: none; border: 0; padding: 10px 0; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- buttons ---------- */

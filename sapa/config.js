@@ -1,4 +1,4 @@
-// Sapa Forecast settings.
+// Detty Forecast settings (the app used to be called Sapa Forecast).
 // The backend is optional: paste your Supabase Project URL and publishable key (starts with sb_publishable_)
 // after running supabase/schema.sql. That switches on saved plans, the live ticker, "You vs Lagos" and the
 // admin dashboard at sapa.detty.workers.dev/admin/. Leave them blank and the app works the same, just offline.

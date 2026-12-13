@@ -1,5 +1,5 @@
 /*
- * Sapa Forecast: the planner, the live forecast bar, the results dashboard and sharing.
+ * Detty Forecast (formerly Sapa Forecast): the planner, the live forecast bar, the results dashboard and sharing.
  */
 (function () {
   'use strict';
@@ -20,7 +20,7 @@
     live: null, group: readGroup(), tab: 'forecast', filter: 'all',
     plan: null, planTarget: null, planOn: [], original: null, alertsAll: false, edit: null,
     checkin: null, ciAmount: null, swapAvoid: [], liveMsg: null,
-    ptab: 'shows', popen: null, q: '', sheet: false, evOpen: null, everydayTouched: false, openDays: null
+    ptab: 'shows', popen: null, q: '', sheet: false, evOpen: null, everydayTouched: false, openDays: null, janSeen: false
   };
   // in-app browsers (Snapchat, Instagram, TikTok, Facebook) can't download files, so cards open full screen to save
   var IN_APP = /Snapchat|Instagram|FBAN|FBAV|FB_IAB|musical_ly|Bytedance|TikTok/i.test(navigator.userAgent || '');
@@ -36,6 +36,15 @@
       impromptu: null, lateFood: null, boredRuns: null,
       stay: null, transport: null, food: null, fits: null, glam: null, family: null, partnerGift: null, crossover: 'sleep', friend: null,
       name: '', handle: '', share: true, vibe: null };
+  }
+
+  // The vibe sets how you go out (outfits, grooming, last-minute nights, late food runs). Where you sleep, food,
+  // getting around, family and gifts are the person's own answers on the "day to day" step, never the vibe's guess.
+  var LIFE_KEYS = ['stay', 'food', 'transport', 'family', 'partnerGift'];
+  function applyVibe(a, vibe) {
+    var b = M.vibeStyle(a, vibe);
+    LIFE_KEYS.forEach(function (k) { b[k] = a[k]; });
+    return b;
   }
 
   // ---------- helpers ----------
@@ -124,21 +133,25 @@
       complete: function (a) { return a.wallet != null && a.wallet >= 0 && !!a.currency && (a.traveller === 'local' || !!a.arrival); } },
 
     { id: 'vibe', auto: true, title: 'How detty do you want your December to be?',
-      quip: 'This sets how you live around your plans: rides, food, outfits and the nights nobody plans. You pick the plans yourself next.',
+      quip: 'This sets how you go out: outfits, grooming and the nights nobody plans. Food, rides and family are your call on the next screen.',
       groups: function () { return [{ key: 'vibe', options: VIBE_OPTIONS }]; } },
+
+    { id: 'basics', custom: 'basics', title: 'Your day to day',
+      quip: 'Nothing here is counted until you pick it. Choose what’s true for you.',
+      complete: function (a) { return basicsRows(a).every(function (row) { return rowDone(row, a); }); } },
 
     { id: 'picker', custom: 'picker', title: 'Pick what you’re going to',
       quip: 'Everything on in Lagos this December. Tap “I’m going”, then choose your ticket, table or days.', complete: function () { return true; } },
 
-    { id: 'everyday', custom: 'everyday', last: true, title: 'Everything else, already filled in',
+    { id: 'everyday', custom: 'everyday', last: true, title: 'Everything else, filled in from your vibe',
       quip: function (a) { return a.vibe ? 'Set for a ' + M.VIBE_NAMES[a.vibe].toLowerCase() + ' December. Change anything that’s wrong, then see your forecast.' : 'Change anything that’s wrong, then see your forecast.'; },
       complete: function (a) { return everydayRows(a).every(function (row) { return rowDone(row, a); }); } }
   ];
-  var STEP_NAMES = { wallet: 'Money', picker: 'Your plans', everyday: 'Everyday costs' };
+  var STEP_NAMES = { wallet: 'Money', basics: 'Your day to day', picker: 'Your plans', everyday: 'Everyday costs' };
   var CAT_STEP = { shows: 'picker', clubs: 'picker', mint: 'picker', beach: 'picker', boat: 'picker', jams: 'picker', owambe: 'picker', crossover: 'picker',
-    transport: 'everyday', food: 'everyday', glam: 'everyday', family: 'everyday', gift: 'everyday', impromptu: 'everyday', latenight: 'everyday', januwary: 'everyday' };
+    transport: 'basics', food: 'basics', glam: 'everyday', family: 'basics', gift: 'basics', impromptu: 'everyday', latenight: 'everyday', januwary: 'everyday' };
   var CAT_TAB = { shows: 'shows', clubs: 'clubs', mint: 'clubs', beach: 'beach', boat: 'more', jams: 'more', owambe: 'more', crossover: 'more', stay: 'more' };
-  function stepForCat(cat, a) { if (cat === 'stay') return !travelling(a) && planned(a, 'shortlet') ? 'picker' : 'everyday'; return CAT_STEP[cat] || null; }
+  function stepForCat(cat, a) { if (cat === 'stay') return !travelling(a) && planned(a, 'shortlet') ? 'picker' : 'basics'; return CAT_STEP[cat] || null; }
   function stepIndex(id) { for (var i = 0; i < STEPS.length; i++) if (STEPS[i].id === id) return i; return -1; }
 
   function stepVisible(s, a) { return !!s && (!s.when || s.when(a)); }
@@ -158,7 +171,7 @@
       crew: a.crew || 'solo', currency: a.currency || 'NGN', stay: a.stay || (travelling(a) ? 'family' : 'home'),
       transport: a.transport || 'none', food: a.food || 'none', fits: a.fits || 'repeat', glam: a.glam || 'none',
       family: a.family || 'none', crossover: a.crossover || 'sleep', friend: a.friend || 'leave',
-      payday: a.payday || 'none', inflowWhen: a.inflowWhen || 'none', horizon: a.horizon || 'december',
+      payday: a.payday || 'none', inflowWhen: a.inflowWhen || 'none', horizon: state.janSeen ? (a.horizon || 'december') : 'december',
       plans: a.plans || {}, impromptu: a.impromptu || 0, lateFood: a.lateFood || 'never', boredRuns: a.boredRuns || 0,
       owambes: a.owambes || 0, jams: a.jams || 0
     });
@@ -167,13 +180,39 @@
 
   var deltaTimer;
   // What a change just did to the forecast: a reaction line that stays up for a few seconds, across a re-render too
+  // The categories that count as plans you picked; everything else is everyday living
+  var PLAN_CATS = ['shows', 'clubs', 'mint', 'beach', 'boat', 'jams', 'owambe', 'crossover'];
+  function plansTotal(r, a) {
+    var t = r.totals || {}, n = PLAN_CATS.reduce(function (s, k) { return s + (t[k] || 0); }, 0);
+    if (!travelling(a) && planned(a, 'shortlet')) n += t.stay || 0;
+    return n;
+  }
+  // "Food +₦210k": which parts of the forecast just moved, biggest first
+  function whyMoved(prev, r) {
+    if (!prev || !prev.totals || !r.totals) return '';
+    var names = D.categories || {}, moved = [];
+    Object.keys(r.totals).forEach(function (k) {
+      if (k === 'vibes') return; // the small "unplanned stuff" slice follows everything else
+      var d = (r.totals[k] || 0) - (prev.totals[k] || 0);
+      if (Math.abs(d) >= 1000) moved.push({ k: k, d: d });
+    });
+    moved.sort(function (x, y) { return Math.abs(y.d) - Math.abs(x.d); });
+    return moved.slice(0, 2).map(function (m) { return (names[m.k] || m.k) + ' ' + (m.d > 0 ? '+' : '−') + money(Math.abs(m.d)); }).join(', ');
+  }
+  var VIBE_SETS = {
+    calm: 'Calm: repeat fits, no last-minute nights',
+    steady: 'Steady: big-night fits, a link-up weekly',
+    detty: 'Detty: new fits, link-ups, late food runs',
+    odogwu: 'Odogwu: new fit every outing, full glam' };
   function liveDelta(r) {
     var delta = '', prev = state.live, now = Date.now();
+    var recent = state.liveMsg && now - state.liveMsg.at < 2600;
     if (r && prev && (prev.sapa !== r.sapaDate || prev.damage !== r.damage)) {
-      delta = M.reaction(prev, { sapa: r.sapaDate, damage: r.damage });
-      if (delta) state.liveMsg = { text: delta, at: now };
-    } else if (state.liveMsg && now - state.liveMsg.at < 2600) delta = state.liveMsg.text;
-    if (r) state.live = { sapa: r.sapaDate, damage: r.damage };
+      // a vibe pick explains itself; any other change says which part of the forecast moved
+      delta = recent && state.liveMsg.pin ? state.liveMsg.text : whyMoved(prev, r) || M.reaction(prev, { sapa: r.sapaDate, damage: r.damage });
+      if (delta && !(recent && state.liveMsg.pin)) state.liveMsg = { text: delta, at: now };
+    } else if (recent) delta = state.liveMsg.text;
+    if (r) state.live = { sapa: r.sapaDate, damage: r.damage, totals: M.clone(r.totals || {}) };
     if (delta) { clearTimeout(deltaTimer); deltaTimer = setTimeout(calmDelta, 3200); }
     return delta;
   }
@@ -188,7 +227,8 @@
     var delta = liveDelta(r);
     var head = r.sapaDate ? 'Sapa lands ' + M.fmtDate(r.sapaDate) : r.damage ? 'No landfall so far' : 'Clear skies so far';
     var sky = M.skyFor(r);
-    var normal = 'So far: ' + money(r.damage) + ' planned, from ' + money(r.moneyIn);
+    var plans = plansTotal(r, a), everyday = Math.max(0, r.damage - plans);
+    var normal = r.damage ? 'Everyday ' + money(everyday) + ' · Plans ' + money(plans) + ' · from ' + money(r.moneyIn) : 'Nothing counted yet · from ' + money(r.moneyIn);
     return '<div class="live"><span class="live-icon">' + ART.iconSVG(sky, M.WEATHER[sky].label) + '</span>' +
       '<div class="live-text"><b>' + esc(head) + '</b><span class="live-sub' + (delta ? ' is-delta' : '') + '" data-normal="' + esc(normal) + '" role="status">' + esc(delta || normal) + '</span></div></div>';
   }
@@ -202,7 +242,7 @@
     var focus = app.querySelector('[data-focus]');
     if (focus) focus.focus({ preventScroll: true });
   }
-  function masthead(right) { return '<header class="mast"><a class="wordmark" href="./" data-action="home">Sapa Forecast</a>' + (right || '') + '</header>'; }
+  function masthead(right) { return '<header class="mast"><a class="wordmark" href="./" data-action="home">Detty Forecast</a>' + (right || '') + '</header>'; }
   function footer() {
     return '<footer class="foot">Built in Lagos by ' + esc(CFG.creator || '') +
       (CFG.handle ? '. Follow <a href="' + esc(CFG.creatorUrl || '#') + '" target="_blank" rel="noopener">' + esc(CFG.handle) + '</a> for the Lagos-wide results.' : '.') +
@@ -300,11 +340,14 @@
     state.checkin = null;
     render(masthead('') + checkinBox() +
       '<section class="hero">' +
+        '<p class="hero-kicker">Your plans vs your account. We’ll tell you if sapa lands.</p>' +
         '<h1 class="display hero-title">When will December finish your money?</h1>' + groupBox() +
         '<p class="lede">Plan your Detty December with real Lagos prices: shows and party nights, club tables and mint, Tarkwa or Ilashe, boat cruises, street jams, shortlet nights, Chowdeck and black tax. Watch your sapa date move with every choice.</p>' +
         '<div class="hero-cta"><button class="btn ' + (back && NOW === TODAY ? 'btn-quiet' : 'btn-primary') + '" data-action="start" type="button">' + (state.group.length ? 'Add my forecast' : back ? 'Start a new forecast' : 'Plan my December') + '</button>' +
-        '<p class="fine">Three quick questions, then tap what you’re going to. You get your sapa date, a road map of your December and a card for your status.</p></div>' +
+        '<p class="fine">About 30 seconds. A few quick questions, then tap what you’re going to. You get your sapa date, what you can safely spend each day, and a card for your status.</p></div>' +
         '<div class="demo">' + demoStrip() + '<p class="demo-caption">What “yes to everything” looks like on a ₦1m wallet.</p></div>' +
+        '<figure class="sample"><img src="img/sample-card.jpg" width="1080" height="1920" loading="lazy" alt="A sample Detty Forecast card: Odogwu December, sapa lands Thu 17 Dec, to beat sapa cut ₦33k a day.">' +
+          '<figcaption>At the end you get a card like this for your WhatsApp Status.</figcaption></figure>' +
       '</section>' + (S.enabled ? '<section class="feed feed-home" id="feed-home" hidden></section>' : '') +
       (items ? '<aside class="ticker" aria-label="Ticket prices this December"><div class="ticker-inner"><span class="ticker-label">Price watch</span>' +
         '<div class="ticker-track"><ul class="ticker-list">' + items + '</ul><ul class="ticker-list" aria-hidden="true">' + items + '</ul></div></div></aside>' : '') +
@@ -317,7 +360,7 @@
   var FILTERS = [['all', 'All'], ['party', 'Party nights'], ['headliner', 'Big headliners'], ['intl', 'International'], ['alte', 'Alté & live'], ['street', 'Street'], ['budget', 'Under ₦40k']];
   function matchesFilter(e, f) {
     if (f === 'all') return true;
-    if (f === 'budget') return e.tiers[0][1] <= 40000;
+    if (f === 'budget') return !e.soldOut && e.tiers[0][1] <= 40000;
     return e.tags.indexOf(f) !== -1;
   }
   var BEACH_ITEMS = ['tarkwa', 'ilashe', 'bclub'];
@@ -511,8 +554,9 @@
     var html = '<div class="pk-item' + (on ? ' is-on' : '') + '" id="' + itemId(key) + '">' +
       '<div class="pk-head"><div class="pk-text"><p class="pk-name">' + (o.pre ? '<span class="pk-rank">' + esc(o.pre) + '</span>' : '') + esc(o.name) + '</p>' +
       '<p class="pk-meta">' + esc(on ? pickedMeta(key, a, ix) : o.meta) + '</p></div>' +
+      (o.soldOut && !on ? '<span class="pk-go pk-sold">Sold out</span></div>' : '') + (o.soldOut && !on ? '' :
       '<button type="button" class="pk-go" data-action="pgo" data-k="' + esc(key) + '" aria-expanded="' + open + '" aria-label="' +
-        esc(on ? (open ? 'Close the choices for ' : 'Change your choices for ') + o.name : 'I’m going to ' + o.name) + '">' + (on ? CHECK + 'Going' : 'I’m going') + '</button></div>';
+        esc(on ? (open ? 'Close the choices for ' : 'Change your choices for ') + o.name : 'I’m going to ' + o.name) + '">' + (on ? CHECK + 'Going' : 'I’m going') + '</button></div>');
     if (open) {
       var club = key.indexOf('club:') === 0;
       html += '<div class="pk-body">' + o.body() + (ix.clash[key] ? '<p class="pk-clash">' + esc(ix.clash[key]) + '</p>' : '') +
@@ -523,7 +567,10 @@
     return html + '</div>';
   }
   function showMeta(e, day, ix) {
+    if (e.soldOut) return e.venue + '. Sold out, so we can’t plan it.';
     var lo = e.tiers[0][1], s = e.venue + '. ' + (lo === 0 ? 'Free if you register.' : (e.tiers.length > 1 ? 'From ' : '') + money(lo) + '.');
+    if (e.est) s += ' Price not out yet: our estimate.';
+    if (e.note) s += ' ' + e.note;
     if (e.dates.length > 1) s += ' Runs ' + M.fmtShort(e.dates[0]) + ' to ' + M.fmtDate(e.dates[e.dates.length - 1]) + '.';
     var there = (ix.byDay[day] || []).map(itemName);
     return there.length ? s + ' You have ' + there.slice(0, 2).join(' and ') + ' that day.' : s;
@@ -535,7 +582,10 @@
       }).join('') + '</div><div class="chips">' +
       '<button type="button" class="chip" data-action="qty" data-id="' + e.id + '" aria-pressed="' + (p.qty === 2) + '">+1, paying for two</button>' +
       '<button type="button" class="chip" data-action="free" data-id="' + e.id + '" aria-pressed="' + !!p.free + '">' + (a.crew === 'settings' ? 'I’m invited' : 'Someone else is paying') + '</button></div>' +
-      (e.dates.length > 1 ? '<p class="q-note">It runs on ' + e.dates.length + ' dates. We put you on the first one you’re free.</p>' : '');
+      (e.dates.length > 1 ? '<p class="q-note">It runs on ' + e.dates.length + ' dates. We put you on the first one you’re free.</p>' : '') +
+      (e.est ? '<p class="q-note">The organiser hasn’t published prices yet, so this is our estimate.</p>' : '') +
+      (e.note ? '<p class="q-note">' + esc(e.note) + '</p>' : '') +
+      (e.nye ? '<p class="q-note">This is your crossover night, so “Crossover night” under More isn’t counted on top.</p>' : '');
   }
   function clubCostLine(a, c, x) {
     var nt = M.clubNight(a, c, x), n = M.clubNightsCount(x);
@@ -657,7 +707,7 @@
       if (!shown) html += '<p class="pk-none">Nothing matches that. Try another filter or clear the search.</p>';
       Object.keys(groups).sort().forEach(function (day) {
         html += '<h3 class="pk-day">' + esc(M.fmtDate(day)) + '</h3><div class="pk-list">' + groups[day].map(function (e) {
-          return itemHTML('show:' + e.id, a, r, ix, { name: e.short, meta: showMeta(e, day, ix), body: function () { return showBody(e, a); } });
+          return itemHTML('show:' + e.id, a, r, ix, { name: e.short, meta: showMeta(e, day, ix), soldOut: !!e.soldOut, body: function () { return showBody(e, a); } });
         }).join('') + '</div>';
       });
     } else if (tab === 'clubs') {
@@ -849,7 +899,8 @@
     family: [{ v: 'pot', label: 'Mama’s pot. It’s festive season.', sub: 'Free. Jollof is guaranteed.' },
       { v: 'pot_out', label: 'Mama’s pot, plus suya and shawarma outside', sub: 'About ₦5k a day.' },
       { v: 'chowdeck', label: 'Chowdeck warrior, even at home', sub: 'About ₦15k a day.' }],
-    home: [{ v: 'stock', label: 'I’ve stocked foodstuff', sub: 'One big shop of about ₦150k, a top-up mid-month.' },
+    home: [{ v: 'pot', label: 'I eat at home. Foodstuff is already bought', sub: 'Nothing extra to spend on food.' },
+      { v: 'stock', label: 'I’ll buy foodstuff and cook', sub: 'One big shop of about ₦150k, a top-up mid-month.' },
       { v: 'cook_order', label: 'I cook, Chowdeck now and then', sub: 'Foodstuff plus about three orders a week.' },
       { v: 'chowdeck', label: 'Full Chowdeck warrior', sub: 'About ₦20k a day.' }],
     away: [{ v: 'cook_order', label: 'Prince Ebeano run, then I cook', sub: 'A smaller shop plus a few orders a week.' },
@@ -866,7 +917,7 @@
         { v: 'january', label: 'Yes, till the end of January', sub: 'No salary coming. January is long.' },
         { v: 'december', label: 'No, December only', sub: 'January can meet me there.' }] });
     }
-    rows.push({ sec: 'How you live', key: 'stay', label: 'Where you’re sleeping', options: t ? [
+    rows.push({ sec: 'Where you sleep', key: 'stay', label: 'Where you’re sleeping', options: t ? [
       { v: 'family', label: 'Family house', sub: 'Free. Mummy will still find work for you.' }, { v: 'home', label: 'My own place in Lagos' },
       { v: 'shortlet', label: 'Shortlet for the whole trip', sub: 'Pick the bedrooms, the area and who you’re splitting with.' }, { v: 'hotel', label: 'Hotel', sub: 'About ₦230k a night.' }] : [
       { v: 'family', label: 'With my parents', sub: 'The festive pot is on. So are the errands.' }, { v: 'home', label: 'My own place', sub: 'I feed myself.' }],
@@ -875,21 +926,21 @@
           '<p class="mini">Area</p>' + chipSet('slArea', a.slArea || 'lekki', [['lekki', 'Lekki Phase 1'], ['vi', 'VI or Ikoyi'], ['ajah', 'Ajah side'], ['mainland', 'Mainland']], 'Area') +
           '<p class="mini">Splitting with how many people, you included?</p>' + chipSet('slShare', a.slShare || 1, [[1, 'Just me'], [2, '2'], [3, '3'], [4, '4'], [6, '6']], 'Sharing');
       } : null });
-    rows.push({ sec: 'How you live', key: 'transport', label: 'Getting around', options: [
+    rows.push({ sec: 'Getting around', key: 'transport', label: 'Getting around', options: [
       { v: 'bolt', label: 'Bolt everywhere', sub: 'About ₦18k a night out with December surge.' }, { v: 'car', label: 'My own car', sub: 'Petrol is about ₦1,400 a litre.' },
       { v: 'danfo', label: 'Danfo, BRT and keke', sub: 'Built different.' }, { v: 'driver', label: 'I have a driver', sub: 'Okay, Chairman.' }] });
-    rows.push({ sec: 'How you live', key: 'food', label: 'Food', options: FOOD_OPTIONS[homeKind(a)] });
+    rows.push({ sec: 'Food', key: 'food', label: 'Food', options: FOOD_OPTIONS[homeKind(a)] });
     rows.push({ sec: 'How you live', key: 'fits', label: 'Outfits', options: [
       { v: 'repeat', label: 'Repeating outfits', sub: 'Nobody is counting.' }, { v: 'big', label: 'New fits for the big nights', sub: 'About four outfits, around ₦45k each.' },
       { v: 'every', label: 'A new fit every single outing', sub: 'Up to twelve outfits.' }] });
     rows.push({ sec: 'How you live', key: 'glam', label: 'Grooming', options: [
       { v: 'none', label: 'Wash and go' }, { v: 'fresh', label: 'Barber or a light beat', sub: 'About ₦8k each outing.' },
       { v: 'full', label: 'Hair, nails, lashes, full beat', sub: 'About ₦20k per outing, plus hair and nails for the season.' }] });
-    rows.push({ sec: 'Family', key: 'family', label: 'Who will ask, “what did you bring for me?”', options: [
-      { v: 'none', label: 'Nobody knows I’m in town' }, { v: 'parents', label: 'Just my parents' },
+    rows.push({ sec: 'Family & gifts (optional)', key: 'family', label: 'Who will ask, “what did you bring for me?”', options: [
+      { v: 'none', label: 'None. Family money isn’t in my budget', sub: 'Optional. Skip it if it’s not you.' }, { v: 'parents', label: 'Just my parents' },
       { v: 'siblings', label: 'Parents, siblings and that one aunty' }, { v: 'village', label: 'The whole extended family WhatsApp group' }] });
-    if (a.crew === 'couple' || a.crew === 'sponsored') rows.push({ sec: 'Family', key: 'partnerGift', label: 'Christmas gift for your babe', options: [
-      { v: 'vibes', label: 'A card and good vibes' }, { v: 'perfume', label: 'Perfume and flowers', sub: 'About ₦120k.' },
+    if (a.crew === 'couple' || a.crew === 'sponsored') rows.push({ sec: 'Family & gifts (optional)', key: 'partnerGift', label: 'Christmas gift for your babe', options: [
+      { v: 'nogift', label: 'No gift this year' }, { v: 'vibes', label: 'A card and good vibes', sub: 'About ₦10k.' }, { v: 'perfume', label: 'Perfume and flowers', sub: 'About ₦120k.' },
       { v: 'staycation', label: 'A staycation for two', sub: 'About ₦400k.' }, { v: 'iphone', label: 'The iPhone 17 Pro Max they keep hinting at', sub: 'From ₦2.6m in Nigeria.' }] });
     rows.push({ sec: 'The nights nobody plans', key: 'impromptu', label: 'Your guys drag you out last minute', options: [
       { v: 0, label: 'Never. I’m disciplined.' }, { v: 1, label: 'About once a week' }, { v: 2.5, label: 'Two or three times a week' }, { v: 5, label: 'Most nights. I can’t say no.' }] });
@@ -901,6 +952,8 @@
       { v: 'pay', label: 'Pay. He’s my guy.' }, { v: 'split', label: 'Split it with the others' }, { v: 'forgot', label: 'I also “forgot” mine' }, { v: 'leave', label: 'Leave him for the bouncer' }] });
     return rows;
   }
+  function basicsRows(a) { return everydayRows(a, true).filter(function (r) { return LIFE_KEYS.indexOf(r.key) !== -1; }); }
+  function otherRows(a) { return everydayRows(a, true).filter(function (r) { return LIFE_KEYS.indexOf(r.key) === -1; }); }
   function rowDone(row, a) { return a[row.key] != null && row.options.some(function (o) { return o.v === a[row.key]; }) && (row.key !== 'inflowWhen' || a.inflowWhen === 'none' || a.inflowAmount > 0); }
   function rowValue(row, a) {
     var o = row.options.filter(function (x) { return x.v === a[row.key]; })[0];
@@ -916,9 +969,9 @@
     if (a.traveller !== 'ijgb' && a.qhorizon == null) { a.qhorizon = a.horizon === 'december' ? 'december' : a.payday && a.payday !== 'none' ? 'salary' : 'january'; }
     if (a.food && FOOD_OK[homeKind(a)].indexOf(a.food) === -1) a.food = FOOD_OK[homeKind(a)][1];
   }
-  function everydayUI(a) {
+  function everydayUI(a, rows) {
     var html = '', sec = '';
-    everydayRows(a).forEach(function (row) {
+    (rows || otherRows(a)).forEach(function (row) {
       if (row.sec !== sec) { if (sec) html += '</div></section>'; sec = row.sec; html += '<section class="ev-sec"><h3 class="ev-sec-h">' + esc(sec) + '</h3><div class="ev-list">'; }
       var open = state.evOpen === row.key || !rowDone(row, a);
       html += '<div class="ev-row' + (open ? ' is-open' : '') + '"><button type="button" class="ev-head" data-action="evopen" data-k="' + row.key + '" aria-expanded="' + open + '">' +
@@ -940,11 +993,13 @@
     var pos = steps.indexOf(s), body = '', editing = !!state.edit;
     var count = editing ? 'Changing your plan' : 'Step ' + (pos + 1) + ' of ' + steps.length;
     var bar = steps.map(function (x, i) { return '<span class="' + (i < pos ? 'done' : i === pos ? 'now' : '') + '"></span>'; }).join('');
-    var top = masthead(editing ? '<button class="mast-link" data-action="edit-cancel" type="button">Cancel</button>' : '<button class="mast-link" data-action="back" type="button">Back</button>') +
+    var top = masthead(editing ? '<button class="mast-link" data-action="edit-cancel" type="button">Cancel</button>' :
+      '<span class="mast-links">' + (pos > 0 ? '<button class="mast-link mast-restart" data-action="restart" type="button">Start over</button>' : '') +
+      '<button class="mast-link" data-action="back" type="button">Back</button></span>') +
       (editing ? '' : '<div class="q-progress" aria-hidden="true">' + bar + '</div>');
     if (s.custom === 'picker') { renderPicker(s, top, count, editing); return; }
     state.sheet = false;
-    if (s.custom === 'everyday') fillEveryday(a);
+    if (s.custom === 'everyday') { fillEveryday(a); state.janSeen = true; }
 
     stepGroups(s, a).forEach(function (g, gi) {
       var legend = g.legend ? '<legend class="q-legend">' + esc(g.legend) + '</legend>' : (gi === 0 ? '<legend class="visually-hidden">' + esc(val(s.title, a)) + '</legend>' : '');
@@ -954,6 +1009,7 @@
     if (s.custom === 'money') body += moneyBox('wallet', a) +
       '<button type="button" class="opt none-opt" data-action="wallet-zero" aria-pressed="' + (a.wallet === 0) + '"><span class="opt-label">Nothing. I’m running on vibes.</span><span class="opt-sub">Start from ₦0 and let money still coming carry you.</span></button>' +
       travelUI(a);
+    if (s.custom === 'basics') body += everydayUI(a, basicsRows(a));
     if (s.custom === 'everyday') body += everydayUI(a) + '<div class="q-group">' + statsChoice(a) + '</div>';
 
     var complete = isComplete(s, a), foot = '';
@@ -1036,6 +1092,13 @@
       case 'home': ev.preventDefault(); history.pushState(null, '', location.pathname + location.search + location.hash); renderHome(); return;
       case 'start': case 'retake': startPlanner(); return;
       case 'back': history.back(); return;
+      case 'restart':
+        if (el.getAttribute('data-sure') !== '1') {
+          el.setAttribute('data-sure', '1'); el.textContent = 'Tap again to clear';
+          setTimeout(function () { if (el.isConnected) { el.removeAttribute('data-sure'); el.textContent = 'Start over'; } }, 3000);
+          return;
+        }
+        startPlanner(true); toast('Cleared. Starting fresh.'); return;
       case 'next': advance(); return;
       case 'finish': readNameStep(); finish(); return;
       case 'rm-drop': roadmapChange('drop', el); return;
@@ -1148,13 +1211,14 @@
     }
   });
 
-  var FOOD_OK = { family: ['pot', 'pot_out', 'chowdeck'], home: ['stock', 'cook_order', 'chowdeck'], away: ['cook_order', 'chowdeck', 'restaurants', 'gram'] };
+  var FOOD_OK = { family: ['pot', 'pot_out', 'chowdeck'], home: ['stock', 'cook_order', 'chowdeck', 'pot'], away: ['cook_order', 'chowdeck', 'restaurants', 'gram'] };
   function pick(el) {
     var a = state.a, key = el.getAttribute('data-key'), v = JSON.parse(el.getAttribute('data-v')), s = STEPS[state.index];
     a[key] = v;
+    if (key !== 'vibe' && state.liveMsg && state.liveMsg.pin) state.liveMsg = null; // the next change explains itself
     if (key === 'inflowWhen' && v === 'none') a.inflowAmount = null;
     if (key === 'stay') {
-      if (a.food && FOOD_OK[homeKind(a)].indexOf(a.food) === -1) a.food = FOOD_OK[homeKind(a)][1];
+      if (a.food && FOOD_OK[homeKind(a)].indexOf(a.food) === -1) a.food = null; // the food choices changed: ask again, don't guess
       if (v === 'shortlet') { a.slBeds = a.slBeds || 1; a.slArea = a.slArea || 'lekki'; a.slShare = a.slShare || 1; }
     }
     if (key === 'crew') { // re-apply the crew's defaults to shows and clubs already picked
@@ -1165,11 +1229,11 @@
         if (c.invited) x.pay = 'settings'; else if (x.pay === 'settings') x.pay = 'split';
       });
       if (v !== 'couple' && v !== 'sponsored') a.partnerGift = null;
-      if (a.vibe && !state.everydayTouched) state.a = M.vibeStyle(a, a.vibe);
+      if (a.vibe && !state.everydayTouched) state.a = applyVibe(a, a.vibe);
     }
     if (key === 'qhorizon') { a.payday = v === 'salary' ? '2027-01-25' : 'none'; a.horizon = v === 'december' ? 'december' : 'payday'; }
-    if (key === 'vibe') { state.a = M.vibeStyle(a, v); state.everydayTouched = false; }
-    if (s && s.id === 'everyday') {
+    if (key === 'vibe') { state.a = applyVibe(a, v); state.everydayTouched = false; state.liveMsg = { text: VIBE_SETS[v] || '', at: Date.now(), pin: true }; }
+    if (s && (s.id === 'everyday' || s.id === 'basics')) {
       state.everydayTouched = true;
       if (!(key === 'inflowWhen' && v !== 'none') && !(key === 'stay' && v === 'shortlet' && travelling(a))) state.evOpen = null;
     }
@@ -1201,7 +1265,7 @@
     if (btn) btn.disabled = !isComplete(STEPS[state.index], a);
     clearTimeout(liveTimer);
     liveTimer = setTimeout(function () { // wait until they stop typing before recalculating
-      if (field === 'wallet' && state.a.vibe && !state.everydayTouched) state.a = M.vibeStyle(state.a, state.a.vibe);
+      if (field === 'wallet' && state.a.vibe && !state.everydayTouched) state.a = applyVibe(state.a, state.a.vibe);
       var live = app.querySelector('.live'); if (live) live.outerHTML = liveBar(state.a);
       if (state.a.wallet != null) setSky(M.skyFor(liveResult(state.a)));
       var hint = app.querySelector('.money-hint[data-for="' + field + '"]'), amt = field === 'wallet' ? state.a.wallet : state.a.inflowAmount;
@@ -1251,10 +1315,10 @@
   }
 
   // ---------- starting a forecast ----------
-  function startPlanner() {
-    S.event('start');
+  function startPlanner(again) {
+    if (!again) S.event('start');
     state.a = fresh(); state.openDays = null; state.ptab = 'shows'; state.popen = null; state.q = ''; state.filter = 'all';
-    state.sheet = false; state.evOpen = null; state.everydayTouched = false;
+    state.sheet = false; state.evOpen = null; state.everydayTouched = false; state.janSeen = false;
     state.live = null; state.liveMsg = null; state.result = null; state.original = null; state.plan = null; state.checkin = null; state.edit = null; state.swapAvoid = [];
     go(firstStep());
   }
@@ -1265,8 +1329,8 @@
     if (i === -1 || !stepVisible(STEPS[i], state.a)) return;
     if (tab) state.ptab = tab;
     state.popen = null; state.sheet = false; state.q = ''; state.evOpen = null; state.openDays = null; state.everydayTouched = true;
-    state.edit = { snapshot: M.clone(state.a) };
-    state.live = state.result ? { sapa: state.result.sapaDate, damage: state.result.damage } : null; state.liveMsg = null;
+    state.edit = { snapshot: M.clone(state.a) }; state.janSeen = true;
+    state.live = state.result ? { sapa: state.result.sapaDate, damage: state.result.damage, totals: M.clone(state.result.totals || {}) } : null; state.liveMsg = null;
     history.pushState({ sapa: 'e', i: i }, '');
     renderStep(i); window.scrollTo(0, 0);
   }
@@ -1316,7 +1380,7 @@
     withTalk(state.result);
     state.cardReady = ART.fontsReady().then(function () {
       var url = SITE === CFG.siteUrl && CFG.displayUrl ? CFG.displayUrl : DISPLAY;
-      var card = ART.renderCard(state.result, { name: state.a.name, crew: state.a.crew, url: url, handle: CFG.handle });
+      var card = ART.renderCard(state.result, { name: state.a.name, crew: state.a.crew, vibe: state.a.vibe, url: url, handle: CFG.handle });
       var rmCard = null;
       try { rmCard = ART.renderRoadmap(state.result, M.roadmap(state.result), { name: state.a.name, url: url, handle: CFG.handle }); } catch (e) { rmCard = null; }
       return new Promise(function (resolve) {
@@ -1340,6 +1404,24 @@
     renderResults(); window.scrollTo(0, 0);
     if (msg) toast(msg);
     submitStats(); rememberPlan();
+  }
+
+  // "Safe to spend today": the money left at the end of the plan, spread over the days still to go.
+  // When sapa lands, the same maths says how much to cut each day instead.
+  function safeSpend(r) {
+    var days = Math.max(1, r.timeline.length), left = r.left;
+    if (left >= 0) return { ok: true, perDay: Math.floor(left / days / 500) * 500, days: days };
+    return { ok: false, perDay: Math.ceil(-left / days / 500) * 500, days: days };
+  }
+  function safeHTML(r) {
+    if (r.retro) return '';
+    var s = safeSpend(r), till = r.horizon === 'flight' ? 'your flight' : M.fmtDate(r.end);
+    if (s.ok) return '<section class="safe"><p class="r-label">Safe to spend today</p>' +
+      '<p class="display safe-num">' + money(s.perDay) + '<span> a day</span></p>' +
+      '<p class="r-sub">On top of everything you planned, and you still reach ' + esc(till) + '.</p></section>';
+    return '<section class="safe is-short"><p class="r-label">To beat sapa, cut</p>' +
+      '<p class="display safe-num">' + money(s.perDay) + '<span> a day</span></p>' +
+      '<p class="r-sub">Spend that much less each day than you planned and you make it to ' + esc(till) + '.</p></section>';
   }
 
   function landfallSub(r) {
@@ -1375,12 +1457,13 @@
           '<div class="r-num"><dt>Money in</dt><dd>' + money(r.moneyIn) + '</dd></div>' +
           '<div class="r-num"><dt>' + third[0] + '</dt><dd>' + esc(third[1]) + '</dd></div>' +
         '</dl>' +
-        verdictHTML(r.verdict) +
+        safeHTML(r) + verdictHTML(r.verdict) +
         '<button class="btn btn-primary btn-block" data-action="share" type="button">Share my forecast</button>' +
         '<section class="edit-row"><p class="r-label">Change your plans</p>' +
           '<button class="btn btn-quiet btn-block" data-action="edit" data-step="picker" type="button">Edit my December</button>' +
           '<div class="chips"><button type="button" class="chip" data-action="edit" data-step="wallet">Money</button>' +
-          '<button type="button" class="chip" data-action="edit" data-step="everyday">Everyday costs</button></div></section>' +
+          '<button type="button" class="chip" data-action="edit" data-step="basics">Food, rides & family</button>' +
+          '<button type="button" class="chip" data-action="edit" data-step="everyday">Everything else</button></div></section>' +
         '<nav class="tabs" role="tablist" aria-label="Forecast details">' + [['roadmap', 'Road map'], ['forecast', 'Chart'], ['save', 'Save me'], ['alerts', 'Alerts'], ['group', 'Group']].map(function (t) {
           return '<button type="button" role="tab" class="tab" data-action="tab" data-tab="' + t[0] + '" aria-selected="' + (state.tab === t[0]) + '">' + t[1] + '</button>';
         }).join('') + '</nav>' +
@@ -1388,7 +1471,7 @@
         '<section><h2 class="r-h">Your card</h2>' +
           (a.name ? '' : '<div class="amount card-name"><label class="visually-hidden" for="cardname">Your name for the card</label><input class="textfield" id="cardname" maxlength="20" autocomplete="given-name" placeholder="Put your name on the card">' +
             '<button class="btn btn-quiet" data-action="card-name" type="button">Add</button></div>') +
-          '<img class="share-card" ' + (state.cardUrl ? 'src="' + state.cardUrl + '" ' : '') + 'alt="Your Sapa Forecast card: ' + esc(r.persona.name) + ', ' + esc(r.sapaDate ? 'sapa lands ' + M.fmtDate(r.sapaDate) : 'no sapa landfall') + '">' +
+          '<img class="share-card" ' + (state.cardUrl ? 'src="' + state.cardUrl + '" ' : '') + 'alt="Your Detty Forecast card: ' + esc(r.persona.name) + ', ' + esc(r.sapaDate ? 'sapa lands ' + M.fmtDate(r.sapaDate) : 'no sapa landfall') + '">' +
           '<div class="share-actions"><button class="btn btn-primary btn-block" data-action="share" type="button">Share to your status</button>' +
           '<div class="share-row four"><button class="btn btn-quiet" data-action="snap" type="button">Snapchat</button>' +
           '<button class="btn btn-quiet" data-action="whatsapp" type="button">WhatsApp</button>' +
@@ -1483,7 +1566,7 @@
   function sendSplit(i) {
     var sp = splitList(state.result)[i]; if (!sp) return;
     var text = sp.label + ', ' + splitWhen(sp) + ': ' + M.fmtNairaFull(Math.ceil(sp.each / 100) * 100) + ' each' + (sp.times > 1 ? ' per night' : '') + ', ' + sp.people + ' of us. Abeg send your share before the day 🙏' +
-      ' Planned with Sapa Forecast: ' + SITE;
+      ' Planned with Detty Forecast: ' + SITE;
     openLink('https://wa.me/?text=' + encodeURIComponent(text));
   }
   function breakdownHTML(r) {
@@ -1804,7 +1887,7 @@
     if (c && c.prevSapa && r.sapaDate && c.prevSapa !== r.sapaDate) t = 'sapa don move from ' + M.fmtDayMonth(c.prevSapa).toLowerCase() + ' to ' + M.fmtDayMonth(r.sapaDate).toLowerCase() + (r.sapaDate < c.prevSapa ? ' 😭 ' : ' 🙏 ') + t;
     return t;
   }
-  function cardFile() { if (!state.cardBlob) return null; try { return new File([state.cardBlob], 'sapa-forecast.png', { type: 'image/png' }); } catch (e) { return null; } }
+  function cardFile() { if (!state.cardBlob) return null; try { return new File([state.cardBlob], 'detty-forecast.png', { type: 'image/png' }); } catch (e) { return null; } }
   function shareImage(waited) {
     if (!state.cardBlob && state.cardReady && waited !== true) { state.cardReady.then(function () { shareImage(true); }); return; }
     var file = cardFile();
@@ -1817,7 +1900,7 @@
   function saveImage(waited) {
     if (!state.cardUrl && state.cardReady && waited !== true) { state.cardReady.then(function () { saveImage(true); }); return; }
     if (!state.cardUrl) { toast('The card is still drawing. Try again in a second.'); return; }
-    return keepImage(state.card, state.cardUrl, 'sapa-forecast.png', 'Your Sapa Forecast card');
+    return keepImage(state.card, state.cardUrl, 'detty-forecast.png', 'Your Detty Forecast card');
   }
   // In Snapchat, Instagram and TikTok's own browsers a download goes nowhere, so the card opens full screen to press and hold.
   function keepImage(canvas, url, filename, title) {
@@ -1899,7 +1982,7 @@
       owambes: r.counts.owambe, owambe_style: r.counts.owambe > 0 ? a.owambeStyle : null,
       beach_days: r.counts.beach, ilashe_trips: bp.ilashe || 0, boat_trips: r.counts.boat, jams: r.counts.jams, shortlet_nights: r.counts.shortletNights,
       impromptu: a.impromptu, late_food: a.lateFood, bored_runs: a.boredRuns,
-      partner_gift: a.crew === 'couple' || a.crew === 'sponsored' ? a.partnerGift : null,
+      partner_gift: (a.crew === 'couple' || a.crew === 'sponsored') && a.partnerGift !== 'nogift' ? a.partnerGift : null,
       stay: a.stay, transport: a.transport, food: a.food, fits: a.fits, glam: a.glam, family: a.family, crossover: a.crossover, friend: a.friend,
       handle: a.handle || null, talk: r.talk && r.talk.line ? r.talk.line.slice(0, 200) : null, plan: plan
     });

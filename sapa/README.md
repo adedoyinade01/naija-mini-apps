@@ -1,4 +1,4 @@
-# Sapa Forecast
+# Detty Forecast (formerly Sapa Forecast)
 
 **When will Detty December finish your money?**
 

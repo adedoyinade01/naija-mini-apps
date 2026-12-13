@@ -1,5 +1,5 @@
 /*
- * Sapa Forecast artwork: weather icons (SVG for the page, canvas for images),
+ * Detty Forecast artwork: weather icons (SVG for the page, canvas for images),
  * the 1080x1920 share card and the 1200x630 link preview.
  */
 (function (root) {
@@ -125,6 +125,16 @@
     }
   }
 
+  // a rounded label: outlined, or filled with the sky's accent
+  function pill(ctx, text, x, y, sky, filled, align) {
+    font(ctx, 800, 30, FD);
+    var w = ctx.measureText(text).width + 44, h = 52, left = align === 'right' ? x - w : x;
+    rrect(ctx, left, y - h + 14, w, h, h / 2);
+    if (filled) { ctx.fillStyle = sky.accent; ctx.fill(); ctx.fillStyle = sky.accent === DANFO ? '#2A1238' : '#FFF7EA'; }
+    else { ctx.lineWidth = 3; ctx.strokeStyle = sky.soft; ctx.stroke(); ctx.fillStyle = sky.soft; }
+    ctx.textAlign = 'left'; ctx.fillText(text, left + 22, y);
+  }
+
   function fontsReady() {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
     return Promise.all([
@@ -149,19 +159,19 @@
 
     // masthead
     ctx.fillStyle = sky.ink; ctx.textAlign = 'left';
-    font(ctx, 900, 66, FD); ctx.fillText('SAPA FORECAST', P, 150);
-    ctx.textAlign = 'right'; ctx.fillStyle = sky.soft;
-    font(ctx, 600, 30, FB); ctx.fillText('Detty December 2026, Lagos', W - P, 146);
-    ctx.textAlign = 'left';
+    font(ctx, 900, 66, FD); ctx.fillText('DETTY FORECAST', P, 150);
+    pill(ctx, 'DEC 2026 · LAGOS', W - P, 104, sky, false, 'right');
 
     // who + big icon
     var name = (opts.name || '').trim();
     var crewTag = (window.SAPA_DATA.crews[opts.crew] || {}).tag || '';
+    var VIBE = { calm: 'CALM', steady: 'STEADY', detty: 'DETTY', odogwu: 'ODOGWU' }[opts.vibe];
     var who = (name ? name + '’s' : 'My') + ' wallet forecast';
     ctx.fillStyle = sky.ink; font(ctx, 600, 46, FB);
-    ctx.fillText(ellipsize(ctx, who, CW - 250), P, crewTag ? 270 : 290);
+    ctx.fillText(ellipsize(ctx, who, CW - 250), P, 270);
     if (crewTag) { ctx.fillStyle = sky.soft; font(ctx, 600, 36, FB); ctx.fillText(ellipsize(ctx, crewTag.charAt(0).toUpperCase() + crewTag.slice(1), CW - 250), P, 322); }
     drawIcon(ctx, key, W - P - 196, 180, 196);
+    if (VIBE) pill(ctx, VIBE + ' DECEMBER', P, crewTag ? 396 : 344, sky, true, 'left');
 
     // persona
     var y = 500;
@@ -179,23 +189,36 @@
     font(ctx, 400, 40, FB); ctx.fillStyle = sky.soft;
     wrap(ctx, said, CW).slice(0, 3).forEach(function (l, i) { ctx.fillText(l, P, y + i * 54); });
     y += wrap(ctx, said, CW).slice(0, 3).length * 54 + 70;
-    y = Math.max(y, 820);
+    y = Math.max(y, 800);
 
-    // landfall: the loud part
-    ctx.fillStyle = sky.ink; font(ctx, 600, 42, FB);
-    ctx.fillText(res.sapaDate ? 'Sapa makes landfall' : 'No sapa landfall', P, y);
+    // landfall: the loud part, on its own panel
     var big = res.sapaDate ? M.fmtDate(res.sapaDate).toUpperCase() : (M.fmtNaira(res.left) + ' LEFT').toUpperCase();
-    var bSize = fit(ctx, big, 900, FD, 250, 120, CW);
-    ctx.fillStyle = sky.accent; font(ctx, 900, bSize, FD);
-    ctx.fillText(big, P - 4, y + bSize * 0.9);
-    y += bSize * 0.9 + 62;
+    var bSize = fit(ctx, big, 900, FD, 240, 110, CW - 64);
     var sub;
     if (res.sapaDate) {
       var before = M.daysBetween(res.sapaDate, '2026-12-25');
       sub = Math.round(res.prob * 100) + '% chance. ' + (before > 1 ? before + ' days before Christmas.' : before === 1 ? 'Christmas Eve. Ouch.' : before === 0 ? 'On Christmas Day itself.' : 'After Christmas, at least.');
     } else sub = (res.horizon === 'flight' ? 'Flying out with money left' : 'Still standing on ' + M.fmtDate(res.end)) + '. Respect.';
-    ctx.fillStyle = sky.soft; font(ctx, 500, 38, FB); ctx.fillText(sub, P, y);
-    y += 92;
+    var panelH = 64 + bSize * 0.9 + 70;
+    ctx.fillStyle = sky.panel; rrect(ctx, P - 12, y - 58, CW + 24, panelH, 36); ctx.fill();
+    ctx.fillStyle = sky.ink; font(ctx, 600, 40, FB);
+    ctx.fillText(res.sapaDate ? 'Sapa makes landfall' : 'No sapa landfall', P + 20, y);
+    ctx.fillStyle = sky.accent; font(ctx, 900, bSize, FD);
+    ctx.fillText(big, P + 16, y + bSize * 0.9);
+    ctx.fillStyle = sky.soft; font(ctx, 500, 34, FB); ctx.fillText(ellipsize(ctx, sub, CW - 40), P + 20, y + bSize * 0.9 + 52);
+    y += panelH - 18;
+    // safe to spend: what's left spread over the days to go (or what to cut each day when sapa lands)
+    if (res.timeline && res.timeline.length && !res.retro) {
+      var dleft = res.left, ndays = Math.max(1, res.timeline.length);
+      var perDay = dleft >= 0 ? Math.floor(dleft / ndays / 500) * 500 : Math.ceil(-dleft / ndays / 500) * 500;
+      var safeText = (dleft >= 0 ? 'SAFE TO SPEND  ' : 'TO BEAT SAPA, CUT  ') + M.fmtNaira(perDay).toUpperCase() + ' A DAY';
+      ctx.fillStyle = sky.accent; rrect(ctx, P - 12, y, CW + 24, 92, 46); ctx.fill();
+      ctx.fillStyle = sky.accent === DANFO ? '#2A1238' : '#FFF7EA'; ctx.textAlign = 'center';
+      font(ctx, 900, fit(ctx, safeText, 900, FD, 56, 36, CW - 40), FD); ctx.fillText(safeText, W / 2, y + 64);
+      ctx.textAlign = 'left';
+      y += 92;
+    }
+    y += 64;
 
     // numbers row
     var threat = (res.ranked.filter(function (r) { return r.cat !== 'vibes' && r.cat !== 'januwary'; })[0] || { label: '-' }).label;
@@ -217,15 +240,19 @@
     // forecast strip
     var days = M.stripDays(res, 7);
     var stripH = 236, colS = CW / days.length;
+    // long persona names push everything down: squeeze the strip so the verdict never touches the footer
+    var room = (H - 122 - 110) - (y + 64);
+    if (stripH > room) stripH = Math.max(186, room);
+    var iconS = Math.min(76, stripH - 140);
     ctx.fillStyle = sky.panel; rrect(ctx, P, y, CW, stripH, 32); ctx.fill();
     days.forEach(function (d, i) {
       var cx = P + colS * i + colS / 2;
       ctx.textAlign = 'center';
       ctx.fillStyle = d.date === res.sapaDate ? sky.accent : sky.soft;
       font(ctx, 600, 27, FB); ctx.fillText(d.date.slice(5, 7) === '01' ? M.fmtDayMonth(d.date) : M.fmtShort(d.date), cx, y + 54);
-      drawIcon(ctx, d.weather, cx - 38, y + 68, 76);
+      drawIcon(ctx, d.weather, cx - iconS / 2, y + 68, iconS);
       ctx.fillStyle = d.left < 0 ? sky.accent : sky.ink;
-      font(ctx, 800, d.left < 0 ? 36 : 44, FD); ctx.fillText(stripValue(d), cx, y + 202);
+      font(ctx, 800, d.left < 0 ? 36 : 44, FD); ctx.fillText(stripValue(d), cx, y + stripH - 34);
     });
     ctx.textAlign = 'left';
     y += stripH;
@@ -261,7 +288,7 @@
     ctx.textBaseline = 'alphabetic';
 
     ctx.fillStyle = sky.ink; ctx.textAlign = 'left';
-    font(ctx, 900, 66, FD); ctx.fillText('SAPA FORECAST', P, 150);
+    font(ctx, 900, 66, FD); ctx.fillText('DETTY FORECAST', P, 150);
     ctx.textAlign = 'right'; ctx.fillStyle = sky.soft;
     font(ctx, 600, 30, FB); ctx.fillText('Detty December 2026, Lagos', W - P, 146);
     ctx.textAlign = 'left';
@@ -337,9 +364,9 @@
     var ctx = c.getContext('2d');
     paintSky(ctx, W, H, 'storm');
     var sky = SKIES.storm;
-    ctx.fillStyle = sky.ink; font(ctx, 900, 150, FD); ctx.fillText('SAPA FORECAST', P, 200);
-    ctx.fillStyle = sky.soft; font(ctx, 600, 46, FB);
-    ctx.fillText('When will Detty December finish your money?', P, 278);
+    ctx.fillStyle = sky.ink; font(ctx, 900, 150, FD); ctx.fillText('DETTY FORECAST', P, 200);
+    ctx.fillStyle = sky.soft; font(ctx, 600, 40, FB);
+    ctx.fillText(ellipsize(ctx, 'Your plans vs your account. We’ll tell you if sapa lands.', W - P * 2), P, 278);
     var kinds = ['flush', 'fair', 'cloudy', 'drizzle', 'storm'];
     var labels = ['Tue 1', 'Fri 18', 'Sun 20', 'Thu 24', 'Thu 31'];
     var vals = ['100%', '61%', '34%', '8%', 'BROKE'];

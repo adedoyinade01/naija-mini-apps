@@ -525,3 +525,40 @@ test("reactions and check-in lines talk in pidgin, and match what happened", () 
   assert.strictEqual(M.checkinLine(300000, 400000, 1).kind, "hail");
   assert.match(M.checkinLine(300000, 305000, 1).line, /on track|on plan/i);
 });
+
+test("eating at home with foodstuff already bought, own car and no family money costs nothing before any plans", () => {
+  const a = { ...base(), wallet: 1000000, horizon: "december", payday: "none", picks: {}, clubs: {}, owambes: 0, beachPlan: {},
+    stay: "home", food: "pot", transport: "car", family: "none", fits: "repeat", glam: "none", crossover: "sleep",
+    impromptu: 0, lateFood: "never", boredRuns: 0 };
+  const r = M.forecast(a, TODAY);
+  assert.strictEqual(cat(r, "food"), 0);
+  assert.strictEqual(cat(r, "family"), 0);
+  assert.strictEqual(cat(r, "transport"), 0);
+  assert.strictEqual(r.damage, 0);
+});
+
+test("buying foodstuff still costs the big shop and the mid-month top-up", () => {
+  const a = { ...base(), stay: "home", food: "stock" };
+  assert.ok(cat(M.forecast(a, TODAY), "food") > 0);
+});
+
+test("a New Year's Eve show is the crossover night, so the crossover item isn't counted twice", () => {
+  const a = { ...base(), picks: { countdowncasa: { tier: 0, qty: 1 } }, crossover: "party", horizon: "december", payday: "none" };
+  const r = M.forecast(a, TODAY);
+  assert.strictEqual(cat(r, "crossover"), 0);
+  assert.ok(daysWith(r, "shows").includes("2026-12-31"));
+  const b = { ...a, picks: {} };
+  assert.ok(cat(M.forecast(b, TODAY), "crossover") > 0);
+});
+
+test("a sold-out show can't be planned and costs nothing", () => {
+  const a = { ...base(), picks: { ekogroove: { tier: 0, qty: 1 } }, clubs: {}, owambes: 0, beachPlan: {} };
+  const r = M.forecast(a, TODAY);
+  assert.strictEqual(cat(r, "shows"), 0);
+});
+
+test("Dance Èkó is two separate days you can pick one or both of", () => {
+  const a = { ...base(), picks: { danceeko1: { tier: 0, qty: 1 }, danceeko2: { tier: 1, qty: 1 } }, clubs: {} };
+  const days = daysWith(M.forecast(a, TODAY), "shows");
+  assert.ok(days.includes("2026-12-19") && days.includes("2026-12-20"));
+});

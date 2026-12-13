@@ -1,5 +1,5 @@
 /*
- * Sapa Forecast admin dashboard.
+ * Detty Forecast admin dashboard.
  * Log in with the admin email and password you made in Supabase (Authentication > Users).
  * The page is public, the data isn't: the database only returns rows to emails listed in sapa_admins.
  */
@@ -84,7 +84,7 @@
   }
 
   function renderLogin(msg) {
-    document.title = 'Sapa Forecast admin';
+    document.title = 'Detty Forecast admin';
     if (!BASE || !KEY) {
       main.innerHTML = '<section class="login"><h1>Not set up yet</h1><p>Add your Supabase project URL and publishable key to <b>sapa/config.js</b>, push, then come back here. The steps are in sapa/README.md.</p></section>';
       return;

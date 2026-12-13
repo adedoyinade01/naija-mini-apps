@@ -1,5 +1,5 @@
 /*
- * Sapa Forecast: price and event data for Detty December 2026 (Lagos).
+ * Detty Forecast: price and event data for Detty December 2026 (Lagos).
  * Researched 1 Dec 2026. Every source is listed in SOURCES and in README.md. v3 adds clubs, beach, boats,
  * street jams, shortlets by the night, food by where you sleep, and unplanned nights.
  * Ticket tiers keep their real names. A table tier is your share of the table:
@@ -102,7 +102,31 @@
       { id: 'thug', short: 'Young Thug', name: 'Young Thug', venue: 'Detty December Village, Ilubirin', dates: ['2026-12-28'], tags: ['intl'],
         tiers: [['General Access', 50000], ['Golden Circle', 175000], ['VIP Seating', 350000]] },
       { id: 'seyivibez', short: 'Seyi Vibez', name: 'Seyi Vibez: Swaguu Live', venue: 'Tafawa Balewa Square', dates: ['2026-12-29'], tags: ['street'],
-        tiers: [['Rockstar', 22500], ['Legend', 100000], ['GTA Section share', 166700]] }
+        tiers: [['Rockstar', 22500], ['Legend', 100000], ['GTA Section share', 166700]] },
+
+      // Added 13 Dec 2026. soldOut: listed but can't be planned. est: no published price yet, so the price is our estimate.
+      // nye: a New Year's Eve plan, so the separate "Crossover night" item isn't counted on top of it.
+      { id: 'danceeko1', short: 'Dance Èkó Day 1', name: 'Dance Èkó Day 1: House (Afrohouse, Afrotech)', venue: 'Orange Island, Lekki', dates: ['2026-12-19'], tags: ['party'],
+        tiers: [['General Access', 20000], ['Stage Access', 100000]] },
+      { id: 'danceeko2', short: 'Dance Èkó Day 2', name: 'Dance Èkó Day 2: Amapiano', venue: 'Orange Island, Lekki', dates: ['2026-12-20'], tags: ['party'],
+        tiers: [['General Access', 20000], ['Stage Access', 100000]] },
+      { id: 'waje', short: 'Waje', name: 'Waje: The Unexpected Christmas (with MI, Mr P, Teni)', venue: 'National Theatre, Iganmu', dates: ['2026-12-20'], tags: [], est: true,
+        tiers: [['Regular', 43300]] },
+      { id: 'ekogroove', short: 'SPINALL', name: 'SPINALL: Èkó Groove', venue: 'J. Randle Centre, Onikan', dates: ['2026-12-20'], tags: ['party'], soldOut: true,
+        tiers: [['Sold out', 0]] },
+      { id: 'afrojazz', short: 'AfroJazz Fest', name: 'AfroJazz Fest: To the Roots (Lagbaja, The Cavemen, KoyeSax)', venue: 'Amore Gardens, Lekki', dates: ['2026-12-23'], tags: ['alte'], est: true,
+        tiers: [['Regular', 30000], ['VIP', 75000]] },
+      { id: 'ekomiami', short: 'Eko Miami Beach Party', name: 'Eko Miami Beach Party', venue: 'Ilashe beach', dates: ['2026-12-23'], tags: ['party'], est: true,
+        tiers: [['Entry and boat', 35000]] },
+      { id: 'diasporafest', short: 'Diaspora Fest', name: 'Diaspora Fest 3.0 ft. Shoday (pool party + night party)', venue: 'Voda Beach Club, Lekki', dates: ['2026-12-30'], tags: ['party'], est: true,
+        tiers: [['General', 25000], ['VIP', 60000]] },
+      { id: 'countdowncasa', short: 'The Countdown', name: 'The Countdown: New Year’s Eve party', venue: 'Casa 45, Victoria Island', dates: ['2026-12-31'], tags: ['party'], nye: true,
+        note: 'Sold in pounds on Eventbrite (£23). We converted it at street rate.',
+        tiers: [['Early bird (£23)', 43000]] },
+      { id: 'crossover2027', short: 'Crossover into 2027', name: 'Crossover into 2027 (church crossover)', venue: 'Landmark Centre, VI', dates: ['2026-12-31'], tags: [], nye: true,
+        tiers: [['General', 10000]] },
+      { id: 'lagoscountdown', short: 'Greater Lagos Countdown', name: 'Greater Lagos Countdown (state New Year’s Eve)', venue: 'Tafawa Balewa Square', dates: ['2026-12-31'], tags: ['street'], est: true, nye: true,
+        tiers: [['Free entry', 0]] }
     ],
 
     // Who you're rolling with. mult scales a whole spending category.
@@ -309,6 +333,14 @@
       { topic: 'Exchange rates', title: 'FXFeed: Canadian dollar to naira (Nov 2026)', url: 'https://fxfeed.io/currencies/pairs/cad-ngn' },
       { topic: 'Minimum wage', title: 'The Will: concert prices vs the ₦70,000 minimum wage', url: 'https://thewillnews.com/lagos-is-selling-out-expensive-concerts-weeks-before-consequential-presidential-election/' },
       { topic: 'Party nights', title: 'Obi’s House: Mondays in December at Hakuna Matata Theme Park', url: 'https://obishouseglobal.com/' },
+      { topic: 'New events (13 Dec)', title: 'Dance Èkó 2026: two days, tickets from ₦20k', url: 'https://danceeko.com/tickets' },
+      { topic: 'New events (13 Dec)', title: 'Lagos State December 2026 calendar (Nairametrics)', url: 'https://nairametrics.com/2026/11/28/lagos-unveils-december-2026-calendar-with-over-30-tourism-entertainment-events/' },
+      { topic: 'New events (13 Dec)', title: 'Waje: The Unexpected Christmas (Pulse)', url: 'https://www.pulse.ng/story/waje-unveils-the-unexpected-christmas-concert-bringing-music-theatre-and-festive-magic-to-lagos-2026120921202197407' },
+      { topic: 'New events (13 Dec)', title: 'Èkó Groove by SPINALL (sold out)', url: 'https://ekogroove.com/' },
+      { topic: 'New events (13 Dec)', title: 'AfroJazz Fest 2026 (OYA)', url: 'http://www.oyamag.com.ng/' },
+      { topic: 'New events (13 Dec)', title: 'Diaspora Fest 3.0 at Voda Beach Club (Eventbrite)', url: 'https://www.eventbrite.com/e/diaspora-fest-30-featuring-shoday-performing-live-tickets-2004029327666' },
+      { topic: 'New events (13 Dec)', title: 'The Countdown NYE at Casa 45 (Eventbrite)', url: 'https://www.eventbrite.co.uk/e/the-countdown-new-years-eve-tickets-2004902387010' },
+      { topic: 'New events (13 Dec)', title: 'Crossover into 2027 (SuperTickets)', url: 'https://app.supertickets.io/search' },
       { topic: 'Party nights', title: 'Lagos State December 2026 events calendar', url: 'https://atqnews.com/africa-lagos-unveils-december-2026-tourism-arts-culture-entertainment-calendar/' },
       { topic: 'Party nights', title: 'TheChibyVerse: South Social every Friday, ₦10k to ₦25k', url: 'https://www.thechibyverse.com/detty-december-lagos/' },
       { topic: 'Party nights', title: 'The Guardian: Roadblock returns on 19 December 2026', url: 'https://guardian.ng/?p=2880432' },

@@ -1,5 +1,5 @@
 /*
- * Sapa Forecast engine. Pure functions: answers in, day-by-day forecast out.
+ * Detty Forecast engine. Pure functions: answers in, day-by-day forecast out.
  * Works in the browser (window.SapaModel) and in Node (require) for tests.
  */
 (function (root) {
@@ -247,7 +247,7 @@
 
     // Shows and party nights: each pick has its own tier, ticket count and "someone else is paying".
     var picks = plansOn(a, 'shows') ? (a.picks || {}) : {};
-    var chosen = Object.keys(picks).filter(function (id) { return EVENTS[id]; }).map(function (id) { return EVENTS[id]; });
+    var chosen = Object.keys(picks).filter(function (id) { return EVENTS[id] && !EVENTS[id].soldOut; }).map(function (id) { return EVENTS[id]; });
     chosen.sort(function (x, y) { return x.dates.length - y.dates.length || (x.dates[0] < y.dates[0] ? -1 : 1); });
     var taken = {};
     chosen.forEach(function (e) {
@@ -397,7 +397,9 @@
     }
 
     // Crossover night
-    if (a.crossover && inDetty(CAL.nye)) {
+    // a New Year's Eve show already is the crossover night, so the separate crossover item isn't counted on top
+    var nyeShow = chosen.some(function (e) { return e.nye && !(picks[e.id] || {}).free && inDetty(e.dates[0]); });
+    if (a.crossover && inDetty(CAL.nye) && !nyeShow) {
       var xo = (P.crossover[a.crossover] || 0) * mult(a, 'crossover');
       if (a.crossover === 'party' || a.crossover === 'beach') xo *= (1 + svc);
       var xlabel = { service: 'Crossover service', party: 'Crossover party', beach: 'Beach countdown' }[a.crossover] || '';

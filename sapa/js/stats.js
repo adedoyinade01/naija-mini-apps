@@ -1,5 +1,5 @@
 /*
- * Sapa Forecast backend client (Supabase). Optional: with no keys in config.js the app works the same, just offline.
+ * Detty Forecast backend client (Supabase). Optional: with no keys in config.js the app works the same, just offline.
  *
  * What gets sent, only if the person leaves "count my plan" ticked:
  *   - their finished plan (wallet, damage, landfall date, picks, answers), with no name, phone number or location
