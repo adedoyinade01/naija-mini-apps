@@ -229,8 +229,12 @@
     var svc = isIJGB ? P.ijgbTax : (a.traveller === 'fake' ? P.audacityTax : 0);
     var friend = P.friend[a.friend] || 0;
     var counts = { shows: 0, clubs: 0, owambe: 0, beach: 0, boat: 0, jams: 0, impromptu: 0, late: 0, shortletNights: 0, mintBundles: 0, parades: 0 };
-    var outing = {}, big = {}, eventNight = {}, busy = {}, splits = [];
-    var mark = function (d, isBig, isNight) { outing[d] = true; busy[d] = true; if (isBig) big[d] = true; if (isNight) eventNight[d] = true; };
+    var outing = {}, big = {}, eventNight = {}, busy = {}, splits = [], carpool = {}, needRide = {};
+    // carpooled: you're following a friend there, so that outing needs no ride of your own
+    var mark = function (d, isBig, isNight, carpooled) {
+      outing[d] = true; busy[d] = true; if (isBig) big[d] = true; if (isNight) eventNight[d] = true;
+      if (carpooled) carpool[d] = true; else needRide[d] = true;
+    };
     // The next free day from a priority list, falling back to any season day. Plans are laid on the whole season
     // whatever the forecast window, so choosing "December only" never pulls a January plan into December.
     var inSeason = function (d) { return d >= start && d <= dettyEnd; };
@@ -261,8 +265,8 @@
       var label = e.short + ': ' + tier[0] + (qty > 1 ? ' ×2' : '');
       var sref = { k: 'show', id: e.id };
       if (!p.free) add(d, 'shows', label, tier[1] * qty * (1 + P.ticketFees), sref);
-      note(d, sref, e.short + ', ' + tier[0] + (qty > 1 ? ' ×2' : '') + (p.free ? ' (someone else is paying)' : ''));
-      counts.shows++; mark(d, true, true);
+      note(d, sref, e.short + ', ' + tier[0] + (qty > 1 ? ' ×2' : '') + (p.free ? ' (someone else is paying)' : '') + (p.ride === 'friend' ? ', following a friend there' : ''));
+      counts.shows++; mark(d, true, true, p.ride === 'friend');
     });
     // Clubs: which club, which table, who pays, the drinks, the parade and the mint
     var skipNye = a.crossover === 'party';
@@ -462,6 +466,7 @@
     var rideLabel = a.transport === 'car' ? 'Fuel & parking' : a.transport === 'driver' ? 'Driver & fuel' : a.transport === 'danfo' ? 'Danfo & keke' : 'Bolt rides';
     days.forEach(function (d) {
       if (d > dettyEnd) return;
+      if (outing[d] && carpool[d] && !needRide[d]) return; // every outing that day is a show you're carpooling to
       if (outing[d]) add(d, 'transport', rideLabel, fare);
       else if (eatsOut) add(d, 'transport', 'Ride to eat', fare * P.eatingOutTransport);
     });
@@ -845,6 +850,10 @@
     var foodDown = home === 'family' ? { gram: 'restaurants', restaurants: 'pot_out', chowdeck: 'pot_out', pot_out: 'pot' }
       : home === 'home' ? { gram: 'restaurants', restaurants: 'cook_order', chowdeck: 'cook_order' } : { gram: 'restaurants', restaurants: 'chowdeck', chowdeck: 'cook_order' };
     if (foodDown[a.food]) add('food', 'Food: ' + FOOD_LABEL[foodDown[a.food]] + ' instead of ' + FOOD_LABEL[o.food], 1, function (x) { x.food = foodDown[x.food]; return x; });
+    var unCarpooled = plansOn(a, 'shows') ? Object.keys(a.picks || {}).filter(function (id) { return EVENTS[id] && !EVENTS[id].soldOut && (a.picks[id] || {}).ride !== 'friend'; }) : [];
+    if (unCarpooled.length && (D.prices.transportPerOuting[a.transport] || 0) > 0) add('carpool', 'Follow a friend to ' + (unCarpooled.length > 1 ? 'your shows' : EVENTS[unCarpooled[0]].short) + ' (carpool)', 1.2, function (x) {
+      Object.keys(x.picks || {}).forEach(function (id) { x.picks[id].ride = 'friend'; }); return x;
+    });
     var rideDown = { driver: 'bolt', bolt: 'danfo' };
     if (rideDown[a.transport]) add('ride', 'Getting around: ' + RIDE_LABEL[rideDown[a.transport]] + ' instead of ' + RIDE_LABEL[o.transport], a.transport === 'driver' ? 1 : 1.5, function (x) { x.transport = rideDown[x.transport]; return x; });
 

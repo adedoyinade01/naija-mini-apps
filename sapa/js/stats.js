@@ -7,6 +7,11 @@
  *   - which address they opened and whether they came from Snapchat, WhatsApp, X or a link
  *   - their X handle, only if they came from X and typed one to be hailed on the ticker
  * Visits (open, start, finish, share, check-in, and a ping every two minutes while the app is open) carry only the random ID.
+ *
+ * Who's going / Find your squad (only for people who choose to join a show):
+ *   - the X handle and/or Snapchat username they type, the show, and whether they want a squad
+ *   - shown only to others who joined the same show, until it ends; then kept privately for the admin
+ *   - "Remove me" deletes it for good
  */
 (function (root) {
   'use strict';
@@ -90,9 +95,35 @@
     if (!enabled) return Promise.resolve(null);
     return post('/rest/v1/rpc/' + name, body || {}).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
+  // Like rpc, but keeps the database's error message (e.g. "That X handle doesn't look right") for the person to read.
+  function call(name, body) {
+    if (!enabled) return Promise.resolve({ ok: false, data: null, error: 'offline' });
+    return post('/rest/v1/rpc/' + name, body || {}).then(function (r) {
+      return r.text().then(function (t) {
+        var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) { j = null; }
+        if (r.ok) return { ok: true, data: j, error: null };
+        var msg = j && j.message ? String(j.message) : 'Something went wrong. Try again.';
+        if (r.status === 404 || (j && j.code === 'PGRST202')) msg = 'missing';   // the database update hasn't been run yet
+        return { ok: false, data: null, error: msg };
+      });
+    }).catch(function () { return { ok: false, data: null, error: 'You look offline. Check your network and try again.' }; });
+  }
+  var going = {
+    counts: function () { return call('sapa_going_counts', {}); },
+    me: function (eventId) { return call('sapa_going_me', { p_device: device, p_event: eventId }); },
+    join: function (eventId, lastDate, x, snap, squad) {
+      return call('sapa_going_join', { p_device: device, p_event: eventId, p_event_date: lastDate, p_x: x || null, p_snap: snap || null, p_squad: !!squad });
+    },
+    list: function (eventId, squadOnly, search, offset, limit) {
+      return call('sapa_going_list', { p_device: device, p_event: eventId, p_squad_only: !!squadOnly, p_search: search || null, p_offset: offset || 0, p_limit: limit || 20 });
+    },
+    remove: function (eventId) { return call('sapa_going_remove', { p_device: device, p_event: eventId || null }); },
+    report: function (id) { return call('sapa_going_report', { p_device: device, p_id: id }); }
+  };
+
   function fetchStats(myDamage, myCrew) { return rpc('sapa_stats', { my_damage: Math.round(myDamage), my_crew: myCrew || null }); }
   function fetchTicker() { return rpc('sapa_ticker', {}); }
 
   root.SapaStats = { enabled: enabled, submit: submit, fetchStats: fetchStats, fetchTicker: fetchTicker, event: event, startPings: startPings,
-    device: device, site: site, via: via };
+    device: device, site: site, via: via, going: going };
 })(window);
