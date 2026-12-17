@@ -3,7 +3,7 @@
  */
 (function () {
   'use strict';
-  var D = window.SAPA_DATA, M = window.SapaModel, ART = window.SapaArt, S = window.SapaStats;
+  var D = window.SAPA_DATA, M = window.SapaModel, ART = window.SapaArt, S = window.SapaStats, SQ = window.SapaSquad;
   var CFG = window.SAPA_CONFIG || {};
   var app = document.getElementById('main');
 
@@ -510,7 +510,7 @@
     var p = key.split(':'), bp = a.beachPlan || {}, P = D.prices;
     if (p[0] === 'show') {
       var e = M.EVENTS[p[1]], pk = a.picks[p[1]] || {};
-      return e.tiers[Math.min(pk.tier || 0, e.tiers.length - 1)][0] + (pk.qty === 2 ? ', for two' : '') + (pk.free ? ', someone else is paying' : '');
+      return e.tiers[Math.min(pk.tier || 0, e.tiers.length - 1)][0] + (pk.qty === 2 ? ', for two' : '') + (pk.free ? ', someone else is paying' : '') + (pk.ride === 'friend' ? ', following a friend' : '');
     }
     if (p[0] === 'club') {
       var c = M.CLUBS[p[1]], x = a.clubs[p[1]] || {};
@@ -540,7 +540,7 @@
     var p = key.split(':'), cost = ix.costs[key] || 0, n = (ix.days[key] || []).length, w = whenSpec(key);
     if (p[0] === 'show') {
       var e = M.EVENTS[p[1]], pk = a.picks[p[1]] || {};
-      return pk.free ? 'Someone else is paying, so it costs you ₦0.' : esc(choiceText(key, a)) + ', with booking fees: <b>' + money(cost) + '</b>.';
+      return pk.free ? 'Someone else is paying, so it costs you ₦0.' : esc(choiceText(key, a).replace(', following a friend', '')) + ', with booking fees: <b>' + money(cost) + '</b>.';
     }
     if (p[0] === 'club') return clubCostLine(a, M.CLUBS[p[1]], a.clubs[p[1]]);
     if (key === 'crossover') return esc(choiceText(key, a)) + ': <b>' + money(cost) + '</b>.';
@@ -574,6 +574,8 @@
     if (e.est) s += ' Price not out yet: our estimate.';
     if (e.note) s += ' ' + e.note;
     if (e.dates.length > 1) s += ' Runs ' + M.fmtShort(e.dates[0]) + ' to ' + M.fmtDate(e.dates[e.dates.length - 1]) + '.';
+    var crowd = SQ && SQ.available() ? SQ.countText(e.id, 'meta') : '';
+    if (crowd) s += ' ' + crowd;
     var there = (ix.byDay[day] || []).map(itemName);
     return there.length ? s + ' You have ' + there.slice(0, 2).join(' and ') + ' that day.' : s;
   }
@@ -587,7 +589,22 @@
       (e.dates.length > 1 ? '<p class="q-note">It runs on ' + e.dates.length + ' dates. We put you on the first one you’re free.</p>' : '') +
       (e.est ? '<p class="q-note">The organiser hasn’t published prices yet, so this is our estimate.</p>' : '') +
       (e.note ? '<p class="q-note">' + esc(e.note) + '</p>' : '') +
-      (e.nye ? '<p class="q-note">This is your crossover night, so “Crossover night” under More isn’t counted on top.</p>' : '');
+      (e.nye ? '<p class="q-note">This is your crossover night, so “Crossover night” under More isn’t counted on top.</p>' : '') +
+      rideUI(e, a) + (SQ ? SQ.buttons(e) : '');
+  }
+  // Carpool here means following a friend who's driving there anyway: that night's ride costs you nothing
+  var RIDE_NAME = { bolt: 'Bolt', car: 'my car', danfo: 'danfo and keke', driver: 'my driver' };
+  function rideUI(e, a) {
+    var p = a.picks[e.id] || {}, friend = p.ride === 'friend', fare = D.prices.transportPerOuting[a.transport] || 0;
+    return '<p class="mini">Getting there</p><div class="chips" role="group" aria-label="Getting to ' + esc(e.short) + '">' +
+      '<button type="button" class="chip" data-action="ride" data-id="' + e.id + '" data-v="own" aria-pressed="' + !friend + '">' + (RIDE_NAME[a.transport] ? 'My usual way: ' + RIDE_NAME[a.transport] : 'My usual way') + '</button>' +
+      '<button type="button" class="chip" data-action="ride" data-id="' + e.id + '" data-v="friend" aria-pressed="' + friend + '">Following a friend (carpool)</button></div>' +
+      (friend ? '<p class="q-note">Your friend is driving, so getting there costs you ₦0.</p>'
+        : fare ? '<p class="q-note">Getting there and back: about ' + money(fare) + ' that night.</p>' : '');
+  }
+  function allCarpool(a) {
+    var ids = Object.keys(a.picks || {}).filter(function (id) { return M.EVENTS[id] && !M.EVENTS[id].soldOut; });
+    return { n: ids.length, all: ids.length > 0 && ids.every(function (id) { return a.picks[id].ride === 'friend'; }) };
   }
   function clubCostLine(a, c, x) {
     var nt = M.clubNight(a, c, x), n = M.clubNightsCount(x);
@@ -706,6 +723,8 @@
         (groups[open[0]] = groups[open[0]] || []).push(e);
       });
       html += '<p class="pk-count">' + (shown === total ? 'All ' + total + ' concerts and party nights still to come, by date' : shown + ' of ' + total + ' concerts and party nights') + '</p>';
+      var cp = allCarpool(a);
+      if (cp.n > 1) html += '<div class="chips pk-carpool"><button type="button" class="chip" data-action="ride-all" aria-pressed="' + cp.all + '">' + (cp.all ? CHECK : '') + 'Following friends to all my shows (carpool)</button></div>';
       if (!shown) html += '<p class="pk-none">Nothing matches that. Try another filter or clear the search.</p>';
       Object.keys(groups).sort().forEach(function (day) {
         html += '<h3 class="pk-day">' + esc(M.fmtDate(day)) + '</h3><div class="pk-list">' + groups[day].map(function (e) {
@@ -1069,6 +1088,7 @@
   }
   function advance() { var n = nextIndex(state.index); if (n === -1) finish(); else go(n); }
   window.addEventListener('popstate', function (e) {
+    if (SQ && SQ.handlePop()) return;
     var st = e.state;
     if (state.edit && !(st && st.sapa === 'e')) { cancelEdit(true); return; }
     if (st && (st.sapa === 'q' || (st.sapa === 'e' && state.edit))) {
@@ -1209,6 +1229,17 @@
       case 'tier': if (a.picks[id]) a.picks[id].tier = +el.getAttribute('data-tier'); refreshStep(); return;
       case 'qty': if (a.picks[id]) a.picks[id].qty = a.picks[id].qty === 2 ? 1 : 2; refreshStep(); return;
       case 'free': if (a.picks[id]) a.picks[id].free = !a.picks[id].free; refreshStep(); return;
+      case 'ride':
+        if (a.picks[id]) { if (el.getAttribute('data-v') === 'friend') a.picks[id].ride = 'friend'; else delete a.picks[id].ride; }
+        refreshStep(); return;
+      case 'ride-all':
+        var everyone = allCarpool(a).all;
+        Object.keys(a.picks || {}).forEach(function (pid) { if (everyone) delete a.picks[pid].ride; else a.picks[pid].ride = 'friend'; });
+        refreshStep(); toast(everyone ? 'Back to your usual way to every show.' : 'Following friends to every show: no ride costs on those nights.'); return;
+      case 'gw': if (SQ) SQ.open(id, el.getAttribute('data-t'), el); return;
+      case 'gw-removeall':
+        if (SQ) SQ.removeAll(el).then(function (done) { if (done && state.result && app.querySelector('.gw-shows')) renderResults(); });
+        return;
       case 'pick': pick(el); return;
     }
   });
@@ -1466,6 +1497,7 @@
           '<div class="chips"><button type="button" class="chip" data-action="edit" data-step="wallet">Money</button>' +
           '<button type="button" class="chip" data-action="edit" data-step="basics">Food, rides & family</button>' +
           '<button type="button" class="chip" data-action="edit" data-step="everyday">Everything else</button></div></section>' +
+        (SQ && planned(a, 'shows') && !r.retro ? SQ.section(Object.keys(a.picks || {})) : '') +
         '<nav class="tabs" role="tablist" aria-label="Forecast details">' + [['roadmap', 'Road map'], ['forecast', 'Chart'], ['save', 'Save me'], ['alerts', 'Alerts'], ['group', 'Group']].map(function (t) {
           return '<button type="button" role="tab" class="tab" data-action="tab" data-tab="' + t[0] + '" aria-selected="' + (state.tab === t[0]) + '">' + t[1] + '</button>';
         }).join('') + '</nav>' +
@@ -1490,6 +1522,7 @@
     );
     renderTab();
     if (S.enabled) { loadStats(); loadTicker('feed-results', 5); }
+    if (SQ) SQ.loadCounts();
   }
 
   // Hail or shade for this plan, and the one fix that moves landfall the most
@@ -2036,5 +2069,14 @@
   // ---------- boot ----------
   history.replaceState(null, '');
   S.event('open'); S.startPings();
+  if (SQ) {
+    SQ.init({ toast: toast, openLink: openLink, today: TODAY, site: SITE, handle: function () { return state.a.handle || ''; },
+      myShows: function () { return planned(state.a, 'shows') ? Object.keys(state.a.picks || {}) : []; },
+      onClose: function () { // the "You're in" tags on the results page catch up
+        var sec = app.querySelector('.gw-shows');
+        if (sec && state.result) sec.outerHTML = SQ.section(Object.keys(state.a.picks || {}));
+      } });
+    SQ.loadCounts();
+  }
   renderHome();
 })();

@@ -562,3 +562,36 @@ test("Dance Èkó is two separate days you can pick one or both of", () => {
   const days = daysWith(M.forecast(a, TODAY), "shows");
   assert.ok(days.includes("2026-12-19") && days.includes("2026-12-20"));
 });
+
+test("following a friend to a show (carpool) makes that night's ride ₦0, and only that night", () => {
+  const a = { ...base(), picks: { asake: { tier: 0, qty: 1 }, davido: { tier: 0, qty: 1 } }, clubs: {}, owambes: 0, beachPlan: {}, crossover: "sleep",
+    impromptu: 0, food: "stock", horizon: "december", payday: "none" };
+  const both = M.forecast(a, TODAY);
+  const rideDays = daysWith(both, "transport");
+  assert.strictEqual(rideDays.length, 2);
+  const one = M.forecast({ ...a, picks: { asake: { tier: 0, qty: 1, ride: "friend" }, davido: { tier: 0, qty: 1 } } }, TODAY);
+  assert.strictEqual(cat(one, "transport"), cat(both, "transport") / 2);
+  const none = M.forecast({ ...a, picks: { asake: { tier: 0, qty: 1, ride: "friend" }, davido: { tier: 0, qty: 1, ride: "friend" } } }, TODAY);
+  assert.strictEqual(cat(none, "transport"), 0);
+  assert.strictEqual(cat(none, "shows"), cat(both, "shows")); // tickets still cost the same
+  assert.ok(none.agenda.some((x) => x.ref && x.ref.id === "asake" && /following a friend there/.test(x.label)));
+});
+
+test("a carpooled show doesn't cover a club night on the same day: you still need a ride for that", () => {
+  const show = M.EVENTS.asake, day = show.dates[0];
+  const a = { ...base(), picks: { asake: { tier: 0, qty: 1, ride: "friend" } }, clubs: { quilox: { dates: [day], n: 1, table: 0, pay: "split", split: 4 } },
+    owambes: 0, beachPlan: {}, crossover: "sleep", impromptu: 0, food: "stock", horizon: "december", payday: "none" };
+  const r = M.forecast(a, TODAY);
+  assert.ok(daysWith(r, "transport").includes(day));
+});
+
+test("the save-me plan can suggest following a friend to your shows, and it isn't offered once you already are", () => {
+  const a = { ...base(), picks: { asake: { tier: 0, qty: 1 }, davido: { tier: 0, qty: 1 } } };
+  const m = M.moves(a).find((x) => x.key === "carpool");
+  assert.ok(m && /Follow a friend to your shows/.test(m.label));
+  const after = m.apply(JSON.parse(JSON.stringify(a)));
+  assert.ok(Object.values(after.picks).every((p) => p.ride === "friend"));
+  assert.strictEqual(M.moves(after).find((x) => x.key === "carpool"), undefined);
+  assert.strictEqual(M.moves({ ...a, transport: "danfo" }).find((x) => x.key === "carpool") !== undefined, true);
+  assert.strictEqual(M.moves({ ...a, transport: "none" }).find((x) => x.key === "carpool"), undefined);
+});

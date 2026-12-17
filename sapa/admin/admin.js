@@ -11,7 +11,9 @@
   var main = document.getElementById('main');
   var SESSION = 'sapa_admin_session';
   var COLS = 'id,created_at,device_id,handle,hidden,crew,traveller,wallet_ngn,money_in_ngn,damage_ngn,sapa_date,days_broke,verdict,detty_score,club_title,club_spend_ngn,clubs,shows,mint_bundles,parades,talk,site,via';
-  var state = { session: null, rows: { feed: [], fame: [], shame: [] }, seen: null, updated: 0, timer: null, tick: null, busy: false };
+  var state = { session: null, rows: { feed: [], fame: [], shame: [] }, seen: null, updated: 0, timer: null, tick: null, busy: false,
+    going: { scope: 'upcoming', data: null, busy: false } };
+  var SCOPES = [['upcoming', 'Upcoming shows'], ['past', 'Past shows (private record)'], ['reported', 'Reported'], ['all', 'Everything']];
 
   var TITLE = { odogwu: 'Odogwu', big_baller: 'Big Baller', baller: 'Baller', settings: 'Settings', no_clubs: 'No clubs' };
   var VIA = { snap: 'Snapchat', wa: 'WhatsApp', x: 'X', status: 'Status', group: 'Group chat link', link: 'Copied link', direct: 'Typed it or a bookmark', other: 'Other sites' };
@@ -127,6 +129,20 @@
         '<section class="card wide"><h2>Plans per day</h2><div id="chart"></div></section>' +
         '<section class="card wide"><h2>Live feed</h2><div class="scroll" id="feed"></div>' +
           '<p class="fine">New plans arrive every 15 seconds. Hide takes a plan off the public ticker and out of the Lagos-wide numbers. Nothing gets deleted.</p></section>' +
+        '<section class="card wide" id="going-card"><h2>Who’s going and Find your squad</h2>' +
+          '<div class="g-bar"><div class="acts" role="group" aria-label="Which entries">' + SCOPES.map(function (x) {
+            return '<button type="button" data-act="g-scope" data-v="' + x[0] + '" aria-pressed="' + (state.going.scope === x[0]) + '">' + x[1] + '</button>';
+          }).join('') + '</div><span class="g-sp"></span>' +
+          '<button class="btn btn-quiet" data-act="g-refresh" type="button">Refresh</button>' +
+          '<button class="btn btn-quiet" data-act="g-csv" type="button">Download CSV (everything)</button></div>' +
+          '<div id="g-totals"></div><div class="scroll" id="g-rows"><p class="empty">Loading…</p></div>' +
+          '<h3 class="g-h3">Blocked handles</h3><div id="g-blocked"></div>' +
+          '<form class="g-block" id="g-block"><label class="visually-hidden" for="g-plat">Platform</label><select id="g-plat" name="platform"><option value="x">X</option><option value="snap">Snapchat</option></select>' +
+            '<label class="visually-hidden" for="g-handle">Handle to block</label><input class="textfield" id="g-handle" name="handle" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="handle to block">' +
+            '<button class="btn btn-quiet" type="submit">Block</button></form>' +
+          '<p class="fine">People typed these handles in themselves: nothing is verified. “Upcoming shows” is what the public lists can show (hidden entries never show). ' +
+            '“Past shows” is your private record: those entries are off the public lists for good but kept here until you delete them. A report hides an entry straight away; Unhide puts it back and clears its reports. ' +
+            'Block hides every entry with that handle and stops it being added again. Delete removes an entry for good. “Phone” is the first part of the random phone ID, so you can spot one phone adding lots of handles.</p></section>' +
         '<section class="card"><h2>Hall of Fame</h2><ul class="hall" id="fame"></ul><p class="fine">Biggest plans this week.</p></section>' +
         '<section class="card"><h2>Hall of Shame</h2><ul class="hall" id="shame"></ul><p class="fine">Earliest sapa landfall this week.</p></section>' +
         '<section class="card"><h2>Titles</h2><ul class="bars" id="b-titles"></ul></section>' +
@@ -137,7 +153,7 @@
         '<section class="card"><h2>Where they came from</h2><ul class="bars" id="b-vias"></ul></section>' +
         '<section class="card"><h2>Which link worked</h2><ul class="bars" id="b-sites"></ul><p class="fine">If a network blocks GitHub, its people show up on the mirror.</p></section>' +
       '</div>';
-    refresh();
+    refresh(); loadGoing();
     state.timer = setInterval(function () { if (document.visibilityState !== 'hidden') refresh(); }, 15000);
     state.tick = setInterval(status, 5000);
   }
@@ -250,6 +266,86 @@
     }).join('') : '<li><p class="empty">Nobody yet this week.</p></li>';
   }
 
+  // ---------- Who's going: every entry, upcoming and past, with hide, block and delete ----------
+  function missingGoing(e) { return e && (e.code === 'PGRST202' || /Could not find the function/i.test(e.message || '')); }
+  function loadGoing() {
+    var g = state.going, box = document.getElementById('g-rows');
+    if (!box || g.busy) return;
+    g.busy = true;
+    api('/rest/v1/rpc/sapa_admin_going', { method: 'POST', body: { p_scope: g.scope } }).then(function (d) {
+      g.data = d || {}; drawGoing();
+    }).catch(function (e) {
+      if (e.expired) { logout(e.message); return; }
+      var b = document.getElementById('g-rows');
+      if (b) b.innerHTML = '<p class="empty">' + esc(missingGoing(e) ? 'Who’s going isn’t switched on yet: run supabase/update-2026-12-17-squad.sql in the Supabase SQL Editor.' : 'Couldn’t load it: ' + e.message) + '</p>';
+    }).then(function () { g.busy = false; });
+  }
+  function showName(id) { return M.EVENTS[id] ? M.EVENTS[id].short : id; }
+  function drawGoing() {
+    var d = state.going.data || {}, t = d.totals || {}, rows = d.rows || [], today = d.today || M.todayLagos();
+    var tot = document.getElementById('g-totals'), box = document.getElementById('g-rows'), bl = document.getElementById('g-blocked');
+    if (!box) return;
+    tot.innerHTML = '<dl class="g-kpis">' + [['Entries', t.rows], ['Phones', t.phones], ['X handles', t.x], ['Snapchats', t.snap], ['Going solo', t.squad],
+      ['Upcoming', t.upcoming], ['Past (private)', t.past], ['Hidden', t.hidden], ['Reported', t.reported]].map(function (k) {
+        return '<div><dt>' + k[0] + '</dt><dd>' + num(k[1]) + '</dd></div>';
+      }).join('') + '</dl>';
+    box.innerHTML = rows.length ? '<table class="feed-table g-table"><thead><tr><th>Show</th><th>Show date</th><th>X</th><th>Snapchat</th><th>Solo</th><th class="hide-sm">Added</th><th class="hide-sm">Phone</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead><tbody>' +
+      rows.map(function (r, i) {
+        var past = String(r.event_date).slice(0, 10) < today;
+        var status = (r.hidden ? '<span class="pill">Hidden</span> ' : '') + (r.report_count > 0 ? '<span class="pill">Reported ×' + num(r.report_count) + '</span> ' : '') +
+          (past ? '<span class="pill is-quiet">Past, private</span>' : (!r.hidden ? '<span class="pill is-quiet">On the list</span>' : ''));
+        return '<tr class="' + (r.hidden ? 'is-hidden' : '') + '"><td class="who">' + esc(showName(r.event_id)) + '</td><td class="num">' + esc(M.fmtDate(String(r.event_date).slice(0, 10))) + '</td>' +
+          '<td>' + (r.x_handle ? '<a href="https://x.com/' + encodeURIComponent(r.x_handle) + '" target="_blank" rel="noopener noreferrer">@' + esc(r.x_handle) + '</a>' : '') + '</td>' +
+          '<td>' + (r.snap ? '<a href="https://www.snapchat.com/add/' + encodeURIComponent(r.snap) + '" target="_blank" rel="noopener noreferrer">' + esc(r.snap) + '</a>' : '') + '</td>' +
+          '<td>' + (r.squad ? '<span class="pill is-quiet">Solo</span>' : '') + '</td>' +
+          '<td class="num hide-sm">' + esc(ago(r.created_at)) + '</td><td class="num hide-sm">' + esc(r.phone || '') + '</td><td>' + status + '</td>' +
+          '<td><div class="acts"><button type="button" data-act="g-hide" data-i="' + i + '">' + (r.hidden ? 'Unhide' : 'Hide') + '</button>' +
+            (r.x_handle ? '<button type="button" data-act="g-block1" data-p="x" data-i="' + i + '">Block X</button>' : '') +
+            (r.snap ? '<button type="button" data-act="g-block1" data-p="snap" data-i="' + i + '">Block Snap</button>' : '') +
+            '<button type="button" data-act="g-del" data-i="' + i + '">Delete</button></div></td></tr>';
+      }).join('') + '</tbody></table>' + (rows.length >= 5000 ? '<p class="fine">Showing the first 5,000.</p>' : '')
+      : '<p class="empty">' + ({ upcoming: 'Nobody has shared for an upcoming show yet.', past: 'Nothing from past shows yet.', reported: 'No reports. Peace.', all: 'Nobody has shared yet.' }[state.going.scope]) + '</p>';
+    var blocked = d.blocked || [];
+    bl.innerHTML = blocked.length ? '<ul class="g-blocked">' + blocked.map(function (b, i) {
+      return '<li><span>' + (b.platform === 'x' ? 'X: @' : 'Snapchat: ') + esc(b.handle) + '</span><span class="meta">' + esc(ago(b.created_at)) + '</span>' +
+        '<span class="acts"><button type="button" data-act="g-unblock" data-i="' + i + '">Unblock</button></span></li>';
+    }).join('') + '</ul>' : '<p class="empty">Nobody blocked.</p>';
+  }
+  function goingCall(name, body, msg) {
+    return api('/rest/v1/rpc/' + name, { method: 'POST', body: body })
+      .then(function () { if (msg) toast(msg); loadGoing(); })
+      .catch(function (e) { if (e.expired) logout(e.message); else toast('Couldn’t do it: ' + e.message); });
+  }
+  function twice(el, label) { // a second tap for anything that can't be undone
+    if (el.getAttribute('data-sure') === '1') return true;
+    var was = el.textContent; el.setAttribute('data-sure', '1'); el.textContent = label;
+    setTimeout(function () { if (el.isConnected) { el.removeAttribute('data-sure'); el.textContent = was; } }, 3500);
+    return false;
+  }
+  function csvCell(v) {
+    var x = v == null ? '' : String(v);
+    if (/^[=+\-@\t\r]/.test(x)) x = "'" + x; // a spreadsheet must never read a handle as a formula
+    return /[",\n\r]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x;
+  }
+  function exportGoing() {
+    api('/rest/v1/rpc/sapa_admin_going', { method: 'POST', body: { p_scope: 'all' } }).then(function (d) {
+      var rows = (d && d.rows) || [], today = (d && d.today) || M.todayLagos();
+      var head = ['id', 'added', 'changed', 'show_id', 'show', 'show_last_date', 'show_status', 'x_handle', 'x_link', 'snapchat', 'snapchat_link', 'going_solo', 'hidden', 'reports', 'reported_at', 'phone'];
+      var lines = [head.join(',')].concat(rows.map(function (r) {
+        var day = String(r.event_date).slice(0, 10);
+        return [r.id, r.created_at, r.updated_at, r.event_id, showName(r.event_id), day, day < today ? 'past' : 'upcoming',
+          r.x_handle || '', r.x_handle ? 'https://x.com/' + r.x_handle : '', r.snap || '', r.snap ? 'https://www.snapchat.com/add/' + r.snap : '',
+          r.squad ? 'yes' : 'no', r.hidden ? 'yes' : 'no', r.report_count || 0, r.reported_at || '', r.phone || ''].map(csvCell).join(',');
+      }));
+      var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'detty-forecast-whos-going-' + M.todayLagos() + '.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      toast('Downloaded ' + num(rows.length) + ' entries.');
+    }).catch(function (e) { toast(missingGoing(e) ? 'Run the Who’s going database update first.' : 'Couldn’t export: ' + e.message); });
+  }
+
   function postText(src, i) {
     var r = state.rows[src][i];
     var head = src === 'fame' ? (i === 0 ? 'Odogwu of the week:' : 'Hall of Fame:') : src === 'shame' ? 'Hall of Shame:' : '';
@@ -269,12 +365,38 @@
       .catch(function (e) { toast('Couldn’t export: ' + e.message); });
   }
 
-  main.addEventListener('submit', function (ev) { if (ev.target.id === 'login') { ev.preventDefault(); onLogin(ev.target); } });
+  main.addEventListener('submit', function (ev) {
+    if (ev.target.id === 'login') { ev.preventDefault(); onLogin(ev.target); }
+    if (ev.target.id === 'g-block') {
+      ev.preventDefault();
+      var f = ev.target, h = f.handle.value.trim().replace(/^@+/, '');
+      if (!h) { toast('Type the handle to block.'); return; }
+      goingCall('sapa_admin_going_block', { p_platform: f.platform.value, p_handle: h, p_block: true }, 'Blocked. Every entry with it is hidden.').then(function () { f.handle.value = ''; });
+    }
+  });
   main.addEventListener('click', function (ev) {
     var el = ev.target.closest('[data-act]'); if (!el) return;
     var act = el.getAttribute('data-act'), src = el.getAttribute('data-src'), i = +el.getAttribute('data-i');
+    var g = state.going.data || {}, gr = (g.rows || [])[i];
     if (act === 'logout') logout('');
     else if (act === 'csv') exportCsv();
+    else if (act === 'g-scope') {
+      state.going.scope = el.getAttribute('data-v');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-act="g-scope"]'), function (b) { b.setAttribute('aria-pressed', String(b === el)); });
+      loadGoing();
+    }
+    else if (act === 'g-refresh') loadGoing();
+    else if (act === 'g-csv') exportGoing();
+    else if (act === 'g-hide' && gr) goingCall('sapa_admin_going_set', { p_id: gr.id, p_hidden: !gr.hidden }, gr.hidden ? 'Back on the list, reports cleared.' : 'Hidden from the lists.');
+    else if (act === 'g-del' && gr) { if (twice(el, 'Tap again to delete')) goingCall('sapa_admin_going_delete', { p_id: gr.id }, 'Deleted for good.'); }
+    else if (act === 'g-block1' && gr) {
+      var plat = el.getAttribute('data-p');
+      if (twice(el, 'Tap again to block')) goingCall('sapa_admin_going_block', { p_platform: plat, p_handle: plat === 'x' ? gr.x_handle : gr.snap, p_block: true }, 'Blocked. Every entry with it is hidden.');
+    }
+    else if (act === 'g-unblock') {
+      var b = (g.blocked || [])[i];
+      if (b) goingCall('sapa_admin_going_block', { p_platform: b.platform, p_handle: b.handle, p_block: false }, 'Unblocked. Their old entries stay hidden until you unhide them.');
+    }
     else if (act === 'hide') {
       var r = state.rows[src][i]; if (!r) return;
       el.disabled = true;
