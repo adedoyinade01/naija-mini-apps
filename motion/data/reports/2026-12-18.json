@@ -1,0 +1,138 @@
+{
+ "biggestGain": {
+  "change": 23.1,
+  "driver": null,
+  "from": 974500,
+  "gained": 225500,
+  "group": "UG",
+  "name": "scottyolorin",
+  "to": 1200000
+ },
+ "days": 7,
+ "drops": [],
+ "end": "2026-12-18",
+ "meterMoves": [],
+ "note": null,
+ "songs": [
+  {
+   "artist": "Mavo",
+   "daily": 192937,
+   "feature": true,
+   "gained": 1350560,
+   "group": "UG",
+   "title": "Big Bum Bum"
+  },
+  {
+   "artist": "Zaylevelten",
+   "daily": 79190,
+   "feature": false,
+   "gained": 791903,
+   "group": "UG",
+   "title": "Guap Up"
+  },
+  {
+   "artist": "Wizkid",
+   "daily": 1657565,
+   "feature": true,
+   "gained": 14994934,
+   "group": "mainstream",
+   "title": "One Dance"
+  },
+  {
+   "artist": "Burna Boy",
+   "daily": 1411966,
+   "feature": true,
+   "gained": 11192436,
+   "group": "mainstream",
+   "title": "Dai Dai"
+  }
+ ],
+ "start": "2026-12-11",
+ "thread": [
+  "MOTION REPORT 📈 11 dec – 18 dec\n\nwho moved in naija music this week, measured daily on spotify 🧵",
+  "top movers this week:\n\n1. scottyolorin +23.1% (+226K)\n2. Wave$tar +16.1% (+117K)\n3. DaveTheOracle +15.9% (+91K)\n4. Zaylevelten +13.6% (+116K)\n5. JoeyXcv +10.9% (+1.4K)",
+  "songs of the week 🎵\n\nUG:\n• \"Big Bum Bum\" (Mavo feature): +1.4M plays\n• \"Guap Up\" by Zaylevelten: +792K plays\n\nmainstream:\n• \"One Dance\" (Wizkid feature): +15M plays\n• \"Dai Dai\" (Burna Boy feature): +11.2M plays",
+  "name to watch 👀 Aibrid: on 7 songs with 2 UG acts and nobody's talking about it",
+  "full numbers, every artist, updated every morning 👇"
+ ],
+ "title": "Motion Report · 11 Dec – 18 Dec",
+ "topMovers": [
+  {
+   "change": 23.1,
+   "driver": null,
+   "from": 974500,
+   "gained": 225500,
+   "group": "UG",
+   "name": "scottyolorin",
+   "to": 1200000
+  },
+  {
+   "change": 16.1,
+   "driver": null,
+   "from": 725600,
+   "gained": 116600,
+   "group": "UG",
+   "name": "Wave$tar",
+   "to": 842200
+  },
+  {
+   "change": 15.9,
+   "driver": null,
+   "from": 571500,
+   "gained": 90900,
+   "group": "UG",
+   "name": "DaveTheOracle",
+   "to": 662400
+  },
+  {
+   "change": 13.6,
+   "driver": null,
+   "from": 853800,
+   "gained": 116500,
+   "group": "UG",
+   "name": "Zaylevelten",
+   "to": 970300
+  },
+  {
+   "change": 10.9,
+   "driver": null,
+   "from": 12800,
+   "gained": 1400,
+   "group": "UG",
+   "name": "JoeyXcv",
+   "to": 14200
+  }
+ ],
+ "watch": [
+  {
+   "id": "6eGNSDjuuUepYdy32k1zXS",
+   "latest": "2026-10-28",
+   "name": "Aibrid",
+   "tracks": 7,
+   "with": [
+    "Kobilou",
+    "scottyolorin"
+   ]
+  },
+  {
+   "id": "5CSSzEHLGMcRVwq340BpHl",
+   "latest": "2026-10-21",
+   "name": "Zen Univrse",
+   "tracks": 7,
+   "with": [
+    "DaveTheOracle",
+    "scottyolorin"
+   ]
+  },
+  {
+   "id": "15GgEOJiFyjQm4tZ4D7qih",
+   "latest": "2026-11-05",
+   "name": "Cruel Santino",
+   "tracks": 6,
+   "with": [
+    "Mavo",
+    "Zaylevelten"
+   ]
+  }
+ ]
+}
