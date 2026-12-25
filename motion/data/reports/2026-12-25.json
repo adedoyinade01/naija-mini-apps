@@ -1,0 +1,144 @@
+{
+ "biggestGain": {
+  "change": 9.1,
+  "driver": {
+   "change": null,
+   "delta": 623038,
+   "fromRelease": null,
+   "kind": "song",
+   "new": true,
+   "title": "Korin (feat. Burna Boy)"
+  },
+  "from": 4400000,
+  "gained": 400000,
+  "group": "mainstream",
+  "name": "Seyi Vibez",
+  "to": 4800000
+ },
+ "days": 7,
+ "drops": [],
+ "end": "2026-12-25",
+ "meterMoves": [],
+ "note": null,
+ "songs": [
+  {
+   "artist": "Mavo",
+   "daily": 160220,
+   "feature": true,
+   "gained": 1121545,
+   "group": "UG",
+   "title": "Big Bum Bum"
+  },
+  {
+   "artist": "Wizkid",
+   "daily": 1669537,
+   "feature": true,
+   "gained": 11893897,
+   "group": "mainstream",
+   "title": "One Dance"
+  },
+  {
+   "artist": "Burna Boy",
+   "daily": 1551372,
+   "feature": true,
+   "gained": 10284120,
+   "group": "mainstream",
+   "title": "Dai Dai"
+  }
+ ],
+ "start": "2026-12-18",
+ "thread": [
+  "MOTION REPORT 📈 18 dec – 25 dec\n\nwho moved in naija music this week, measured daily on spotify 🧵",
+  "top movers this week:\n\n1. DaveTheOracle +31.4% (+208K)\n2. Wave$tar +30.6% (+258K)\n3. Zaylevelten +23.7% (+230K)\n4. Danpapa GTA +15.1% (+9.5K)\n5. Seyi Vibez +9.1% (+400K)",
+  "songs of the week 🎵\n\nUG:\n• \"Big Bum Bum\" (Mavo feature): +1.1M plays\n\nmainstream:\n• \"One Dance\" (Wizkid feature): +11.9M plays\n• \"Dai Dai\" (Burna Boy feature): +10.3M plays",
+  "name to watch 👀 Aibrid: on 7 songs with 2 UG acts and nobody's talking about it",
+  "full numbers, every artist, updated every morning 👇"
+ ],
+ "title": "Motion Report · 18 Dec – 25 Dec",
+ "topMovers": [
+  {
+   "change": 31.4,
+   "driver": null,
+   "from": 662400,
+   "gained": 208000,
+   "group": "UG",
+   "name": "DaveTheOracle",
+   "to": 870400
+  },
+  {
+   "change": 30.6,
+   "driver": null,
+   "from": 842200,
+   "gained": 257800,
+   "group": "UG",
+   "name": "Wave$tar",
+   "to": 1100000
+  },
+  {
+   "change": 23.7,
+   "driver": null,
+   "from": 970300,
+   "gained": 229700,
+   "group": "UG",
+   "name": "Zaylevelten",
+   "to": 1200000
+  },
+  {
+   "change": 15.1,
+   "driver": null,
+   "from": 63100,
+   "gained": 9500,
+   "group": "UG",
+   "name": "Danpapa GTA",
+   "to": 72600
+  },
+  {
+   "change": 9.1,
+   "driver": {
+    "change": null,
+    "delta": 623038,
+    "fromRelease": null,
+    "kind": "song",
+    "new": true,
+    "title": "Korin (feat. Burna Boy)"
+   },
+   "from": 4400000,
+   "gained": 400000,
+   "group": "mainstream",
+   "name": "Seyi Vibez",
+   "to": 4800000
+  }
+ ],
+ "watch": [
+  {
+   "id": "6eGNSDjuuUepYdy32k1zXS",
+   "latest": "2026-10-28",
+   "name": "Aibrid",
+   "tracks": 7,
+   "with": [
+    "Kobilou",
+    "scottyolorin"
+   ]
+  },
+  {
+   "id": "5CSSzEHLGMcRVwq340BpHl",
+   "latest": "2026-10-21",
+   "name": "Zen Univrse",
+   "tracks": 7,
+   "with": [
+    "DaveTheOracle",
+    "scottyolorin"
+   ]
+  },
+  {
+   "id": "15GgEOJiFyjQm4tZ4D7qih",
+   "latest": "2026-11-05",
+   "name": "Cruel Santino",
+   "tracks": 6,
+   "with": [
+    "Mavo",
+    "Zaylevelten"
+   ]
+  }
+ ]
+}
